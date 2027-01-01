@@ -11,16 +11,16 @@ const LENTE =
 /** Una riga di titolo che sale da sotto. */
 const alza = (riga: string) => `<span class="alza"><span>${riga}</span></span>`;
 
-/** Una foto di cane, con il livello del calore sopra. Le misure sono quelle del file. */
-export const MISURE = { muso: [590, 413], bianco: [541, 760], chiaro: [295, 480], bruno: [352, 348], piccolo1: [181, 252], piccolo2: [128, 115], piccolo3: [216, 289] } as const;
+/** Una foto di cane. Le misure sono quelle del file. */
+export const MISURE = { muso: [590, 413], bianco: [541, 760], chiaro: [295, 480], bruno: [352, 348], quattro: [428, 540], quinto: [181, 252], cuscino: [1038, 680] } as const;
 export const foto = (nome: keyof typeof MISURE) =>
-  `<span class="termo ${nome}"><img src="/immagini/${nome}.webp" alt="" width="${MISURE[nome][0]}" height="${MISURE[nome][1]}"></span>`;
+  `<span class="${nome === "muso" ? "termo " : ""}${nome}"><img src="/immagini/${nome}.webp" alt="" width="${MISURE[nome][0]}" height="${MISURE[nome][1]}"></span>`;
 
 /** L'apertura della home e di «Pagina non trovata»: il titolo, il cane, la ricerca. */
 export function apertura(titolo: string[], sottotitolo: string, cane: "muso" | "bianco") {
   const etichetta = html(piana("ricerca.etichetta"));
   return `<div class="hero"><div class="sopra"><h1>${titolo.map((r) => alza(html(r))).join("")}</h1>
-<p class="sub">${sottotitolo}</p><div class="cane di-${cane}" aria-hidden="true" data-scala="${cane === "muso" ? 1.3 : 1}" data-attesa="${cane === "muso" ? 2300 : 900}">${foto(cane)}</div></div>
+<p class="sub">${sottotitolo}</p><div class="cane di-${cane}" aria-hidden="true" data-scala="${cane === "muso" ? 1.3 : 1}" ${cane === "muso" ? 'data-attesa="2300"' : 'data-attesa="3500" data-cucu="1"'}>${foto(cane)}</div></div>
 <form class="cerca" role="search">${LENTE}<label class="vh" for="q">${etichetta}</label><input id="q" type="text" autocomplete="off" placeholder="${etichetta}"></form>
 <ul class="ris" aria-live="polite" data-niente="${html(piana("ricerca.niente", { testo: "{testo}" }))}" data-tipi="${html(["comune", "ente", "gestore", "provincia"].map((t) => piana(`ricerca.${t}`)).join("|"))}"></ul></div>`;
 }
@@ -58,8 +58,9 @@ export function conIndice(testo: string, stile = "") {
 
 export const LETTURA = '<div class="letto" aria-hidden="true"></div>';
 
-export const paginaLunga = (t: Testo, sopraLaRiga = "") =>
-  LETTURA + titolo(t.titolo.join(" ")).replace(/<\/div>$/, () => `${sopraLaRiga}</div>`) + conIndice(t.corpo);
+/** Una pagina di testo; i cani stanno sulla riga del titolo o dopo l'ultimo paragrafo, mai nel testo. */
+export const paginaLunga = (t: Testo, { sopraLaRiga = "", inFondo = "" } = {}) =>
+  LETTURA + titolo(t.titolo.join(" ")).replace(/<\/div>$/, () => `${sopraLaRiga}</div>`) + conIndice(t.corpo) + inFondo;
 
 export function paginaDati(p: PaginaDati) {
   const lunghezza = p.nome.length > 24 ? " moltolungo" : p.nome.length > 13 ? " lungo" : "";

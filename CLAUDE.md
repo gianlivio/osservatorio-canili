@@ -19,5 +19,5 @@ Progetto di Livio. Rispondere in italiano. Le decisioni sono sue, una alla volta
 
 ## Codice
 - Le pagine sono HTML statico scritto da funzioni TypeScript (`sito/lib/`). Niente `"use client"`: la pulizia toglie React dalle pagine e la build si ferma se lo trova. Il JavaScript sta in `sito/public/js/`.
-- I giochi: `termo.js` (il calore dei cani, che arrivano in termografia e diventano fotografia), `cane.js` (il cane che si affaccia), `giochi.js` (pallina, punti, righe, n.d.), `sito.js` (ricerca, filtri, schede). Il movimento non dipende mai dal valore di un dato. Con «riduci movimento» e senza JavaScript tutto resta leggibile.
+- I giochi: `termo.js` (il muso della home arriva in termografia e diventa fotografia), `cane.js` (il cane che si affaccia sulla ricerca), `cani.js` (i cani che si incontrano scorrendo, ognuno con la sua entrata), `giochi.js` (pallina, punti, righe, n.d.), `sito.js` (ricerca, filtri, schede). Il movimento non dipende mai dal valore di un dato. Con «riduci movimento» e senza JavaScript tutto resta leggibile.
 - Dati in commit separati dal codice.

@@ -28,6 +28,7 @@ writeFileSync(join(A, "sito.js"), sito);
 writeFileSync(join(A, "giochi.js"), giochi);
 writeFileSync(join(A, "cane.js"), js("cane.js"));
 writeFileSync(join(A, "termo.js"), js("termo.js"));
+writeFileSync(join(A, "cani.js"), js("cani.js"));
 
 const gruppi = Array.from({ length: GRUPPI }, () => ({}));
 for (const f of tutti.filter((f) => f.endsWith(".html"))) {

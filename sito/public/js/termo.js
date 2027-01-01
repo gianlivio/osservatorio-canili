@@ -20,6 +20,25 @@ Sito.termo = (() => {
   }
   const L = 150;
 
+  /* Tre medie mobili per verso: una sfocatura di 9 pixel senza i filtri della tela, che Safari non ha */
+  const sfoca = (v, W, H) => {
+    const R = 8;
+    const riga = (da, a, parti, passo, n) => {
+      let somma = 0;
+      for (let i = -R; i < n; i++) {
+        if (i + R < n) somma += da[parti + (i + R) * passo];
+        if (i - R - 1 >= 0) somma -= da[parti + (i - R - 1) * passo];
+        if (i >= 0) a[parti + i * passo] = somma / (2 * R + 1);
+      }
+    };
+    const altro = new Float32Array(v.length);
+    for (let k = 0; k < 3; k++) {
+      for (let y = 0; y < H; y++) riga(v, altro, y * W, 1, W);
+      for (let x = 0; x < W; x++) riga(altro, v, x, W, H);
+    }
+    return v;
+  };
+
   return (pezzo) => {
     if (quieto) return { arriva() {} };
     const foto = $("img", pezzo);
@@ -35,19 +54,17 @@ Sito.termo = (() => {
     const pronta = foto.decode().then(() => {
       W = tela.width = L;
       H = tela.height = Math.round((L * foto.naturalHeight) / foto.naturalWidth);
-      cx.filter = "blur(9px)";
-      cx.drawImage(foto, 0, 0, W, H);
-      const dentro = cx.getImageData(0, 0, W, H).data;
-      cx.filter = "none";
-      cx.clearRect(0, 0, W, H);
       cx.drawImage(foto, 0, 0, W, H);
       const d = cx.getImageData(0, 0, W, H).data;
       cx.clearRect(0, 0, W, H);
       corpo = new Float32Array(W * H);
       calore = new Float32Array(W * H);
+      // com'è la foto attorno a ogni punto: quanto è piena e quanto è chiara
+      const pieno = sfoca(Float32Array.from(corpo, (_, i) => d[i * 4 + 3]), W, H);
+      const chiaro = sfoca(Float32Array.from(corpo, (_, i) => (d[i * 4] * d[i * 4 + 3]) / 255), W, H);
       for (let i = 0; i < corpo.length; i++) {
-        const vicino = dentro[i * 4 + 3] / 255;
-        const scuro = (dentro[i * 4] - d[i * 4]) / 255;
+        const vicino = pieno[i] / 255;
+        const scuro = ((vicino > 0.004 ? chiaro[i] / vicino : 0) - d[i * 4]) / 255;
         corpo[i] = limita(0.12 + vicino ** 2 * 0.56 + scuro * 1.5 + (1 - d[i * 4] / 255) * 0.16);
       }
       quadro = cx.createImageData(W, H);
@@ -108,26 +125,4 @@ Sito.termo = (() => {
           .catch(() => {}),
     };
   };
-})();
-
-/* I cani che stanno su una riga della pagina: salgono una volta, quando la riga si vede */
-(() => {
-  const { $$, termo } = Sito;
-  for (const gruppo of $$(".cani")) {
-    const pezzi = $$(".termo", gruppo).map((e) => [e, termo(e)]);
-    const occhio = new IntersectionObserver(
-      ([voce]) => {
-        if (!voce.isIntersecting) return;
-        occhio.disconnect();
-        pezzi.forEach(([e, calore], i) =>
-          setTimeout(() => {
-            e.classList.add("su");
-            calore.arriva();
-          }, 350 + i * 260),
-        );
-      },
-      { threshold: 0.6 },
-    );
-    occhio.observe(gruppo);
-  }
 })();

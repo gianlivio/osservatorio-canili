@@ -10,7 +10,7 @@
   // quanta parte della foto può uscire: il muso è tagliato al mento, il bianco ha anche il corpo
   const SCALA = Number(cane.dataset.scala);
   const ATTESA = Number(cane.dataset.attesa);
-  const calore = Sito.termo($(".termo", cane));
+  const calore = Sito.termo?.($(".termo", cane));
   let alto = 0;
   let spinta = 0;
   let meta = 0;
@@ -52,14 +52,39 @@
     angolo = 0;
     posa();
   };
+  /* in «Pagina non trovata» si affaccia dove non lo si aspetta, e soltanto dopo prende il suo posto */
+  const cucu = () => {
+    const largo = cane.offsetWidth;
+    const s = scena.getBoundingClientRect();
+    const testo = document.createRange();
+    testo.selectNodeContents($(".sub", scena));
+    const libero = testo.getBoundingClientRect().right - s.left + 20;
+    const mezzo = Math.max(libero, s.width * 0.42 - largo / 2) - cane.offsetLeft;
+    const bordo = s.width - cane.offsetLeft;
+    const affaccia = (fuori, dentro, durata, attesa) =>
+      cane.animate(
+        [
+          { transform: fuori, easing: "cubic-bezier(.2,1.3,.4,1)" },
+          { transform: dentro, offset: 0.34 },
+          { transform: dentro, offset: 0.72, easing: "cubic-bezier(.6,0,.9,.4)" },
+          { transform: fuori },
+        ],
+        { duration: durata, delay: attesa },
+      );
+    // dal bordo destro dello schermo, di sbieco
+    affaccia(`translate(${bordo + largo * 0.3}px, 30%) rotate(-10deg)`, `translate(${bordo - largo * 0.42}px, 22%) rotate(-32deg)`, 1250, 700);
+    // dalla riga, in mezzo alla pagina, se c'è posto accanto al testo
+    if (mezzo < -largo * 0.7) affaccia(`translate(${mezzo}px, 100%)`, `translate(${mezzo}px, 62%) rotate(5deg)`, 1250, 2150);
+  };
   const ascolta = () => (campo.value ? 0.9 : 0.68);
   const riposa = () => vai(attento ? ascolta() : RIPOSO, 0);
 
   if (quieto) vai(RIPOSO, 0);
   else {
+    if (cane.dataset.cucu) cucu();
     setTimeout(() => {
       arrivato = true;
-      calore.arriva();
+      calore?.arriva();
       vai(0.68);
       setTimeout(() => attento || riposa(), 1900);
     }, ATTESA);

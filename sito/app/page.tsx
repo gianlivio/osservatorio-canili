@@ -41,6 +41,6 @@ ${["con", "omesso", "senza"].map((g) => `<p class="gruppo"><b></b> ${frase(`punt
 <div class="mensola" aria-hidden="true"></div>
 ${blocco(comeLeggere.titolo, paragrafi(comeLeggere.paragrafi))}
 ${blocco(perSaperne.titolo, porte(perSaperne.voci))}
-<div class="orlo" aria-hidden="true"><div class="cani piccoli">${foto("piccolo1")}${foto("piccolo2")}${foto("piccolo3")}</div></div>`;
-  return <Pagina sezione="contratti" id="home" html={contenuto} foto="foto_punti" script={["termo", "cane", "giochi"]} />;
+<div class="orlo" aria-hidden="true"><div class="cani piccoli">${foto("quinto")}${foto("quattro")}</div></div>`;
+  return <Pagina sezione="contratti" id="home" html={contenuto} foto="foto_punti" script={["termo", "cane", "cani", "giochi"]} />;
 }

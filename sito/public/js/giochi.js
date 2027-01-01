@@ -212,7 +212,8 @@
       caduta = false,
       righe = [],
       attiva = null,
-      xPrima = null;
+      xPrima = null,
+      arrivata = false;
     const su = (e) => {
       let y = 0;
       for (; e && e !== home; e = e.offsetParent) y += e.offsetTop;
@@ -248,7 +249,7 @@
         a: sx,
         b: w - pad - 30 - img.offsetWidth - R * 0.7,
         i: Math.min(o + off - vh * 0.86, max - vh * 0.45),
-        f: max - 4,
+        f: Math.min(max - 4, o + off - vh * 0.45), // sul telefono il piè di pagina è alto: arriva mentre i cani si vedono
       });
       V = S;
       V.off = off;
@@ -333,11 +334,12 @@
       A.classList.toggle("tocca", !!t);
       const r = nella ? null : righe.find((z) => y > z[0] && y <= z[1]);
       accendi(tocco && (k === 2 || m.tela) ? r?.[2] || null : null);
-      /* i piccoli alzano il muso verso la pallina che cade, e fanno un salto quando arriva */
+      /* i piccoli si acquattano mentre la pallina scende verso di loro, e saltano quando arriva */
       if (k >= 2) {
-        const o = V[3].y - y;
-        orlo.style.setProperty("--muso", `${(limita(o / (V.vh * 0.7)) * 10 - 5).toFixed(1)}deg`);
-        orlo.classList.toggle("arrivata", k === 3 && s >= m.f - 2);
+        const qui = k === 3 && s >= m.f - 2;
+        Sito.piccoli?.guarda(qui || k < 3 ? 0 : limita((s - m.i) / (m.f - m.i)));
+        if (qui && !arrivata) Sito.piccoli?.arrivata();
+        arrivata = qui;
       }
     };
     const passo = () => {

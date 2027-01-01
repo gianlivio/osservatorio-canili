@@ -1931,7 +1931,7 @@ td,
   --intera: calc((100vw - 2 * var(--pad)) / (var(--lettere, 1) * 0.5));
 }
 
-/* ------ I cani di casa: foto in bianco e nero, con il calore sopra ------ */
+/* ------ I cani: foto in bianco e nero, ognuna con la sua entrata (termo.js, cane.js, cani.js) ------ */
 .termo {
   position: relative;
   display: block;
@@ -1962,8 +1962,13 @@ td,
   aspect-ratio: 541/760;
   height: min(62vh, 38vw, 560px);
 }
+.cane.di-bianco .bianco {
+  display: block;
+  height: 100%;
+}
 .orlo {
   overflow: visible;
+  height: 250px;
   clip-path: inset(-100vh 0 0);
 }
 .cani {
@@ -1972,68 +1977,50 @@ td,
   display: flex;
   align-items: flex-end;
 }
-.cani .termo {
+.cani > span {
+  display: block;
   flex: none;
-  transform: translateY(104%);
 }
-.cani .termo.su {
-  transform: none;
-  transition: transform 0.75s var(--via);
+.cani img,
+.vetro img {
+  display: block;
+  width: auto;
+  height: 100%;
 }
+/* in fondo alla home: quattro in un ritaglio, il quinto dietro, per metà sotto la riga */
 .piccoli {
   right: calc(var(--pad) + 20px);
   bottom: 1px;
-  gap: 10px;
 }
-.piccoli img {
-  width: auto;
-  transform: rotate(var(--muso, 0deg));
-  transform-origin: 55% 100%;
-  transition: transform 0.4s var(--via);
+.quattro {
+  position: relative;
+  height: 250px;
+  transform-origin: 40% 100%;
+  will-change: transform;
 }
-.piccoli canvas {
-  transform: rotate(var(--muso, 0deg));
-  transform-origin: 55% 100%;
-  transition: transform 0.4s var(--via);
+.quinto {
+  order: 1;
+  height: 128px;
+  margin-left: -44px;
+  transform: translateY(40%);
 }
-.piccolo1 {
-  height: 136px;
-}
-.piccolo2 {
-  height: 74px;
-}
-.piccolo3 {
-  height: 150px;
-}
-.piccolo2 > * {
-  transition-delay: 0.08s !important;
-}
-.piccolo3 > * {
-  transition-delay: 0.15s !important;
-}
-.arrivata .termo.su {
-  animation: salto 0.5s 0.15s var(--via) 1;
-}
-.arrivata .piccolo2.su {
-  animation-delay: 0.3s;
-}
-.arrivata .piccolo3.su {
-  animation-delay: 0.42s;
-}
-@keyframes salto {
-  40% {
-    transform: translateY(-16px);
-  }
+/* sulla riga del titolo; il titolo passa davanti */
+.pt:has(.soglia) h1 {
+  position: relative;
+  z-index: 1;
 }
 .soglia {
   right: 0;
   left: 0;
   justify-content: flex-end;
-  clip-path: inset(-40vh 0 0);
+  clip-path: inset(0);
   pointer-events: none;
 }
-.soglia .termo {
-  pointer-events: auto;
+.soglia canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 .soglia .chiaro {
   order: -1;
@@ -2044,8 +2031,71 @@ td,
 .soglia .bruno {
   height: min(16vw, 236px);
 }
-.soglia img {
-  width: auto;
+.a-fasce img {
+  visibility: hidden;
+}
+/* dopo il testo: il vetro appannato */
+.vetro {
+  grid-column: 5/12;
+  position: relative;
+  height: min(66vh, 540px);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.vetro .bianco {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 92%;
+  transform: translateX(-50%);
+}
+.vetro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* dopo il testo: la riga che cede */
+.sonno {
+  --largo: min(50vw, 640px);
+  position: relative;
+  height: calc(var(--largo) * 0.6 + 62px);
+  margin-top: 90px;
+  overflow: hidden;
+}
+.branda {
+  position: absolute;
+  inset: 0;
+}
+.sonno .cuscino {
+  position: absolute;
+  right: 0;
+  bottom: 24px;
+  width: var(--largo);
+  transform-origin: 60% 100%;
+}
+.sonno img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sonno svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sonno + .continua {
+  margin-top: 50px;
+}
+/* prima che arrivino gli script non si deve vedere la foto ferma */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .soglia:not(.a-fasce) img {
+    visibility: hidden;
+  }
 }
 @media (max-width: 760px) {
   .cane.di-muso {
@@ -2054,18 +2104,18 @@ td,
   .cane.di-bianco {
     height: min(42svh, 84vw);
   }
+  .orlo {
+    height: 190px;
+  }
   .piccoli {
-    gap: 5px;
     right: calc(var(--pad) + 4px);
   }
-  .piccolo1 {
-    height: 84px;
+  .quattro {
+    height: 190px;
   }
-  .piccolo2 {
-    height: 46px;
-  }
-  .piccolo3 {
-    height: 92px;
+  .quinto {
+    height: 96px;
+    margin-left: -32px;
   }
   .soglia .bruno {
     display: none;
@@ -2074,13 +2124,12 @@ td,
     height: 27vw;
     margin-right: var(--pad);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cani .termo,
-  .cani .termo.su,
-  .piccoli img {
-    transform: none;
-    transition: none;
-    animation: none;
+  .vetro {
+    grid-column: 1/-1;
+    height: 110vw;
+    max-height: 70svh;
+  }
+  .sonno {
+    --largo: 84vw;
   }
 }
