@@ -1,5 +1,6 @@
 /* I cani che si incontrano scorrendo. Ognuno compare a modo suo; con «riduci movimento» restano fotografie.
-   Ogni disegno gira soltanto mentre si vede. */
+   Ogni disegno gira soltanto mentre si vede. Chi si muove da solo si ferma entro cinque secondi
+   (WCAG 2.2.2) e riparte quando lo cerca la mano. */
 (() => {
   const { $, limita, quieto } = Sito;
   const morbido = (u) => u * u * (3 - 2 * u);
@@ -186,10 +187,16 @@ void main(){
     let inizio = 0;
     let mano = null;
     let manoT = -1e5;
-    let chiamati = 0;
+    let chiamati = -1e5;
+    let vita = 1; // il respiro: si spegne quando i cani riposano
+    const VEGLIA = 3900; // dopo questo tempo senza la mano tornano dritti e si fermano
     const sveglia = motore(soglia, (t) => {
       inizio ||= t;
-      const libera = t - manoT > 4000;
+      const libera = t - manoT > VEGLIA;
+      const riposo = t - Math.max(inizio, manoT, chiamati) > VEGLIA;
+      vita += ((riposo ? 0 : 1) - vita) * 0.09;
+      let fermi = riposo && vita < 0.02;
+      if (fermi) vita = 0;
       cani.forEach((c, i) => {
         const s = t - inizio - c.m.parte;
         // prima gli occhi sopra la riga, un'occhiata di qua e di là, poi tutto il cane
@@ -204,11 +211,9 @@ void main(){
           const vicino = limita(1 - Math.hypot(mano[0] - q.left - q.width * 0.4, mano[1] - q.top - q.height * 0.25) / 330);
           piega = x * 0.1 + morbido(vicino) * 0.32 * c.m.verso;
         } else {
-          // da soli: ogni tanto inclinano la testa, uno dopo l'altro
-          const giro = (s + i * 180) % 7600;
-          if (giro > 1900 && giro < 4000) piega = 0.33 * c.m.verso;
-          else if (giro > 5000 && giro < 6500) piega = -0.22 * c.m.verso;
-          x = giro > 4200 && giro < 5000 ? 0.7 * c.m.verso : -0.25;
+          // da soli: inclinano la testa una volta, uno dopo l'altro, poi restano a guardare
+          if (s + i * 180 > 1900 && t - inizio < VEGLIA) piega = 0.33 * c.m.verso;
+          x = -0.25;
           y = limita(scrollY / 260);
         }
         const chiamato = t - chiamati - i * 140;
@@ -219,11 +224,12 @@ void main(){
         tira(c.x, 0.03, 0.8);
         tira(c.y, 0.03, 0.8);
         tira(c.piega, 0.035, 0.81);
-        c.fiato = 0.014 * Math.sin(t / 620 + i * 2);
+        c.fiato = 0.014 * vita * Math.sin(t / 620 + i * 2);
+        fermi &&= [c.su, c.x, c.y, c.piega].every((m) => Math.abs(m.meta - m.v) < 0.004 && Math.abs(m.d) < 0.001);
         c.posto.style.transform = `translateY(${(Math.max(0, 1 - c.su.v) * 100).toFixed(2)}%)`;
         c.lente.disegna(c);
       });
-      return true;
+      return !fermi;
     });
     const posti = Object.keys(TESTE).map((nome) => $(`.${nome}`, soglia));
     pronte(posti.map((e) => $("img", e))).then(() => {
@@ -235,7 +241,10 @@ void main(){
         posto.append(l.tela);
         posto.style.transform = "translateY(100%)";
         cani.push({ m, posto, lente: l, su: molla(), x: molla(), y: molla(), piega: molla(), fiato: 0 });
-        posto.addEventListener("click", () => (chiamati = performance.now()));
+        posto.addEventListener("click", () => {
+          chiamati = performance.now();
+          sveglia();
+        });
       }
       soglia.classList.add("pronta");
       if (cani.length) sveglia();
@@ -243,7 +252,10 @@ void main(){
     const segui = (e) => {
       mano = [e.clientX, e.clientY];
       manoT = performance.now();
+      if (cani.length) sveglia();
     };
+    // lo sguardo segue la pagina che scorre
+    for (const quando of ["scroll", "resize"]) addEventListener(quando, () => cani.length && sveglia(), { passive: true });
     addEventListener("pointermove", segui, { passive: true });
     addEventListener("pointerdown", segui, { passive: true });
   }
@@ -373,7 +385,7 @@ void main(){
     vetro.addEventListener("pointerleave", () => (prima = null));
   }
 
-  /* --- chi dorme: la riga cede sotto il peso, poi respira con lui --- */
+  /* --- chi dorme: la riga cede sotto il peso, respira con lui una volta e si ferma; se lo si tocca, sospira --- */
   const sonno = $(".sonno");
   if (sonno) {
     const letto = $(".branda", sonno);
@@ -429,13 +441,15 @@ void main(){
         v = (v + (1 - cede) * 0.02) * 0.93;
         cede += v;
       }
-      const ritmo = Math.sin((s - 2) * 1.35);
+      const respiro = Math.sin(limita((s - 2) / 2.6) * Math.PI) ** 2;
       const lungo = sospiro ? Math.sin(limita((t - sospiro) / 3200) * Math.PI) : 0;
-      fiato = morbido(limita((s - 2) / 2)) * ritmo + lungo * 2.4;
+      fiato = respiro + lungo * 2.4;
       if (onda && t - onda.t > 3500) onda = null;
       if (sospiro && t - sospiro > 3200) sospiro = 0;
+      const fermo = s > 4.6 && !onda && !sospiro && Math.abs(1 - cede) < 0.002 && Math.abs(v) < 0.0005;
+      if (fermo) cede = 1;
       posa(t);
-      return true;
+      return !fermo;
     });
     pronte([$("img", sonno)]).then(() => {
       new ResizeObserver(() => {
@@ -450,13 +464,18 @@ void main(){
       });
     });
     if (!quieto) {
+      // il titolo passa davanti al cane e si prende la mano: si guarda dov'è, non che cosa tocca
+      let sopra = false;
       const tocca = (e) => {
-        if (!inizio || onda) return;
+        const q = cane.getBoundingClientRect();
+        const prima = sopra;
+        sopra = e.type !== "pointerleave" && e.clientX > q.left && e.clientX < q.right && e.clientY > q.top && e.clientY < q.bottom;
+        if (!sopra || (prima && e.type === "pointermove") || !inizio || onda) return;
         onda = { x: e.clientX - sonno.getBoundingClientRect().left, t: performance.now() };
         sospiro ||= onda.t;
+        sveglia();
       };
-      sonno.addEventListener("pointerdown", tocca);
-      cane.addEventListener("pointerenter", tocca);
+      for (const quando of ["pointermove", "pointerdown", "pointerleave"]) sonno.parentNode.addEventListener(quando, tocca);
     }
   }
 })();
