@@ -4,19 +4,19 @@
 
 # Dati da scaricare
 
-I file contengono i contratti del sito e gli elenchi fuori dai totali. Riguardano i contratti: il numero dei cani randagi e quello dei cani in canile non ci sono.
+I file contengono i contratti del sito e gli elenchi fuori dai totali. Non dicono quanti siano i cani randagi, né quanti stiano in canile.
 
 | File | Righe | Che cosa contiene |
 | --- | --- | --- |
 | canili-perimetro.csv | {contratti} | I contratti nei totali, uno per riga |
 | canili-aggiudicatari.csv | {righe_agg} | Chi ha ricevuto i contratti, una riga per soggetto, con il ruolo |
 | durata-contratti.csv | {contratti} | La durata di ciascun contratto, con il passo dell’oggetto da cui è tratta |
-| canili-senza-aggiudicazione.csv | {senza_agg} | Le gare senza un vincitore |
+| canili-senza-aggiudicazione.csv | {senza_agg} | Le gare senza vincitore |
 | canili-oggetto-generico.csv | {generici} | I contratti con oggetto generico, con l’esito della ricerca degli atti |
 | canili-sola-cattura.csv | {cattura} | I contratti che riguardano la cattura e non il ricovero |
 | canili-esclusi.csv | {esclusi} | I CIG esclusi, con il motivo |
 | canili-riammessi.csv | {riammessi_file} | I casi generici chiariti da un atto, con documento e collegamento |
-| gestori-uniti.csv | {gest_uniti_file} | I gestori con due codici fiscali riuniti, con il documento che lo prova |
+| gestori-uniti.csv | {gest_uniti_file} | Le coppie di codici fiscali riunite, con il documento che lo prova; {gest_uniti} riguardano gestori con contratti nei totali |
 | possibili-refusi.csv | {refusi} | I valori che sembrano scritti male, con il CIG e il motivo |
 
 ## Come usarli
@@ -25,9 +25,9 @@ I file si uniscono con la colonna «cig». Un contratto con due aggiudicatari ha
 
 La codifica è UTF-8. Le colonne sono separate dal punto e virgola, tranne che in canili-esclusi.csv, dove sono separate dalla virgola. Negli importi il separatore dei decimali è il punto.
 
-La sigla «n.d.» indica un dato che manca, e va tolta prima di fare una somma. In alcune colonne la cella è vuota quando il dato non riguarda quel contratto.
+La sigla «n.d.» sta al posto di un dato, e va tolta prima di fare una somma. In alcune colonne la cella è vuota quando il dato non riguarda quel contratto.
 
-I {riammessi_file} casi di canili-riammessi.csv compaiono anche in altri file: {riammessi} sono nei totali, gli altri {riammessi_sa} tra le gare senza un vincitore.
+I {riammessi_file} casi di canili-riammessi.csv compaiono anche in altri file: {riammessi} sono nei totali, gli altri {riammessi_sa} tra le gare senza vincitore.
 
 ## Le colonne principali
 
@@ -44,6 +44,7 @@ I {riammessi_file} casi di canili-riammessi.csv compaiono anche in altri file: {
 | nota_doppione, cig_collegato | Compilate quando il contratto può essere il doppione di un altro |
 | indizio_tariffa | Compilata quando l’importo può essere una tariffa giornaliera |
 | procedura, esito_anac | Le diciture di ANAC |
+| cattura_nell_oggetto, parola_cattura | Se l’oggetto nomina la cattura o il recupero dei cani, e con quale parola |
 | struttura_indicata | Canile sanitario, canile rifugio o entrambi, quando l’oggetto o un atto lo dice |
 | riscontro | Su che cosa poggia l’inclusione |
 | codice_gestore | In canili-aggiudicatari.csv: il codice che riunisce i contratti di uno stesso gestore |
@@ -54,7 +55,7 @@ I {riammessi_file} casi di canili-riammessi.csv compaiono anche in altri file: {
 
 ## I nomi omessi
 
-I file non contengono il nome dei titolari di ditte individuali, il nome dei professionisti né codici fiscali di persone. Al loro posto si legge una dicitura. La regola è nella [Metodologia](/metodologia).
+Nei file non ci sono i nomi dei titolari di ditte individuali e dei professionisti, né codici fiscali di persone. Al loro posto si legge una dicitura. La regola è nella [Metodologia](/metodologia).
 
 ## Licenza
 

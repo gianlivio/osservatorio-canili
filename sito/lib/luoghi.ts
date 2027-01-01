@@ -31,9 +31,13 @@ export const nomeBreve = (ente: Ente) => ente.nome.replace(/^Comune di /, "");
 /** «il Comune di Enna», «Roma Capitale», «ASL di Pescara». */
 export const ilComune = (ente: Ente) => ente.nome.replace(/^Comune di /, "il Comune di ");
 
-/** «del Comune di Enna», «di Roma Capitale», «di ASL di Pescara». */
-export const delComune = (ente: Ente) =>
-  ente.nome.startsWith("Comune di ") ? `del ${ente.nome}` : `di ${ente.nome}`;
+const DI_ENTE: [RegExp, string][] = [
+  [/^Comune /, "del "],
+  [/^(A|Unione|Ente|Istituto)/, "dell’"],
+  [/^(Regione|Provincia|Comunità|Centrale|Società|Stazione)/, "della "],
+];
+/** «del Comune di Enna», «della Regione autonoma Valle d’Aosta», «di Roma Capitale». */
+export const delComune = (ente: Ente) => (DI_ENTE.find(([inizio]) => inizio.test(ente.nome))?.[1] ?? "di ") + ente.nome;
 
 export const MESI = [
   "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",

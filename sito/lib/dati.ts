@@ -34,7 +34,8 @@ export type Contratto = {
   opzione?: string;
   refuso?: [string, string];
   struttura?: "rifugio" | "entrambi" | "sanitario";
-  cattura?: true;
+  /** La parola con cui l'oggetto nomina la cattura: cattura, accalappiamento, recupero… */
+  cattura?: string;
   riscontro: string;
   documento?: string;
   fonte?: string;

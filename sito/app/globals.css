@@ -124,13 +124,17 @@ button {
 }
 /* n.d.: la striscia si solleva e dice perché il dato manca */
 .nd {
-  position: relative;
-  display: inline-block;
+  display: inline-grid;
+  max-width: 100%;
   font: 14px/1.5 var(--m);
   overflow: hidden;
   vertical-align: bottom;
   cursor: help;
   white-space: nowrap;
+}
+.nd b,
+.nd i {
+  grid-area: 1 / 1;
 }
 .nd b {
   font-weight: 400;
@@ -141,10 +145,9 @@ button {
 }
 .nd i {
   font-style: normal;
-  position: absolute;
-  inset: 0;
   display: grid;
   place-items: center;
+  padding: 0 7px;
   transform: translateY(110%);
   transition: transform 0.45s var(--via);
 }

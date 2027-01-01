@@ -2,11 +2,11 @@
 
 **Descrizione:** {senza_agg} gare per il ricovero dei cani andate deserte, annullate o chiuse senza un vincitore, dal {anno1} al {anno2}, dai dati aperti ANAC.
 
-# Gare per i canili senza aggiudicazione
+# Gare per i canili senza vincitore
 
-Questi {senza_agg} CIG sono di gare che non hanno prodotto un contratto. Dicono che l’amministrazione ha cercato un gestore, e che da quella gara non è uscito un vincitore.
+In queste {senza_agg} gare l’amministrazione ha cercato un gestore e non c’è stato un vincitore.
 
-| Esito | Procedure |
+| Esito | Gare |
 | --- | --- |
 | Deserta: nessuna offerta | {sa_des} |
 | Annullata o revocata | {sa_ann} |
@@ -15,4 +15,4 @@ Questi {senza_agg} CIG sono di gare che non hanno prodotto un contratto. Dicono 
 | Non aggiudicata | {sa_non} |
 | Deserta, revocata o rifatta, secondo un atto | {sa_atto} |
 
-La gara si può ripetere, con un nuovo CIG. La nuova procedura, se è nei dati fino al {anno2} ed è stata aggiudicata, è nella pagina dell’amministrazione.
+La gara si può ripetere, con un nuovo CIG. La nuova gara, se è nei dati fino al {anno2} ed è stata aggiudicata, è nella pagina dell’amministrazione.

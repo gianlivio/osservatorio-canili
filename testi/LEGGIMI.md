@@ -15,6 +15,8 @@ Ogni file `.md` comincia con il titolo per Google e la descrizione; la riga con 
 - Le cifre non si scrivono: si mette il nome della cifra tra graffe, per esempio `{contratti}`. I nomi sono in `dati/cifre.json`. Un nome sbagliato ferma la build.
 - In `frasi.json` si possono spostare i segnaposto dentro la frase, o toglierne uno. Aggiungerne uno che il codice non conosce ferma la build. I nomi prima dei due punti non si cambiano.
 - Le frasi che finiscono in `_uno` valgono quando il contratto è uno solo.
+- Le frasi del gruppo `nd` sono quelle che si leggono sotto un «n.d.»: una per voce, perché il dato manca per ragioni diverse. Conviene che restino sotto le 27 lettere.
+- Il gruppo `note` riscrive gli appunti che stanno nei CSV: a sinistra il testo da riconoscere (un’espressione regolare), a destra come si legge nella pagina.
 - Nella home e in «Pagina non trovata» la barra ` / ` divide il titolo in due righe. Nella home i titoli delle sezioni si possono cambiare, non il loro ordine.
 - I collegamenti si scrivono `[testo](/indirizzo)`. Un CIG presente nei totali diventa da solo un collegamento al contratto.
 - `che-cose.md` è stato chiuso da Livio il 26 dicembre 2026: le sue frasi non si toccano senza di lui.

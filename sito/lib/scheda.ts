@@ -1,15 +1,18 @@
 import { type Contratto, type Escluso, type Soggetto, type Voce, enti, gestori, indirizzoCig, indirizzoEnte, indirizzoGestore } from "./dati";
 import { MESI, nomeBreve } from "./luoghi";
-import { euro, frase, html, maiuscola, piana } from "./testi";
+import { euro, frase, html, maiuscola, nota, piana } from "./testi";
 
-/** «n.d.» con la striscia che si solleva e dice perché il dato manca. */
-const ND = `<span class="nd" tabindex="0"><b>n.d.</b><i>${frase("sito.nd")}</i></span>`;
+/** «n.d.» con la striscia che si solleva e dice perché quel dato manca: la ragione cambia da voce a voce. */
+const nd = (perche: "esito" | "gestore" | "illeggibile" | "durata" | "struttura" | "importo" | "importo_nota") =>
+  `<span class="nd" tabindex="0"><b>n.d.</b><i>${frase(`nd.${perche}`)}</i></span>`;
 
 const collegamento = (indirizzo: string, testo: string) => `<a href="${html(indirizzo)}">${testo}</a>`;
 const esterno = (indirizzo: string, testo: string) =>
   `<a href="${html(indirizzo)}" target="_blank" rel="noopener">${testo}</a>`;
 const virgolette = (testo: string) => `«${html(testo)}»`;
 const conPunto = (testo: string) => html(testo) + (/[.?!]$/.test(testo) ? "" : ".");
+/** I passi dell'oggetto sono divisi da « | »: ciascuno ha le sue virgolette. */
+const passi = (testo: string) => html(testo).replace(/ \| /g, piana("scheda.tra_passi"));
 const conCollegamentiCig = (testo: string) =>
   html(testo).replace(/CIG ([0-9A-Z]{10})/g, (tutto, cig: string) => {
     const indirizzo = indirizzoCig(cig);
@@ -22,20 +25,42 @@ export const nomeSoggetto = (s: Soggetto) => (s.g !== undefined ? gestori[s.g].e
 export const soggettoHtml = (s: Soggetto) =>
   s.g !== undefined ? collegamento(indirizzoGestore(s.g), html(nomeSoggetto(s))) : html(nomeSoggetto(s));
 
-function gestoreDellaScheda(soggetti: Soggetto[]) {
-  if (!soggetti.length) return ND;
+const PRIMI = ["capogruppo", "consorzio"];
+/** Chi ha ricevuto il contratto, la capogruppo per prima. L'impresa ausiliaria non è un gestore. */
+export const aggiudicatari = (c: Contratto) =>
+  (c.soggetti ?? [])
+    .filter((s) => s.ruolo !== "ausiliaria")
+    .sort((a, b) => Number(PRIMI.includes(b.ruolo ?? "")) - Number(PRIMI.includes(a.ruolo ?? "")));
+const ausiliarie = (c: Contratto) => (c.soggetti ?? []).filter((s) => s.ruolo === "ausiliaria");
+
+function gestoreDellaScheda(c: Contratto) {
+  const soggetti = aggiudicatari(c);
+  if (!soggetti.length) return nd("gestore");
   const nomi = soggetti.map((s) => {
-    const conRuolo = s.ruolo && (soggetti.length > 1 || s.ruolo === "ausiliaria");
-    return (nomeSoggetto(s) ? soggettoHtml(s) : ND) + (conRuolo ? ` (${html(s.ruolo!)})` : "");
+    const conRuolo = s.ruolo && s.ruolo !== "singolo";
+    return (nomeSoggetto(s) ? soggettoHtml(s) : nd("illeggibile")) + (conRuolo ? ` (${html(s.ruolo!)})` : "");
   });
-  const soloAusiliaria = soggetti.every((s) => s.ruolo === "ausiliaria");
-  return nomi.join(", ") + (soloAusiliaria ? `. ${frase("scheda.ausiliaria")}` : "");
+  const senzaGliAltri = soggetti.length === 1 && ["capogruppo", "mandante"].includes(soggetti[0].ruolo ?? "");
+  return nomi.join("; ") + (senzaGliAltri ? `. ${frase("scheda.raggruppamento_nd")}` : "");
 }
 
-function gestoreDellaRiga(soggetti: Soggetto[] = []) {
+function ausiliariaDellaScheda(c: Contratto) {
+  const nomi = ausiliarie(c).map(soggettoHtml).join("; ");
+  return nomi && frase(aggiudicatari(c).length ? "scheda.ausiliaria_testo" : "scheda.ausiliaria_sola", { nome: nomi });
+}
+
+function gestoreDellaRiga(c: Contratto) {
+  const soggetti = aggiudicatari(c);
   const nome = soggetti.length ? nomeSoggetto(soggetti[0]) : "";
   if (!nome) return frase("scheda.gestore_nd");
-  return soggetti.length > 1 ? frase("scheda.e_altri", { nome: html(nome) }) : html(nome);
+  if (soggetti.length === 1) return html(nome);
+  return frase(soggetti.length === 2 ? "scheda.e_un_altro" : "scheda.e_altri", { nome: html(nome), n: soggetti.length - 1 });
+}
+
+/** L'importo mancante: la cifra che ANAC riporta è in nota, e quando somiglia a una tariffa la scheda lo dice. */
+function importoMancante(c: { notaImporto?: string; tariffa?: string }) {
+  if (c.tariffa) return `${nd("importo_nota")} ${frase("scheda.tariffa_testo", { importo: html(c.tariffa) })}`;
+  return c.notaImporto ? `${nd("importo_nota")} ${conPunto(nota(c.notaImporto))}` : nd("importo");
 }
 
 type Casella = [etichetta: string, contenuto: string | false | undefined, classe?: string];
@@ -60,28 +85,31 @@ function riga(r: { cig: string; mese: number; chi: string; oggetto: string; terz
 
 /** Un contratto. Nelle pagine dei gestori la riga porta il nome dell'amministrazione. */
 export function rigaContratto(c: Contratto, conEnte: boolean) {
-  const soggetti = c.soggetti ?? [];
   const importo =
     c.importo === undefined
-      ? `${ND} ${conPunto(c.notaImporto ?? piana("scheda.importo_manca"))}`
-      : euro(c.importo) + (c.notaImporto ? `<br>${conPunto(c.notaImporto)}` : "");
+      ? importoMancante(c)
+      : euro(c.importo) +
+        (c.notaImporto ? `<br>${conPunto(nota(c.notaImporto))}` : "") +
+        (c.tariffa ? `<br>${frase("scheda.tariffa_testo", { importo: html(c.tariffa) })}` : "");
+  const gruppo = piana(`parole.${c.procedura}`);
+  const dicitura = c.dicitura.toLowerCase();
   const corpo = caselle([
     ["oggetto_gara", c.gara && virgolette(c.gara), "ogg"],
     [c.gara ? "oggetto_lotto" : "oggetto", virgolette(c.oggetto), "ogg"],
     ["amministrazione", conEnte && collegamento(indirizzoEnte(c.ente), html(enti[c.ente].nome))],
     ["importo", importo],
-    ["tariffa", c.tariffa && frase("scheda.tariffa_testo", { importo: html(c.tariffa) })],
-    ["doppione", c.doppione && `${conCollegamentiCig(c.doppione)}.`],
-    ["procedura", `${maiuscola(frase(`parole.${c.procedura}`))}<br><span class="dic">${frase("scheda.dicitura", { dicitura: html(c.dicitura.toLowerCase()) })}</span>`],
-    ["esito", c.esito ? maiuscola(frase(`parole.${c.esito}`)) : ND],
-    ["gestore", gestoreDellaScheda(soggetti)],
-    ["durata", (c.durata ? `${html(c.durata)}.` : ND) + (c.passo ? ` ${frase("scheda.nell_oggetto", { passo: html(c.passo) })}` : "")],
-    ["periodo", c.periodo && virgolette(c.periodo)],
+    ["doppione", c.doppione && conCollegamentiCig(nota(c.doppione))],
+    ["procedura", maiuscola(gruppo) + (dicitura === gruppo ? "" : `<br><span class="dic">${frase("scheda.dicitura", { dicitura: html(dicitura) })}</span>`)],
+    ["esito", c.esito ? maiuscola(frase(`parole.${c.esito}`)) : nd("esito")],
+    ["gestore", gestoreDellaScheda(c)],
+    ["impresa_ausiliaria", ausiliariaDellaScheda(c)],
+    ["durata", (c.durata ? `${html(c.durata)}.` : nd("durata")) + (c.passo ? ` ${frase("scheda.nell_oggetto", { passo: passi(c.passo) })}` : "")],
+    ["periodo", c.periodo && `«${passi(c.periodo)}»`],
     ["durata_anac", c.durataAnac !== undefined && frase("scheda.durata_anac_testo", { n: c.durataAnac })],
-    ["opzione", c.opzione && frase("scheda.opzione_testo", { passo: html(c.opzione) })],
-    ["refuso", c.refuso && `${virgolette(c.refuso[0])}. ${conPunto(c.refuso[1])}`],
-    ["struttura", c.struttura ? frase(`scheda.struttura_${c.struttura}`) : ND],
-    ["cattura", c.cattura && frase("scheda.cattura_testo")],
+    ["opzione", c.opzione && frase("scheda.opzione_testo", { passo: passi(c.opzione) })],
+    ["refuso", c.refuso && `${virgolette(c.refuso[0])}. ${conPunto(nota(c.refuso[1]))}`],
+    ["struttura", c.struttura ? frase(`scheda.struttura_${c.struttura}`) : nd("struttura")],
+    ["cattura", c.cattura && frase(`scheda.cattura_${c.cattura}`)],
     ["riscontro", frase(`scheda.riscontro_${c.riscontro}`)],
     ["cig", c.cig, "ogg"],
     ["fonte", atto(c.documento, c.fonte)],
@@ -89,7 +117,7 @@ export function rigaContratto(c: Contratto, conEnte: boolean) {
   return riga({
     cig: c.cig,
     mese: c.mese,
-    chi: conEnte ? html(nomeBreve(enti[c.ente])) : gestoreDellaRiga(soggetti),
+    chi: conEnte ? html(nomeBreve(enti[c.ente])) : gestoreDellaRiga(c),
     oggetto: c.oggetto,
     terza: frase(`parole.${c.procedura}`),
     importo: c.importo,
@@ -102,12 +130,12 @@ export function rigaVoce(v: Voce, senzaAggiudicazione: boolean) {
   const corpo = caselle([
     ["oggetto", virgolette(v.oggetto), "ogg"],
     ["amministrazione", v.ente === undefined ? html(v.nome) : collegamento(indirizzoEnte(v.ente), html(v.nome))],
-    ["importo", v.importo === undefined ? ND : euro(v.importo)],
+    ["importo", v.importo === undefined ? importoMancante(v) : euro(v.importo)],
     ["oggetto_gara", v.gara && virgolette(v.gara), "ogg"],
-    ["nota_importo", v.notaImporto && html(v.notaImporto)],
+    ["nota_importo", v.importo !== undefined && v.notaImporto && conPunto(nota(v.notaImporto))],
     ["esito_anac", v.esitoAnac && html(maiuscola(v.esitoAnac.toLowerCase()))],
-    ["nota_esito", v.notaEsito && html(maiuscola(v.notaEsito))],
-    ["ricerca", v.ricerca && html(maiuscola(v.ricerca))],
+    ["nota_esito", v.notaEsito && conPunto(maiuscola(nota(v.notaEsito)))],
+    ["ricerca", v.ricerca && conPunto(maiuscola(nota(v.ricerca)))],
     ["procedura_anac", html(maiuscola(v.dicitura.toLowerCase()))],
     ["documento", v.documento && html(v.documento)],
     ["cig", v.cig, "ogg"],

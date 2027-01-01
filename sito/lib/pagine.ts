@@ -4,8 +4,8 @@ import {
   enti, gestori, gestoriDi, indirizzoEnte, indirizzoGestore, province, regioni,
 } from "./dati";
 import { MESI, delComune, diProvincia, diRegione, ilComune, inRegione, nomeBreve } from "./luoghi";
-import { anno, nomeSoggetto, perAnno, rigaContratto, soggettoHtml } from "./scheda";
-import { euro, frase, html, numero, piana } from "./testi";
+import { aggiudicatari, anno, nomeSoggetto, perAnno, rigaContratto, soggettoHtml } from "./scheda";
+import { euro, frase, html, piana } from "./testi";
 
 /** Una pagina composta secondo i dati: amministrazione, gestore, provincia, regione. */
 export type PaginaDati = {
@@ -40,14 +40,13 @@ function periodo(l: Contratto[]) {
 const inFila = (voci: string[]) =>
   voci.length < 2 ? voci.join("") : voci.slice(0, -1).join(", ") + piana("parole.e") + voci.at(-1);
 
-/** «18 affidamenti diretti, 6 procedure negoziate e 5 con un’altra procedura». */
+/** «un affidamento diretto, 6 procedure negoziate e 5 contratti con altre procedure». */
 function contaProcedure(l: Contratto[]) {
   const quante = (p: Procedura) => l.filter((c) => c.procedura === p).length;
   const presenti = PROCEDURE.filter((p) => quante(p));
   return presenti.map((p) => {
     const n = quante(p);
-    if (p === "altra" && presenti.length > 1) return { p, n, testo: piana("parole.con_altra", { n }) };
-    return { p, n, testo: `${numero(n)} ${piana(`parole.${n === 1 ? p : PLURALI[p]}`)}` };
+    return { p, testo: n === 1 ? piana(`parole.un_${p}`) : piana(`parole.piu_${p}`, { n }) };
   });
 }
 
@@ -67,7 +66,8 @@ function fraseProcedure(l: Contratto[]) {
 function fraseEsito(l: Contratto[]) {
   const n = l.filter((c) => !c.esito).length;
   if (!n) return "";
-  return l.length === 1 ? frase("esito.solo") : n === 1 ? frase("esito.uno") : frase("esito.molti", { n });
+  if (n === l.length) return frase(n === 1 ? "esito.solo" : "esito.tutti");
+  return n === 1 ? frase("esito.uno") : frase("esito.molti", { n });
 }
 
 const unisci = (...frasi: (string | false)[]) => frasi.filter(Boolean).join(" ");
@@ -94,10 +94,14 @@ function conta<K>(l: Contratto[], chiavi: (c: Contratto) => K[]) {
 /** I contratti per anno. Nelle amministrazioni si vedono anche gli anni vuoti, riuniti. */
 function contrattiPerAnno(l: Contratto[], conEnte: boolean) {
   const anni = perAnno(l);
-  const vuoto = (da: number, a: number) =>
-    da > a || conEnte || l.length === 1
-      ? ""
-      : `<section class="anno vuoti"><h2><span>${da === a ? a : `${da}–${a}`}</span></h2><p>${frase("amministrazione.anno_vuoto")}</p></section>`;
+  let spiegato = false;
+  const vuoto = (da: number, a: number) => {
+    if (da > a || conEnte || l.length === 1) return "";
+    // la spiegazione si legge una volta per pagina
+    const testo = frase(spiegato ? "amministrazione.anno_vuoto_breve" : "amministrazione.anno_vuoto");
+    spiegato = true;
+    return `<section class="anno vuoti"><h2><span>${da === a ? a : `${da}–${a}`}</span></h2><p>${testo}</p></section>`;
+  };
   const pezzi = anni.map(
     (x, i) =>
       vuoto(x.anno + 1, i ? anni[i - 1].anno - 1 : ULTIMO_ANNO) +
@@ -136,6 +140,7 @@ function chiGestisce(ente: Ente, l: Contratto[]) {
       }
     } else if (soggetti.length) {
       frasi.push(frase("chi_gestisce.piu_gestori", { n: soggetti.length }));
+      if (soggetti.reduce((t, s) => t + s.contratti, 0) > l.length) frasi.push(frase("chi_gestisce.piu_conta"));
       elenco = nomi(
         soggetti.map((s) => ({ indirizzo: s.g === undefined ? undefined : indirizzoGestore(s.g), nome: nomeSoggetto(s), quanti: s.contratti })),
       );
@@ -146,7 +151,7 @@ function chiGestisce(ente: Ente, l: Contratto[]) {
   }
   return sezione(
     frase("chi_gestisce.titolo"),
-    paragrafo(unisci(...frasi)) + elenco + paragrafo(frase("chi_gestisce.indirizzo"), "n"),
+    paragrafo(unisci(...frasi)) + elenco + paragrafo(frase(ente.tipo === "comuni" ? "chi_gestisce.indirizzo" : "chi_gestisce.indirizzo_ente"), "n"),
   );
 }
 
@@ -157,7 +162,9 @@ export function paginaEnte(i: number): PaginaDati {
   const uno = l.length === 1 ? "_uno" : "";
   const valori = { n: l.length, periodo: periodo(l), nome: ente.nome, del_comune: delComune(ente) };
   const luoghi = [...new Set([ente.provincia, ente.regione].filter(Boolean))];
-  let descrizione = piana(`amministrazione.descrizione_${ente.tipo === "comuni" ? "comune" : "ente"}${uno}`, valori);
+  // la descrizione promette i gestori soltanto quando nella pagina ce n'è almeno uno
+  const senza = comune && !ente.soggetti.some(nomeSoggetto) ? "_senza" : "";
+  let descrizione = piana(`amministrazione.descrizione_${comune ? "comune" : "ente"}${uno}${senza}`, valori);
   if (!comune && descrizione.length > LUNGHEZZA_DESCRIZIONE) descrizione = piana(`amministrazione.descrizione_ente${uno}_breve`, valori);
   const prima = comune
     ? frase("amministrazione.prima_comune", {
@@ -165,7 +172,7 @@ export function paginaEnte(i: number): PaginaDati {
         contratti: l.length === 1 ? piana("parole.un_contratto") : quantiContratti(l.length),
         periodo: valori.periodo,
       })
-    : frase(`amministrazione.prima_ente${uno}`, { nome: html(ente.nome), contratti: quantiContratti(l.length), periodo: valori.periodo });
+    : frase(`amministrazione.prima_ente${uno}`, { contratti: quantiContratti(l.length), periodo: valori.periodo });
   return {
     titoloGoogle: piana(comune ? "amministrazione.titolo_comune" : "amministrazione.titolo_ente", { nome: nomeBreve(ente) }),
     descrizione,
@@ -173,7 +180,7 @@ export function paginaEnte(i: number): PaginaDati {
     sopra: luoghi.join(", "),
     nome: nomeBreve(ente),
     testo: unisci(prima, fraseProcedure(l), fraseEsito(l)),
-    nota: frase("amministrazione.importo"),
+    nota: frase(`amministrazione.importo${uno}`),
     corpo: chiGestisce(ente, l) + contrattiPerAnno(l, false),
     fondo: frase("amministrazione.fondo"),
   };
@@ -193,21 +200,28 @@ export function paginaGestore(i: number): PaginaDati {
   const conRuolo = (ruolo: string) => l.filter((c) => c.soggetti?.some((s) => s.g === i && s.ruolo === ruolo)).length;
   const fraseRuolo = (ruolo: string) => {
     const n = conRuolo(ruolo);
+    if (n && l.length === 1) return frase(`gestore.${ruolo}_solo`);
     return n === 1 ? frase(`gestore.${ruolo}_uno`) : n > 1 && frase(`gestore.${ruolo}`, { n });
   };
+  // l'importo è di tutti gli aggiudicatari, anche quando ANAC ne riporta uno solo di un raggruppamento
+  const condivisi = l.filter((c) => {
+    const tutti = aggiudicatari(c);
+    return tutti.length > 1 || ["capogruppo", "mandante"].includes(tutti[0]?.ruolo ?? "");
+  }).length;
+  const { unito, refuso } = gestore;
+  const documento = unito && `<a href="${html(unito.fonte)}" target="_blank" rel="noopener">${html(unito.documento)}</a>`;
   const note = unisci(
     gestore.omonimo && frase("gestore.omonimo"),
     fraseRuolo("capogruppo"),
     fraseRuolo("mandante"),
-    conRuolo("capogruppo") + conRuolo("mandante") > 0 && frase("gestore.raggruppamento"),
     fraseRuolo("consorzio"),
-    !!gestore.unito &&
-      frase("gestore.unito", {
-        codice: gestore.codice,
-        altro: gestore.unito.codice,
-        documento: `<a href="${html(gestore.unito.fonte)}" target="_blank" rel="noopener">${html(gestore.unito.documento)}</a>`,
-      }),
-    !!gestore.refuso && frase("gestore.refuso", { codice: gestore.codice, altro: gestore.refuso }),
+    condivisi > 0 && frase(l.length === 1 ? "gestore.condiviso_solo" : condivisi === 1 ? "gestore.condiviso_uno" : "gestore.condiviso", { n: condivisi }),
+    !!unito &&
+      !!documento &&
+      (refuso
+        ? frase("gestore.unito_refuso", { codice: gestore.codice, altro: unito.codice, refuso, documento })
+        : frase("gestore.unito", { codice: gestore.codice, altro: unito.codice, documento })),
+    !!refuso && !unito && frase("gestore.refuso", { codice: gestore.codice, altro: refuso }),
   );
   const prima = l.length === 1 ? "gestore.prima_uno" : perEnte.length === 1 ? "gestore.prima_un_ente" : "gestore.prima";
   return {
@@ -217,7 +231,7 @@ export function paginaGestore(i: number): PaginaDati {
     sopra: gestore.etichetta !== gestore.nome ? piana("gestore.codice", { codice: gestore.codice }) : "",
     nome: gestore.nome,
     testo: unisci(frase(prima, { ...valori, nome: html(gestore.nome), ente: html(ente) }), fraseProcedure(l), fraseEsito(l)),
-    nota: frase("gestore.importo"),
+    nota: frase(l.length === 1 ? "gestore.importo_uno" : "gestore.importo"),
     corpo:
       (note && sezione("", paragrafo(note))) +
       (perEnte.length > 1
@@ -255,6 +269,7 @@ function sezioneGestori(l: Contratto[]) {
   const senza = l.filter((c) => !c.soggetti).length;
   const testo = unisci(
     suoi.length === 1 ? frase("zona.gestori_uno") : frase("zona.gestori_molti", { n: suoi.length }),
+    suoi.reduce((t, [, n]) => t + n, 0) > new Set(l.filter((c) => gestoriDi(c).length)).size && frase("chi_gestisce.piu_conta"),
     senza === 1 ? frase("zona.gestori_nd_uno") : senza > 1 && frase("zona.gestori_nd", { n: senza }),
   );
   return sezione(
@@ -270,9 +285,9 @@ export function paginaProvincia(i: number): PaginaDati {
   return {
     titoloGoogle: piana("provincia.titolo", valori),
     descrizione: piana(l.length === 1 ? "provincia.descrizione_uno" : "provincia.descrizione", valori),
-    tipo: piana("provincia.tipo"),
-    sopra: l[0].regione ?? enti[l[0].ente].regione,
-    nome: nome,
+    tipo: html(l[0].regione ?? enti[l[0].ente].regione),
+    sopra: "",
+    nome: piana("provincia.nome", valori),
     testo: testoZona(l, piana("provincia.dove", valori)),
     nota: frase("provincia.nota"),
     corpo: sezioneGestori(l) + sezioneAmministrazioni(l),
@@ -294,11 +309,13 @@ export function paginaRegione(i: number): PaginaDati {
     .filter(([p]) => p && p !== "n.d.")
     .map(([p, n]) => ({ indirizzo: `/province/${province.find((x) => x.nome === p)!.slug}`, nome: p, quanti: n }))
     .sort((a, b) => confronta(a.nome, b.nome));
-  const affidati = () => {
-    if (grandi.length === 1) return frase("regione.affidati_uno");
-    const voci = contaProcedure(grandi).map(({ n, testo }, j) => (j ? testo : testo.replace(" ", n === 1 ? " è " : " sono ")));
-    return frase("regione.affidati_testo", { n: grandi.length, elenco: inFila(voci) });
-  };
+  const senzaProvincia = l.length - sueProvince.reduce((t, p) => t + p.quanti, 0);
+  const affidati = () =>
+    unisci(
+      grandi.length > 1 ? frase("regione.affidati_testo", { n: grandi.length }) : frase(l.length === 1 ? "regione.affidati_solo" : "regione.affidati_uno"),
+      fraseProcedure(grandi),
+      l.length > grandi.length && frase("regione.affidati_altri"),
+    );
   return {
     titoloGoogle: piana("regione.titolo", valori),
     descrizione: piana(l.length === 1 ? "regione.descrizione_uno" : "regione.descrizione", valori),
@@ -308,8 +325,11 @@ export function paginaRegione(i: number): PaginaDati {
     testo: testoZona(l, dove),
     nota: quanti >= MOLTI_CONTRATTI ? frase("regione.nota_comune", { ente: html(ilComune(enti[primo])), n: quanti }) : frase("regione.nota"),
     corpo:
-      (grandi.length ? sezione(frase("regione.affidati"), paragrafo(affidati()) + paragrafo(frase("regione.affidati_nota"), "n")) : "") +
-      (sueProvince.length > 1 ? sezione(frase("regione.province"), nomi(sueProvince)) : "") +
+      (grandi.length ? sezione(frase("regione.affidati"), paragrafo(affidati()) + paragrafo(frase("regione.affidati_soglia"), "n")) : "") +
+      (sueProvince.length > 1 ? sezione(
+            frase("regione.province"),
+            nomi(senzaProvincia ? [...sueProvince, { nome: piana("regione.provincia_nd"), quanti: senzaProvincia }] : sueProvince),
+          ) : "") +
       (regione.generici
         ? sezione(
             frase("regione.fuori"),

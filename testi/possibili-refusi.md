@@ -4,7 +4,7 @@
 
 # Possibili refusi
 
-In {refusi} casi un valore della fonte sembra scritto male. Ciascuno riguarda un contratto diverso. I valori elencati sono quelli scritti negli archivi di ANAC. Dai dati non si capisce se l’errore sia nato nell’amministrazione, in ANAC o in un altro passaggio. Il sito non corregge questi valori. Nelle schede li riporta come sono scritti, tranne due nomi, che diventano «n.d.», e un codice, che è omesso.
+In {refusi} casi un valore della fonte sembra scritto male. Ciascuno è in un contratto diverso. I valori elencati sono quelli scritti negli archivi di ANAC. Dai dati non si capisce se l’errore sia nato nell’amministrazione, in ANAC o in un altro passaggio. Il sito non corregge questi valori. Nelle schede li riporta come sono scritti, tranne due nomi, che diventano «n.d.», e un codice, che è omesso.
 
 Un codice fiscale di 11 cifre contiene la propria verifica: l’ultima cifra si calcola dalle altre dieci. Se il conto non torna, almeno una cifra è sbagliata. Il codice 01233130953, che non torna, compare in contratti di quattro Comuni diversi.
 

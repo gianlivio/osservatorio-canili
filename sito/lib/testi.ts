@@ -48,6 +48,11 @@ export const piana = (chiave: string, valori: Valori = {}) => unPunto(riempi(mod
 /** Una frase in HTML. I valori devono essere già protetti con `html()`. */
 export const frase = (chiave: string, valori: Valori = {}) => unPunto(riempi(inRiga(modello(chiave)), valori, chiave));
 
+const NOTE = (frasi.note as unknown as [string, string][]).map(([da, a]) => [new RegExp(da), a] as const);
+/** Le note dei file sono appunti di lavoro: `note`, in frasi.json, dice come si leggono nelle pagine. */
+export const nota = (testo: string) =>
+  maiuscola(NOTE.reduce((t, [da, a]) => t.replace(da, a), testo).trim()).replace(/(?<=\p{L})'(?=\p{L})/gu, "’");
+
 /** «Mimiani s.r.l.» in fondo a una frase non prende un secondo punto. */
 const unPunto = (testo: string) => testo.replace(/\.(<\/a>)?\.(?!\.)/g, ".$1");
 

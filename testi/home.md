@@ -16,18 +16,17 @@ Questo sito raccoglie quei contratti dai dati aperti di ANAC, l’Autorità nazi
 
 - **{contratti} contratti** comprendono il ricovero o la custodia dei cani. Quelli da 40.000 euro in su sono {contratti_40}.
 - **{amministrazioni} amministrazioni** li hanno firmati o messi a gara. I Comuni sono {comuni}; le altre sono unioni di Comuni, aziende sanitarie, centrali di committenza, Province e altri enti.
-- **{pag_gestori} pagine** raccolgono i contratti di chi li ha ricevuti, secondo il codice fiscale. Non è il numero dei gestori, perché ANAC ne riporta alcuni con due codici e non tutti si sono potuti unire.
-- **{senza_aggiudicatario} contratti** sono senza aggiudicatario nei dati, e il gestore è «n.d.». In {senza_entrambi} casi manca anche l’esito, e il contratto può non essere stato aggiudicato. {senza_agg_ante2024} sono anteriori al 2024.
+- **{pag_gestori} pagine** raccolgono i contratti dei gestori, una per codice fiscale. Ditte individuali e professionisti non ne hanno una, e chi nei dati compare con due codici può averne due.
+- **{senza_aggiudicatario} contratti** non hanno nei dati un aggiudicatario, cioè chi li ha ricevuti, e il gestore è «n.d.». Di questi, {senza_agg_ante2024} sono anteriori al 2024. In {senza_entrambi} manca anche l’esito, e il contratto può non essere stato aggiudicato.
 - **{omessi} contratti** sono di ditte individuali o professionisti. Il nome della persona è omesso; in {con_insegna} si legge l’insegna.
 
 La somma degli importi non c’è, perché i contratti hanno durate diverse. A Melilli uno del dicembre 2023 copre nove giorni, dal 23 al 31. A Campi Salentina uno del 2021 prevede dieci anni.
 
 ## Regione per regione
 
-Il numero dei contratti dipende anche dalla loro durata. Un Comune che ne firma uno ogni tre mesi ne conta dodici in tre anni; un altro, con un contratto triennale, ne conta uno. Da queste cifre non si può quindi dedurre quanti cani ci siano in una regione, né quanto si spenda. Anche ogni lotto e ogni proroga con un proprio CIG conta come un contratto.
+Il numero dei contratti dipende anche dalla loro durata. Un Comune che ne firma uno ogni tre mesi ne conta dodici in tre anni; un altro, con un contratto triennale, ne conta uno. Conta come un contratto anche ogni lotto e ogni proroga con un proprio CIG. Da queste cifre non si può quindi dedurre quanti cani ci siano in una regione, né quanto si spenda.
 
-Dal 2024 entrano nei dati molti contratti di importo minore. Guardare soltanto quelli da 40.000 euro in su evita questo salto, ma non rende gli anni confrontabili: tra questi, la quota senza esito va dal {q40_min}% del {q40_amin} al {q40_max}% del {q40_amax}.
-
+Dal 2024 entrano nei dati molti contratti di importo minore. Per questo accanto a ogni regione c’è anche il numero di quelli da 40.000 euro in su. Perché gli anni non si possono confrontare è spiegato nella [Metodologia](/metodologia#perche-gli-anni-non-si-possono-confrontare). Per {reg_nd} contratti la regione è n.d.
 
 ## Come leggere un contratto
 

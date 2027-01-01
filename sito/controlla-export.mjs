@@ -62,6 +62,8 @@ function righe(pagina) {
       mese: r.match(/class="mese">([^<]+)/)[1],
       importo: r.match(/class="imp">([^<]+)/)[1],
       scheda: r.slice(r.indexOf("<dl>"), r.indexOf("</dl>")),
+      // la dicitura di ANAC si legge quando è diversa dal nome del gruppo; altrimenti è il gruppo stesso
+      procedura: (r.match(/class="dic">[^<:]*: ([^<]+)/) ?? r.match(/<dt>Procedura<\/dt><dd>([^<]+)/))?.[1].toLowerCase(),
     }));
   });
 }
@@ -79,7 +81,7 @@ let diversi = 0;
 for (const c of perimetro) {
   const r = dove.get(c.cig);
   const importo = c.importo_lotto !== "" && !isNaN(c.importo_lotto) ? euro(c.importo_lotto) : "n.d.";
-  const giusto = r && r.anno === c.anno && r.mese === MESI[c.mese - 1] && r.importo === importo && r.scheda.includes(c.procedura.toLowerCase().replace(/'/g, "&#39;"));
+  const giusto = r && r.anno === c.anno && r.mese === MESI[c.mese - 1] && r.importo === importo && r.procedura === c.procedura.toLowerCase().replace(/'/g, "&#39;");
   if (!giusto) diversi++ < 5 && errori.push(`${c.cig}: la riga non corrisponde al CSV`);
   const ente = c.codice_amministrazione;
   if (r && paginaDi.has(ente)) verifica(paginaDi.get(ente) === r.u, `${ente} ha i contratti in due pagine`);

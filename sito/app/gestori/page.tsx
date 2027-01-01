@@ -11,7 +11,7 @@ export const metadata = metadati(testo.titoloGoogle, testo.descrizione, "/gestor
 const riga = (g: (typeof gestori)[number]) =>
   `<li class="c"><a class="gr" href="/gestori/${g.slug}"><span class="a">${html(g.etichetta)}</span><span>${
     g.contratti === 1 ? piana("parole.contratto") : piana("parole.contratti", { n: g.contratti })
-  }</span><span>${g.enti === 1 ? piana("parole.ente") : piana("parole.enti", { n: g.enti })}</span><span>${g.da === g.a ? g.a : `${g.da}–${g.a}`}</span></a></li>`;
+  }</span><span>${g.enti === 1 ? piana("parole.amministrazione") : piana("parole.amministrazioni", { n: g.enti })}</span><span>${g.da === g.a ? g.a : `${g.da}–${g.a}`}</span></a></li>`;
 
 /** I gestori in ordine alfabetico, divisi per iniziale; i nomi che cominciano con una cifra stanno insieme. */
 function perIniziale() {
