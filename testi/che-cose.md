@@ -42,7 +42,7 @@ Il Comune, un’associazione o un privato. Per i canili sanitari la legge 281/91
 
 Quando il servizio è affidato con un contratto pubblico, i dati dicono con quale procedura. Queste sono le più frequenti:
 
-- **Gara**: l’ufficio pubblica un bando e sceglie l’offerta migliore secondo i criteri che il bando stabilisce.
+- **Procedura aperta**: l’ufficio pubblica un bando e sceglie l’offerta migliore secondo i criteri che il bando stabilisce. È la gara in senso stretto.
 - **Procedura negoziata**: l’ufficio consulta alcuni operatori e sceglie tra loro. Può farlo senza pubblicare un bando.
 - **Affidamento diretto**: l’ufficio sceglie a chi dare il lavoro senza una gara. Sotto una certa soglia di importo la legge lo permette.
 
@@ -65,7 +65,7 @@ Le leggi sul randagismo stabiliscono, tra l’altro, che cosa fare di un cane ch
 | Paese | Chi se ne occupa | Che cosa succede al cane non reclamato |
 | --- | --- | --- |
 | Gran Bretagna | L’autorità locale | Dopo sette giorni può essere venduto, ceduto o soppresso |
-| India | Le amministrazioni locali | Viene sterilizzato, vaccinato e riportato dov’era. Dal 2025 la Corte suprema esclude scuole, ospedali e stazioni: da lì il cane va in un rifugio |
+| India | Le amministrazioni locali | Viene sterilizzato, vaccinato e riportato dov’era. Dal 2025 la Corte suprema esclude scuole, ospedali e stazioni: da lì il cane va in un rifugio. I cani rabbiosi, incurabili o pericolosi possono essere soppressi |
 | Italia | I Comuni, con i servizi veterinari pubblici | Dopo sessanta giorni può essere ceduto. Non può essere soppresso, salvo malattia grave o incurabile o comprovata pericolosità |
 | Paesi Bassi | Il Comune | Dopo due settimane può essere venduto o ceduto. Se non è possibile, può essere soppresso |
 | Spagna | I Comuni | Resta in un centro in attesa di adozione. È vietato sopprimerlo per mancanza di posti o di adottanti. La legge non si applica ai cani da caccia |
@@ -75,6 +75,6 @@ La differenza riguarda anche i contratti. Dove un cane non può essere soppresso
 
 L’Organizzazione mondiale per la salute animale raccomanda di unire più misure, tra cui la registrazione dei cani, il controllo delle nascite e l’adozione. Aggiunge che la soppressione, da sola, non è efficace.
 
-## Che cosa non trovi qui
+## Che cosa non c’è in questo sito
 
 Nei dati sui contratti non ci sono cani da adottare, né indirizzi e orari dei canili, né il numero dei cani ricoverati. Per queste informazioni bisogna rivolgersi al canile o al Comune. Come sono stati scelti i contratti, e quali limiti hanno i dati, è spiegato nella pagina [Metodologia](/metodologia).

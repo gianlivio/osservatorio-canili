@@ -4,7 +4,7 @@ Progetto di Livio. Rispondere in italiano. Le decisioni sono sue, una alla volta
 
 ## Prima di tutto
 - `git push`, pubblicazioni, dominio: soltanto con il suo sì esplicito. Prima del push dirgli quanti file produce l'esportazione.
-- Hosting: Cloudflare Pages gratuito, stesso account dell'Osservatorio Accoglienza. Mai Vercel. Le 500 build al mese valgono per tutto l'account: pubblicare poche volte.
+- Hosting: Cloudflare Pages gratuito. Mai Vercel. Le build sono 500 al mese: pubblicare poche volte.
 - Il layout è stato approvato da Livio il 1° gennaio 2027. Non si cambia senza proporlo a lui.
 
 ## Dati
