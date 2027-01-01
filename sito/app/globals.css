@@ -626,7 +626,12 @@ h1 {
 .enti a:hover span:first-child {
   transform: translateX(12px);
 }
+.enti span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .enti .q {
+  flex: none;
   font: 13px/1.9 var(--m);
   white-space: nowrap;
 }
@@ -1042,6 +1047,7 @@ td.nw {
 }
 .esc p {
   max-width: 80ch;
+  overflow-wrap: anywhere;
 }
 .esc .k {
   transition: transform 0.35s var(--via);

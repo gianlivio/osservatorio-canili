@@ -170,7 +170,7 @@ const Sito = (() => {
   const mostra = async () => {
     await carica();
     const testo = campo.value.trim();
-    const q = normale(testo);
+    const q = normale(testo).replace(/^comune (di )?(?=.)/, "");
     const trovate = !q
       ? []
       : voci
@@ -200,8 +200,11 @@ const Sito = (() => {
     clearTimeout(attesa);
     attesa = setTimeout(mostra, 90);
   });
-  campo.form.addEventListener("submit", (e) => {
+  // chi preme Invio subito dopo l'ultima lettera aspetta i risultati di quello che ha scritto
+  campo.form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    clearTimeout(attesa);
+    await mostra();
     $("a", uscita)?.click();
   });
 })();

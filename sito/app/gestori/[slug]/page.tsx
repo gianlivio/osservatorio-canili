@@ -2,6 +2,8 @@ import { Pagina } from "@/componenti/Pagina";
 import { gestori } from "@/lib/dati";
 import { paginaGestore } from "@/lib/pagine";
 import { metadati, paginaDati } from "@/lib/pezzi";
+import { percorso } from "@/lib/strutturati";
+import { leggiTesto } from "@/lib/testi";
 
 type Proprieta = { params: Promise<{ slug: string }> };
 
@@ -19,6 +21,6 @@ export async function generateMetadata(proprieta: Proprieta) {
 }
 
 export default async function Gestore(proprieta: Proprieta) {
-  const { pagina } = await trova(proprieta);
-  return <Pagina sezione="gestori" html={paginaDati(pagina)} />;
+  const { slug, pagina } = await trova(proprieta);
+  return <Pagina schema={percorso([leggiTesto("gestori").titolo.join(" "), "/gestori"], [pagina.nome, `/gestori/${slug}`])} sezione="gestori" html={paginaDati(pagina)} />;
 }

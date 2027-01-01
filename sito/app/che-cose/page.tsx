@@ -1,6 +1,7 @@
 import { Pagina } from "@/componenti/Pagina";
 import { foto, metadati, paginaLunga } from "@/lib/pezzi";
 import { leggiTesto } from "@/lib/testi";
+import { percorso } from "@/lib/strutturati";
 
 const testo = leggiTesto("che-cose");
 
@@ -10,5 +11,5 @@ const SONNO = `<div class="sonno" aria-hidden="true"><div class="branda">${foto(
 const VETRO = `<div class="corpo" aria-hidden="true"><div class="vetro">${foto("bianco")}</div></div>`;
 
 export default function CheCose() {
-  return <Pagina sezione="checose" html={paginaLunga(testo, { sopraLaRiga: SONNO, inFondo: VETRO })} foto="foto" script={["cani"]} poi={["/metodologia", "/fuori-dai-totali", "/dati"]} />;
+  return <Pagina schema={percorso([testo.titolo.join(" "), "/che-cose"])} sezione="checose" html={paginaLunga(testo, { sopraLaRiga: SONNO, inFondo: VETRO })} foto="foto" script={["cani"]} poi={["/metodologia", "/fuori-dai-totali", "/dati"]} />;
 }

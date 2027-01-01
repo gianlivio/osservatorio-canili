@@ -1,7 +1,8 @@
 import { Pagina } from "@/componenti/Pagina";
-import { province } from "@/lib/dati";
+import { enti, province } from "@/lib/dati";
 import { paginaProvincia } from "@/lib/pagine";
 import { metadati, paginaDati } from "@/lib/pezzi";
+import { passiLuogo, percorso } from "@/lib/strutturati";
 
 type Proprieta = { params: Promise<{ slug: string }> };
 
@@ -19,6 +20,8 @@ export async function generateMetadata(proprieta: Proprieta) {
 }
 
 export default async function Provincia(proprieta: Proprieta) {
-  const { pagina } = await trova(proprieta);
-  return <Pagina sezione="contratti" html={paginaDati(pagina)} />;
+  const { slug, pagina } = await trova(proprieta);
+  const { nome } = province.find((x) => x.slug === slug)!;
+  const regione = enti.find((e) => e.provincia === nome)?.regione ?? "";
+  return <Pagina schema={percorso(...passiLuogo({ regione, provincia: nome }))} sezione="contratti" html={paginaDati(pagina)} />;
 }

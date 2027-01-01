@@ -3,6 +3,7 @@ import { gestori } from "@/lib/dati";
 import { elenco, filtro, metadati, titoloAppeso } from "@/lib/pezzi";
 import { anno } from "@/lib/scheda";
 import { frase, html, leggiTesto, piana, slug, testoInRiga } from "@/lib/testi";
+import { percorso } from "@/lib/strutturati";
 
 const testo = leggiTesto("gestori");
 
@@ -30,5 +31,5 @@ export default function Gestori() {
   const contenuto = `${titoloAppeso(testo.titolo.join(" "))}
 <div class="pi"><p>${testoInRiga(primo)}</p>${altri.map((p) => `<p class="n leggi">${testoInRiga(p)}</p>`).join("")}</div>
 ${filtro("ricerca.filtro_gestori", gestori.length)}<div class="capo"><div>${colonne}</div></div>${elenco(perIniziale())}`;
-  return <Pagina sezione="gestori" html={contenuto} script={["medaglie"]} poi={["/che-cose", "/metodologia", "/dati"]} />;
+  return <Pagina schema={percorso([testo.titolo.join(" "), "/gestori"])} sezione="gestori" html={contenuto} script={["medaglie"]} poi={["/che-cose", "/metodologia", "/dati"]} />;
 }

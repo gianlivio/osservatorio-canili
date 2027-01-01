@@ -2,6 +2,7 @@ import { Pagina } from "@/componenti/Pagina";
 import { enti } from "@/lib/dati";
 import { paginaEnte } from "@/lib/pagine";
 import { metadati, paginaDati } from "@/lib/pezzi";
+import { passiLuogo, percorso } from "@/lib/strutturati";
 
 type Proprieta = { params: Promise<{ slug: string }> };
 
@@ -19,6 +20,7 @@ export async function generateMetadata(proprieta: Proprieta) {
 }
 
 export default async function Ente(proprieta: Proprieta) {
-  const { pagina } = await trova(proprieta);
-  return <Pagina sezione="contratti" html={paginaDati(pagina)} />;
+  const { slug, pagina } = await trova(proprieta);
+  const ente = enti.find((x) => x.tipo === "enti" && x.slug === slug)!;
+  return <Pagina schema={percorso(...passiLuogo(ente), [ente.nome, `/enti/${slug}`])} sezione="contratti" html={paginaDati(pagina)} />;
 }

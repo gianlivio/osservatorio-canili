@@ -1,6 +1,7 @@
 import { Pagina } from "@/componenti/Pagina";
 import { LETTURA, conIndice, metadati, titolo } from "@/lib/pezzi";
 import { frase, html, leggiTesto, testoInRiga } from "@/lib/testi";
+import { insiemeDeiDati } from "@/lib/strutturati";
 
 const testo = leggiTesto("dati");
 
@@ -20,5 +21,5 @@ export default function Dati() {
   const contenuto = `${LETTURA}${titolo(testo.titolo.join(" "))}
 <div class="pi">${righe.filter((r) => !r.startsWith("|")).map((p) => `<p>${testoInRiga(p)}</p>`).join("")}</div>
 <ul class="porte file">${porte}</ul>${conIndice(testo.corpo.slice(taglio), "padding-top:90px")}`;
-  return <Pagina sezione="dati" html={contenuto} poi={["/metodologia", "/fuori-dai-totali", "/possibili-refusi"]} />;
+  return <Pagina schema={insiemeDeiDati(file)} sezione="dati" html={contenuto} poi={["/metodologia", "/fuori-dai-totali", "/possibili-refusi"]} />;
 }

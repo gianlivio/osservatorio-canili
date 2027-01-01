@@ -36,7 +36,7 @@ for (const percorso of prima) {
   } else if (percorso.endsWith(".html")) {
     const pagina = readFileSync(percorso, "utf8");
     const pulita = pagina
-      .replace(/<script\b(?![^>]*\bsrc="\/js\/)[^>]*>[\s\S]*?<\/script>/g, "")
+      .replace(/<script\b(?![^>]*(?:\bsrc="\/js\/|\btype="application\/ld\+json"))[^>]*>[\s\S]*?<\/script>/g, "")
       .replace(/<link\b[^>]*\bas="script"[^>]*>/g, "");
     writeFileSync(percorso, pulita);
     pesoPrima += pagina.length;

@@ -2,6 +2,7 @@ import { Pagina } from "@/componenti/Pagina";
 import { regioni } from "@/lib/dati";
 import { apertura, foto, metadati, porte } from "@/lib/pezzi";
 import { cifraInTesta, estrai, frase, html, leggiTesto, piana, sezioni, testoInRiga } from "@/lib/testi";
+import { sito } from "@/lib/strutturati";
 
 const testo = leggiTesto("home");
 
@@ -42,5 +43,5 @@ ${["con", "omesso", "senza"].map((g) => `<p class="gruppo"><b></b> ${frase(`punt
 ${blocco(comeLeggere.titolo, paragrafi(comeLeggere.paragrafi))}
 ${blocco(perSaperne.titolo, porte(perSaperne.voci))}
 <div class="orlo" aria-hidden="true"><div class="cani piccoli">${foto("quinto")}${foto("quattro")}</div></div>`;
-  return <Pagina sezione="contratti" id="home" html={contenuto} foto="foto_punti" script={["termo", "cane", "cani", "giochi"]} />;
+  return <Pagina schema={sito(testo.descrizione)} sezione="contratti" id="home" html={contenuto} foto="foto_punti" script={["termo", "cane", "cani", "giochi"]} />;
 }

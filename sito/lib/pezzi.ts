@@ -83,7 +83,7 @@ export function metadati(titolo: string, descrizione: string, indirizzo?: string
   return {
     title: titolo,
     description: descrizione,
-    openGraph: { title: titolo, description: descrizione, siteName: piana("sito.nome"), locale: "it_IT", type: "website" },
+    openGraph: { title: titolo, description: descrizione, siteName: piana("sito.nome"), locale: "it_IT", type: "website", ...(INDIRIZZO && indirizzo && { url: indirizzo }) },
     ...(INDIRIZZO && indirizzo && { alternates: { canonical: indirizzo } }),
   };
 }

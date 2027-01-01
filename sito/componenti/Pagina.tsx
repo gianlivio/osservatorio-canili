@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { ReactNode } from "react";
+import { jsonLd } from "@/lib/strutturati";
 import { continua, frase, piana } from "@/lib/testi";
 
 type Sezione = "contratti" | "gestori" | "checose" | "metodologia" | "dati";
@@ -32,11 +33,14 @@ type Proprieta = {
   /** La riga con le foto, per le pagine in cui compare un cane. */
   foto?: "foto" | "foto_punti";
   script?: string[];
+  /** I dati strutturati della pagina, da `lib/strutturati.ts`. */
+  schema?: Record<string, unknown>;
 };
 
-export function Pagina({ sezione, html, id = "contenuto", poi = [], foto, script = [] }: Proprieta) {
+export function Pagina({ sezione, html, id = "contenuto", poi = [], foto, script = [], schema }: Proprieta) {
   return (
     <>
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />}
       <a className="salta" href={`#${id}`}>{piana("sito.salta")}</a>
       <header className="top">
         <a href="/">{piana("sito.nome")}</a>
