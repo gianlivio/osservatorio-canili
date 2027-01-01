@@ -68,7 +68,7 @@ Guardare soltanto i contratti da 40.000 euro in su evita l’effetto dello Smart
 
 ## L’importo
 
-È l’importo del lotto comunicato ad ANAC. Non è la somma versata. I dati non dicono se comprenda l’IVA, e si trovano casi diversi: a Porto Cesareo (B282D4C3B1) è senza IVA, a Terruggia (B592A27E42) la comprende. ANAC non precisa quali servizi comprenda. In {imp_altri} contratti l’importo riguarda anche altro, e la scheda lo dice: la raccolta dei rifiuti in {imp_rif}, lavori sull’edificio in {imp_lav}, la raccolta delle carcasse in {imp_carc}.
+È l’importo del lotto comunicato ad ANAC. La somma versata può essere diversa. I dati non dicono se comprenda l’IVA, e si trovano casi diversi: a Porto Cesareo (B282D4C3B1) è senza IVA, a Terruggia (B592A27E42) la comprende. ANAC non precisa quali servizi comprenda. In {imp_altri} contratti l’importo riguarda anche altro, e la scheda lo dice: la raccolta dei rifiuti in {imp_rif}, lavori sull’edificio in {imp_lav}, la raccolta delle carcasse in {imp_carc}.
 
 In {importi_nd} contratti l’importo è n.d. In {importi_piccoli} la cifra va da un centesimo a 12 euro; in {importi_zero} manca o è zero. L’ultimo è di Gimigliano, in provincia di Catanzaro: ANAC riporta {gimigliano} euro, e nessun documento trovato conferma la cifra. Questi importi non entrano in nessun calcolo.
 
@@ -76,7 +76,7 @@ Il sito non pubblica la somma degli importi, perché i contratti hanno durate di
 
 La tariffa giornaliera per cane non è un dato che ANAC riporti, e il sito non la usa come indicatore. In {indizi} contratti, però, l’importo è una cifra tra 1,50 e 7 euro. Può essere una tariffa scritta al posto del totale, e la scheda la segnala come indizio.
 
-La soglia da 1,50 a 7 euro è una scelta di Claude, e non viene da ANAC né da una norma. L’indizio non è un dato verificato.
+La soglia da 1,50 a 7 euro è una scelta di Claude.
 
 La pagina [«Che cos’è»](/che-cose) riporta un costo giornaliero tra 3,50 e 4,50 euro per cane. La cifra non viene dai dati sui contratti. È scritta in una circolare del Ministero della Salute del 31 marzo 2010, la n. 5909, letta nella citazione che ne fa la [delibera ANAC n. 527 del 2025](https://www.anticorruzione.it/documents/91439/279767323/Delibera+n.+527+del+17+dicembre+2025.pdf/e799550b-c8cd-1356-82a4-2936a68f2bcc?t=1768320249870). L’originale non si è trovato sui siti ufficiali.
 
@@ -163,7 +163,7 @@ Alcuni valori della fonte sembrano scritti male: un codice fiscale con una cifra
 
 In {ref_dur} contratti il possibile refuso riguarda la durata o il periodo. Se il numero e l’unità di tempo restano leggibili e nessuna data li contraddice, la durata è riportata; in {ref_dur_nd} casi è n.d. Una data di inizio è segnalata quando precede di almeno due anni il mese associato al CIG e il periodo è ancora in corso. La soglia è una scelta di Claude.
 
-Non sono tutti i refusi dei dati. Un codice o una data possono essere sbagliati e sembrare giusti.
+Altri refusi possono essere sfuggiti: un codice o una data sbagliati, se sono scritti in una forma valida, non si riconoscono.
 
 ## Amministrazioni e luoghi
 
@@ -216,7 +216,7 @@ I contratti che poggiano su un atto sono più dei {riammessi} rientrati dall’e
 
 ## I controlli fatti
 
-Alcuni contratti estratti a caso sono stati letti due volte, e il secondo lettore non conosceva le risposte del primo. I lettori sono agenti di Claude e non persone, e possono sbagliare allo stesso modo. L’accordo misura se la lettura si ripete, non se è giusta.
+Alcuni contratti estratti a caso sono stati letti due volte, e il secondo lettore non conosceva le risposte del primo. I lettori sono agenti di Claude, e possono sbagliare allo stesso modo.
 
 - **Contratti persi.** In due campioni di {camp_scartati} CIG scartati c’era, in ciascuno, un contratto sul ricovero scartato per errore. Uno è ora nei totali, l’altro è tra le gare senza vincitore. Un errore su {camp_scartati} lascia un margine ampio: i contratti persi potevano essere da {ic_a_min} a {ic_a_max} sui {pop_a} scartati del primo elenco, e da {ic_b_min} a {ic_b_max} sui {pop_b} del secondo. Altri {camp_cattura} CIG riguardavano la cattura e sono nell’elenco [«Sola cattura»](/fuori-dai-totali/sola-cattura). Su un centro di sterilizzazione e degenza i lettori non concordano, e il contratto è rimasto fuori. I due lettori hanno dato la stessa risposta in {camp_a_ok} casi su {camp_scartati} nel primo campione e in {camp_b_ok} nel secondo.
 - **Contratti inclusi per errore.** Su {camp_inclusi} contratti estratti a caso dai {pop_c} inclusi al momento del controllo, {camp_non_pert} non erano pertinenti e sono stati tolti dai totali. I due lettori hanno dato la stessa risposta in {camp_c_ok} casi; nell’altro il secondo lettore ha segnalato la pubblicazione di un bando, e il contratto è uscito. Con {camp_non_pert} errori su {camp_inclusi}, tra tutti gli inclusi di allora quelli non pertinenti potevano essere da {ic_c_min} a {ic_c_max}.

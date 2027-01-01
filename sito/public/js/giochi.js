@@ -683,7 +683,6 @@
         E[0].classList.toggle("su", Q > 0.8);
         E[1].classList.toggle("su", N > 0.6);
         E[2].classList.toggle("su", Q > 0.8);
-        $("b", E[0]).textContent = migliaia(fila[0].length + (N > 0.6 ? 0 : fila[1].length));
       }
       if (m || sporco || (G < 0.999 && !quieto)) {
         disegna(t);
@@ -725,7 +724,8 @@
           Array.from({ length: n }, (_, i) => i)
             .sort((a, b) => nome[a].localeCompare(nome[b]) || C[a].k - C[b].k || a - b)
             .forEach((i) => fila[+c.stato[i]].push(i));
-          E.forEach((e, s) => ($("b", e).textContent = migliaia(fila[s].length)));
+          /* chi ha il nome omesso ha un aggiudicatario: la prima cifra comprende la seconda */
+          E.forEach((e, s) => ($("b", e).textContent = migliaia(fila[s].length + (s ? 0 : fila[1].length))));
           misura();
         })
         .catch(() => {});

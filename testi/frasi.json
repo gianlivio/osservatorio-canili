@@ -1,12 +1,12 @@
 {
   "punti": {
-    "sparsi": "Ogni punto è un contratto, non un cane.",
-    "cane": "Ogni punto è un contratto, non un cane. Toccandone uno si accendono quelli dello stesso ente.",
+    "sparsi": "Un punto per ogni contratto.",
+    "cane": "Toccando un punto si accendono quelli dello stesso ente.",
     "gruppi": "Gli stessi contratti, divisi secondo l’aggiudicatario.",
-    "ordine": "In ogni gruppo gli enti sono in ordine alfabetico. Più contratti non vuol dire più cani.",
-    "con": "con aggiudicatario",
-    "omesso": "con aggiudicatario, nome della persona omesso",
-    "senza": "aggiudicatario non riportato da ANAC",
+    "ordine": "In ogni gruppo gli enti sono in ordine alfabetico.",
+    "con": "{n} con aggiudicatario",
+    "omesso": "di cui {n} con il nome della persona omesso",
+    "senza": "{n} senza aggiudicatario nei dati ANAC",
     "nd": ", aggiudicatario non riportato",
     "ancora": "Tocca ancora per aprire"
   },
@@ -23,8 +23,8 @@
     "voce_dati": "Dati",
     "piede": "Osservatorio Canili raccoglie i contratti pubblici per il ricovero dei cani randagi dai dati aperti di ANAC, l’Autorità nazionale anticorruzione. Non è un sito di ANAC né di un’amministrazione pubblica.",
     "sotto_piede": "Dati ANAC fino a dicembre {anno2} · Dati CC BY-SA 4.0, codice MIT · Errori e rettifiche: {recapito}",
-    "foto": "Giottino, Frida, Pablo, Dea, Lola, Pucita, Cipolla e Nespola sono stati soccorsi e adottati da volontari, che li hanno fotografati. Nessuno dei cani delle foto viene dai contratti raccolti qui.",
-    "foto_punti": "Giottino, Frida, Pablo, Dea, Lola, Pucita, Cipolla e Nespola sono stati soccorsi e adottati da volontari, che li hanno fotografati. Nessuno dei cani delle foto viene dai contratti raccolti qui. Il cane di punti viene da una foto di [Leonid Mamchenkov](https://www.flickr.com/photos/mamchenkov/134522154), CC BY 2.0.",
+    "foto": "Giottino, Frida, Pablo, Dea, Lola, Pucita, Cipolla e Nespola sono stati soccorsi e adottati da volontari, che li hanno fotografati.",
+    "foto_punti": "Giottino, Frida, Pablo, Dea, Lola, Pucita, Cipolla e Nespola sono stati soccorsi e adottati da volontari, che li hanno fotografati. Il cane di punti viene da una foto di [Leonid Mamchenkov](https://www.flickr.com/photos/mamchenkov/134522154), CC BY 2.0.",
     "firma": "Un progetto di",
     "indice": "In questa pagina",
     "continua": "Continua a leggere"
@@ -172,7 +172,7 @@
     "unito": "ANAC riporta questo gestore con due codici fiscali, {codice} e {altro}. Li attribuisce allo stesso soggetto un documento pubblico ({documento}).",
     "refuso": "ANAC riporta questo gestore con due codici fiscali, {codice} e {altro}. Il secondo è un [possibile refuso](/possibili-refusi).",
     "amministrazioni": "Con quali amministrazioni",
-    "importo": "Gli importi sono quelli comunicati ad ANAC. Non sono il guadagno del gestore, che con quel denaro paga il personale, il cibo e le cure. L’elenco può essere incompleto: per {senza_aggiudicatario} contratti su {contratti} ANAC non riporta un aggiudicatario.",
+    "importo": "Gli importi sono quelli comunicati ad ANAC. Con quel denaro il gestore paga il personale, il cibo e le cure. L’elenco può essere incompleto: per {senza_aggiudicatario} contratti su {contratti} ANAC non riporta un aggiudicatario.",
     "fondo": "Telefono e orari non sono nei dati. Per segnalare un errore o chiedere una rettifica si scrive a {recapito}, indicando il CIG.",
     "capogruppo_solo": "Nel contratto è capogruppo di un raggruppamento.",
     "mandante_solo": "Nel contratto fa parte di un raggruppamento, e la capogruppo è un’altra impresa.",
@@ -181,14 +181,14 @@
     "condiviso_uno": "In un contratto gli aggiudicatari sono più d’uno. L’importo li riguarda tutti insieme, e i dati non dicono come sia diviso.",
     "condiviso": "In {n} contratti gli aggiudicatari sono più d’uno. L’importo li riguarda tutti insieme, e i dati non dicono come sia diviso.",
     "unito_refuso": "ANAC riporta questo gestore con tre codici fiscali. Un documento pubblico ({documento}) attribuisce {codice} e {altro} allo stesso soggetto. Il terzo, {refuso}, è un [possibile refuso](/possibili-refusi).",
-    "importo_uno": "L’importo è quello comunicato ad ANAC. Non è il guadagno del gestore, che con quel denaro paga il personale, il cibo e le cure. Il gestore può avere altri contratti: per {senza_aggiudicatario} su {contratti} ANAC non riporta un aggiudicatario."
+    "importo_uno": "L’importo è quello comunicato ad ANAC. Con quel denaro il gestore paga il personale, il cibo e le cure. Il gestore può avere altri contratti: per {senza_aggiudicatario} su {contratti} ANAC non riporta un aggiudicatario."
   },
   "provincia": {
     "titolo": "Canili in provincia {di_provincia}: contratti e gestori",
     "descrizione": "{n} contratti per il ricovero dei cani in provincia {di_provincia}, {periodo}: gestori e amministrazioni, dai dati aperti ANAC.",
     "descrizione_uno": "Un contratto per il ricovero dei cani in provincia {di_provincia}, {periodo}, dai dati aperti ANAC.",
     "dove": "della provincia {di_provincia}",
-    "nota": "La provincia è quella dell’amministrazione, non del canile. Il numero dei contratti dipende anche dalla loro durata, e non dice quanti cani ci siano.",
+    "nota": "La provincia è quella dell’amministrazione; il canile può trovarsi altrove. Il numero dei contratti dipende anche dalla loro durata.",
     "nome": "Provincia {di_provincia}"
   },
   "regione": {
@@ -196,8 +196,8 @@
     "descrizione": "{n} contratti per il ricovero dei cani randagi {in_regione}, {periodo}: procedure e amministrazioni, dai dati aperti ANAC.",
     "descrizione_uno": "Un contratto per il ricovero dei cani randagi {in_regione}, {periodo}, dai dati aperti ANAC.",
     "tipo": "Regione",
-    "nota": "Il numero dei contratti non misura il randagismo: dipende anche dalla loro durata.",
-    "nota_comune": "Il numero dei contratti non misura il randagismo: dipende anche dalla loro durata. Chi ne firma uno ogni tre mesi ne conta dodici in tre anni. Nella regione il numero più alto, {n}, lo ha {ente}.",
+    "nota": "Il numero dei contratti dipende anche dalla loro durata.",
+    "nota_comune": "Il numero dei contratti dipende anche dalla loro durata. Chi ne firma uno ogni tre mesi ne conta dodici in tre anni. Nella regione il numero più alto, {n}, lo ha {ente}.",
     "affidati": "Come sono stati affidati",
     "affidati_testo": "I contratti da 40.000 euro in su sono {n}.",
     "affidati_uno": "Un contratto è da 40.000 euro in su.",

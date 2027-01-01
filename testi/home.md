@@ -32,7 +32,7 @@ Dal 2024 entrano nei dati molti contratti di importo minore. Per questo accanto 
 
 Ogni contratto ha un CIG, il codice di dieci caratteri con cui si ritrova negli archivi di ANAC. L’oggetto è scritto dall’amministrazione e qui è riportato com’è, errori compresi: in {randaggi} contratti i cani sono «randaggi».
 
-Dove un dato manca si legge «n.d.», cioè non disponibile. Non vuol dire zero.
+Dove un dato manca si legge «n.d.», cioè non disponibile.
 
 ## Per saperne di più
 

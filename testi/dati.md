@@ -4,7 +4,7 @@
 
 # Dati da scaricare
 
-I file contengono i contratti del sito e gli elenchi fuori dai totali. Non dicono quanti siano i cani randagi, né quanti stiano in canile.
+I file contengono i contratti del sito e gli elenchi fuori dai totali.
 
 | File | Righe | Che cosa contiene |
 | --- | --- | --- |

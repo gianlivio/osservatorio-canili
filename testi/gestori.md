@@ -8,4 +8,4 @@ Qui ci sono le società, le cooperative, le associazioni e gli enti che nei dati
 
 Mancano le ditte individuali e i professionisti, di cui il sito omette il nome. I loro contratti sono nelle pagine delle amministrazioni.
 
-Non è l’elenco dei canili italiani. Un gestore può averne più di uno, e mancano i canili gestiti dai Comuni con il proprio personale.
+Un gestore può avere più di un canile. Quelli che i Comuni gestiscono con il proprio personale qui non compaiono.

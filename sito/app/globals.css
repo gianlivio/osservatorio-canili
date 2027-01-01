@@ -1458,7 +1458,9 @@ main:focus {
 }
 .dida span {
   grid-area: 1/1;
-  transition: opacity 0.4s;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
 }
 .tela .gruppo {
   position: absolute;
@@ -1470,7 +1472,10 @@ main:focus {
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s;
+  visibility: hidden;
+  transition:
+    opacity 0.35s,
+    visibility 0.35s;
 }
 .tela .gruppo b {
   font: 400 21px/1 var(--d);
@@ -1478,9 +1483,11 @@ main:focus {
 }
 .tela .gruppo.su {
   opacity: 1;
+  visibility: visible;
 }
 .dida span.no {
   opacity: 0;
+  visibility: hidden;
 }
 .branco .cif {
   padding: 0 0 0 var(--pad);
