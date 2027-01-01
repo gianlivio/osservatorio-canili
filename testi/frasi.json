@@ -1,4 +1,15 @@
 {
+  "punti": {
+    "sparsi": "Ogni punto è un contratto, non un cane.",
+    "cane": "Ogni punto è un contratto, non un cane. Toccandone uno si accendono quelli dello stesso ente.",
+    "gruppi": "Gli stessi contratti, divisi secondo l’aggiudicatario.",
+    "ordine": "In ogni gruppo gli enti sono in ordine alfabetico. Più contratti non vuol dire più cani.",
+    "con": "con aggiudicatario",
+    "omesso": "con aggiudicatario, nome della persona omesso",
+    "senza": "aggiudicatario non riportato da ANAC",
+    "nd": ", aggiudicatario non riportato",
+    "ancora": "Tocca ancora per aprire"
+  },
   "sito": {
     "nome": "Osservatorio Canili",
     "recapito": "rettifiche@osservatoriocanili.org",
@@ -16,9 +27,7 @@
     "foto_punti": "Foto: [Ken Bosma](https://www.flickr.com/photos/kretyen/2570846609), CC BY 2.0, ritagliata e in bianco e nero. Il cane di punti viene da una foto di [Leonid Mamchenkov](https://www.flickr.com/photos/mamchenkov/134522154), CC BY 2.0",
     "firma": "Un progetto di",
     "indice": "In questa pagina",
-    "continua": "Continua a leggere",
-    "punto": "Ogni punto è un contratto, non un cane.",
-    "vuoto": "Dove il punto è vuoto, ANAC non riporta chi lo ha ricevuto."
+    "continua": "Continua a leggere"
   },
   "continua": {
     "/che-cose": ["Che cos’è un canile e chi lo paga", "La legge 281/91, il canile sanitario e il canile rifugio, il costo per cane."],

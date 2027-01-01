@@ -31,8 +31,9 @@ export default function Home() {
   const contenuto = `${apertura(testo.titolo, sub.valore)}
 <p class="sotto">${sotto.valore}</p>
 <section class="testo">${inizio.map((p) => `<p class="v">${entra(p)}</p>`).join("")}</section>
-<section class="branco"><div class="tela" aria-hidden="true"><canvas></canvas><div class="chi-e"></div>
-<p class="dida"><span>${frase("sito.punto")}</span><span class="no">${frase("sito.vuoto")}</span></p></div>
+<section class="branco"><div class="tela" aria-hidden="true"><canvas></canvas><div class="chi-e" data-nd="${frase("punti.nd")}" data-ancora="${frase("punti.ancora")}"></div>
+${["con", "omesso", "senza"].map((g) => `<p class="gruppo"><b></b> ${frase(`punti.${g}`)}</p>`).join("")}
+<p class="dida">${["sparsi", "cane", "gruppi", "ordine"].map((f, i) => `<span${i ? ' class="no"' : ""}>${frase(`punti.${f}`)}</span>`).join("")}</p></div>
 <h2 class="vh">${testoInRiga(leCifre.titolo)}</h2>
 <ul class="cif">${leCifre.voci.map(cifraInTesta).map((c) => `<li><b>${c.cifra}</b><p>${c.testo}</p></li>`).join("")}</ul></section>
 <div class="somma">${paragrafi(leCifre.paragrafi)}</div>

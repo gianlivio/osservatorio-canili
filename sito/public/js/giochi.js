@@ -185,7 +185,6 @@
     document.fonts.ready.then(() => {
       misura();
       setTimeout(passeggia, 2300);
-      setInterval(passeggia, 11000);
     });
     addEventListener("resize", misura);
   }
@@ -274,22 +273,12 @@
     const posa = (e, x, y) => {
       e.style.transform = `translate(${x.toFixed(1)}px,${(y - R + 1).toFixed(1)}px) rotate(${(x / R).toFixed(3)}rad)`;
     };
-    /* la riga che la pallina sta passando si accende e si spegne: vale per tutte allo stesso modo, e sul telefono fa le veci della mano */
+    /* sul telefono la riga che la pallina sta passando si segna con un filo; non si apre, perché nessuno l'ha scelta */
     const accendi = (r) => {
       if (r === attiva) return;
-      const m = (a, d) => {
-        a.classList.add("scatto");
-        a.style.setProperty("--ox", d ? "100%" : "0%");
-        a.style.setProperty("--oy", "50%");
-        a.style.setProperty("--sx", 0);
-        a.style.setProperty("--sy", 1);
-        void a.offsetWidth;
-        a.classList.remove("scatto");
-        a.classList.toggle("dentro", d);
-      };
-      attiva && !attiva.matches(":hover") && m(attiva, false);
+      attiva?.classList.remove("passa");
       attiva = r;
-      r && m(r, true);
+      r?.classList.add("passa");
     };
     const muovi = () => {
       if (!V.length) return;
@@ -343,7 +332,7 @@
       }
       A.classList.toggle("tocca", !!t);
       const r = nella ? null : righe.find((z) => y > z[0] && y <= z[1]);
-      accendi((k === 2 || m.tela) && !$(".rul a:hover") ? r?.[2] || null : null);
+      accendi(tocco && (k === 2 || m.tela) ? r?.[2] || null : null);
       if (s > V[3].i - V.vh * 0.1) orlo.classList.add("su");
     };
     const passo = () => {
@@ -423,15 +412,18 @@
     });
   }
 
-  /* --- un punto per contratto: si raccolgono in un cane, poi si mettono in fila --- */
+  /* --- un punto per contratto: si raccolgono in un cane, poi rispondono al titolo: chi li gestisce, per quanti ANAC lo riporta.
+     Il gruppo dipende soltanto da «stato»: 0 con aggiudicatario, 1 con aggiudicatario e nome omesso, 2 non riportato --- */
   if (branco) {
     const cv = $("canvas", tela),
       cx = cv.getContext("2d"),
       chi = $(".chi-e", tela),
       D = $$(".dida span", tela),
+      E = $$(".gruppo", tela),
       li = $$(".cif li", branco);
     let n = 0,
-      COL = 1;
+      fila = [[], [], []],
+      insieme = [];
     let W = 0,
       H = 0,
       dpr = 1,
@@ -441,7 +433,7 @@
       g = 0,
       G = 0,
       Q = 0,
-      K = 0,
+      N = 0,
       mx = -1e4,
       my = -1e4,
       forza = 0,
@@ -449,8 +441,11 @@
       cY,
       kX,
       kY,
+      aX,
+      aY,
       oX,
       oY,
+      stampi = {},
       rD,
       fa,
       X,
@@ -459,6 +454,9 @@
       rg = 2.2,
       sotto = -1,
       sporco = true;
+    let s1 = [],
+      s2 = [];
+    const migliaia = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, ".");
     let sem = 11;
     const caso = () => {
       sem = (sem * 16807) % 2147483647;
@@ -488,32 +486,59 @@
         cY[i] = caso() * H;
         rD[i] = limita(Math.hypot((kX[i] - x0) / (P.w * k) - 0.5, (kY[i] - y0) / (P.h * k) - 0.5) * 0.8 + caso() * 0.35);
       }
-      const lat = Math.min(libW * 0.98, H * (stretto ? 0.94 : 0.8)),
-        c = lat / COL,
-        gx = stretto ? (W - lat) / 2 : W - pad - lat;
-      rg = c * 0.33;
-      for (let i = 0; i < n; i++) {
-        const q = i % COL,
-          r = (i / COL) | 0;
-        oX[i] = gx + (q + 0.5) * c;
-        oY[i] = H - (COL - r - 0.5) * c - 2;
+      /* tre gruppi, stesso passo e punti uguali: l'area dice quanti sono. Sotto resta una corsia per la pallina */
+      const R = parseFloat(getComputedStyle(home).getPropertyValue("--R")) || 22,
+        et = stretto ? 23 : 42,
+        fondo = H - R * 2 - (stretto ? 6 : 12),
+        alto = fondo - et * 3 - (stretto ? 4 : H * 0.06),
+        largo = libW * (stretto ? 1 : 0.98),
+        alte = (col) => fila.reduce((s, f) => s + Math.ceil(f.length / col), 0);
+      let COL = 1,
+        c = 0;
+      for (let k = 30; k < 200; k++) {
+        const p = Math.min(largo / k, alto / alte(k));
+        if (p > c) [c, COL] = [p, k];
       }
+      const gx = stretto ? (W - c * COL) / 2 : W - pad - c * COL;
+      rg = c * 0.34;
+      let y = fondo - alte(COL) * c - et * 3;
+      const cima = fila.map((f) => {
+        const q = y + et;
+        y = q + Math.ceil(f.length / COL) * c;
+        return q;
+      });
+      fila.forEach((f, s) => {
+        E[s].style.transform = `translate(${cv.offsetLeft + gx}px,${cima[s] - (stretto ? 20 : 34)}px)`;
+        f.forEach((i, j) => {
+          oX[i] = aX[i] = gx + ((j % COL) + 0.5) * c;
+          oY[i] = aY[i] = cima[s] + (((j / COL) | 0) + 0.5) * c;
+          if (s !== 1) return;
+          /* finché non si staccano, i nomi omessi continuano il gruppo di chi ha un aggiudicatario */
+          const q = fila[0].length + j;
+          aX[i] = gx + ((q % COL) + 0.5) * c;
+          aY[i] = cima[0] + (((q / COL) | 0) + 0.5) * c;
+        });
+      });
+      stampi = {};
       Sito.piedi = cv.offsetLeft + x0 + P.w * k * 0.07 - (stretto ? 8 : 16);
       sporco = true;
       sveglia();
     };
+    /* i gruppi sono già formati, e gli anelli già vuoti, quando la loro cifra si legge */
     const bersagli = () => {
       const vh = innerHeight,
-        t = branco.getBoundingClientRect().top,
-        q = li[3].getBoundingClientRect(),
-        y = innerWidth <= 760 ? q.top - vh * 0.2 : q.top;
-      return [
-        limita((vh * 0.62 - t) / (vh * 0.95)),
-        limita((vh * 0.62 - y) / (vh * 0.62)),
-        limita((-y + vh * 0.02) / (vh * 0.42)),
-      ];
+        y = (e) => e.getBoundingClientRect().top / vh,
+        tra = (v, da, a) => limita((da - v) / (da - a)),
+        b =
+          innerWidth <= 760
+            ? [tra(y(branco), 0.62, -0.33), tra(y(li[3]), 1.14, 0.76), tra(y(li[4]), 0.98, 0.7)]
+            : [tra(y(branco), 0.62, -0.33), tra(y(li[3]), 0.9, 0.2), tra(y(li[4]), 0.6, 0.12)];
+      return quieto ? [1, Math.round(b[1]), Math.round(b[2])] : b;
     };
     const spr = (r, vuoto) => {
+      const k = vuoto + " " + r.toFixed(2);
+      if (stampi[k]) return stampi[k];
+      if (Object.keys(stampi).length > 60) stampi = {};
       const c = document.createElement("canvas"),
         d = Math.ceil((r + 1.5) * 2 * dpr);
       c.width = c.height = d;
@@ -521,16 +546,16 @@
       x.scale(dpr, dpr);
       x.translate(d / 2 / dpr, d / 2 / dpr);
       x.beginPath();
-      x.arc(0, 0, vuoto ? r - 0.35 : r, 0, 6.3);
+      x.arc(0, 0, vuoto ? r * 1.12 - 0.3 : r, 0, 6.3);
       if (vuoto) {
         x.strokeStyle = "#121212";
-        x.lineWidth = 0.9;
+        x.lineWidth = Math.min(1.1, r * 0.55);
         x.stroke();
       } else {
         x.fillStyle = "#121212";
         x.fill();
       }
-      return [c, d / dpr];
+      return (stampi[k] = [c, d / dpr]);
     };
     const disegna = (t) => {
       const fer = G >= 0.999,
@@ -541,7 +566,7 @@
         [p0, d0] = spr(r, 1),
         h1 = d1 / 2,
         h0 = d0 / 2,
-        lin = K * (n + 1);
+        svuota = mezzo(limita((Q - 0.3) / 0.45));
       cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx.clearRect(0, 0, W, H);
       const R = Math.min(70, W * 0.12),
@@ -562,12 +587,13 @@
           y = vy + dy * u + dx * s * 0.16;
         }
         if (Q > 0) {
-          const ri = 1 - ((i / COL) | 0) / COL,
-            u = limita(Q * 1.6 - ri * 0.45 - (fa[i] / 6.283) * 0.15),
+          /* si allentano tutti insieme, per poco, e si posano nel loro gruppo */
+          const u = limita(Q * 1.3 - (fa[i] / 6.283) * 0.3),
             w = liscio(u),
-            s = Math.sin(u * Math.PI);
-          x += (oX[i] - x) * w;
-          y += (oY[i] - y) * w - s * (H * 0.05) * (0.4 + fa[i] / 6.283);
+            s = Math.sin(u * Math.PI) * 0.1,
+            m = s1[i] ? mezzo(N) : 0;
+          x += (aX[i] + (oX[i] - aX[i]) * m - x) * w + (cX[i] - kX[i]) * s;
+          y += (aY[i] + (oY[i] - aY[i]) * m - y) * w + (cY[i] - kY[i]) * s;
         }
         if (fer) {
           const dx = x - mx,
@@ -586,24 +612,36 @@
         }
         X[i] = x;
         Y[i] = y;
-        const v = C && lin > i && C[i].v;
-        cx.drawImage(v ? p0 : p1, x - (v ? h0 : h1), y - (v ? h0 : h1), v ? d0 : d1, v ? d0 : d1);
+        if (!s2[i] || svuota < 1) {
+          cx.globalAlpha = s2[i] ? 1 - svuota : 1;
+          cx.drawImage(p1, x - h1, y - h1, d1, d1);
+        }
+        if (s2[i] && svuota > 0) {
+          cx.globalAlpha = svuota;
+          cx.drawImage(p0, x - h0, y - h0, d0, d0);
+        }
       }
-      if (sotto >= 0 && C && (Q < 0.02 || Q > 0.98)) {
-        const x = mano ? kX[sotto] : X[sotto],
-          y = mano ? kY[sotto] : Y[sotto];
-        cx.beginPath();
-        cx.arc(x, y, Math.max(6, r * 2.4), 0, 6.3);
+      cx.globalAlpha = 1;
+      if (sotto >= 0 && (Q < 0.02 || (Q > 0.98 && (N < 0.02 || N > 0.98)))) {
+        const x = X[sotto],
+          y = Y[sotto];
         cx.fillStyle = "#FFD23F";
-        cx.fill();
-        cx.lineWidth = 2;
         cx.strokeStyle = "#121212";
-        cx.stroke();
+        const segna = (i, r, l) => {
+          cx.beginPath();
+          cx.arc(X[i], Y[i], r, 0, 6.3);
+          cx.fill();
+          cx.lineWidth = l;
+          cx.stroke();
+        };
+        for (const i of insieme[C[sotto].k]) segna(i, Q < 0.5 ? (tocco ? 3.4 : 4.6) : r * 1.45, Q < 0.5 ? 1.5 : 1);
+        segna(sotto, Math.max(6, r * 2), 2);
         const c = C[sotto];
-        chi.textContent = `${c.e}, ${c.m}`;
+        const t = insieme[c.k].length;
+        chi.textContent = `${c.e} · ${t === 1 ? "1 contratto" : t + " contratti"}\n${c.m}${s2[sotto] ? chi.dataset.nd : ""}${tocco ? "\n" + chi.dataset.ancora : ""}`;
         const cw = chi.offsetWidth,
           bx = cv.offsetLeft + x;
-        chi.style.transform = `translate(${Math.min(bx - cw / 2, tela.clientWidth - cw - 10)}px,${y - 48 < 4 ? y + 18 : y - 48}px)`;
+        chi.style.transform = `translate(${Math.max(8, Math.min(bx - cw / 2, tela.clientWidth - cw - 10))}px,${y - chi.offsetHeight - 16 < 4 ? y + 18 : y - chi.offsetHeight - 16}px)`;
         chi.classList.add("su");
         cv.classList.add("mano");
       } else {
@@ -618,11 +656,6 @@
       const b = bersagli(),
         f = quieto ? 1 : 0.14;
       let m = 0;
-      if (quieto) {
-        b[0] = 1;
-        b[1] = 0;
-        b[2] = 0;
-      }
       const v = (a, z) => {
         const d = z - a;
         if (Math.abs(d) < 0.0006) return z;
@@ -631,14 +664,19 @@
       };
       G = v(G, b[0]);
       Q = v(Q, b[1]);
-      K = v(K, b[2]);
+      N = v(N, b[2]);
       const fz = mx > -999 && !tocco ? 1 : 0;
       if (Math.abs(fz - forza) > 0.01) {
         forza += (fz - forza) * 0.18;
         m = 1;
       } else forza = fz;
-      if (D[0]) {
-        D[1].classList.toggle("no", K < 0.05);
+      const fase = N > 0.6 ? 3 : Q > 0.5 ? 2 : G > 0.98 ? 1 : 0;
+      D.forEach((e, i) => e.classList.toggle("no", i !== fase));
+      if (n) {
+        E[0].classList.toggle("su", Q > 0.8);
+        E[1].classList.toggle("su", N > 0.6);
+        E[2].classList.toggle("su", Q > 0.8);
+        $("b", E[0]).textContent = migliaia(fila[0].length + (N > 0.6 ? 0 : fila[1].length));
       }
       if (m || sporco || (G < 0.999 && !quieto)) {
         disegna(t);
@@ -658,12 +696,11 @@
       ])
         .then(([p, c, { enti }]) => {
           n = p.p.length / 2;
-          COL = Math.ceil(Math.sqrt(n));
-          [cX, cY, kX, kY, oX, oY, rD, fa, X, Y] = Array.from({ length: 10 }, () => new Float32Array(n));
+          [cX, cY, kX, kY, aX, aY, oX, oY, rD, fa, X, Y] = Array.from({ length: 12 }, () => new Float32Array(n));
           /* ai punti si dà un ordine a strisce, così quando si mettono in fila si muovono come un tessuto */
           const a = Array.from({ length: n }, (_, i) => [p.p[i * 2], p.p[i * 2 + 1]]).sort((x, y) => x[1] - y[1]),
             o = [];
-          for (let r = 0; r < n; r += COL) o.push(...a.slice(r, r + COL).sort((x, y) => x[0] - y[0]));
+          for (let r = 0; r < n; r += 71) o.push(...a.slice(r, r + 71).sort((x, y) => x[0] - y[0]));
           p.p = o.flat();
           P = p;
           C = c.ente.map((e, i) => ({
@@ -671,8 +708,17 @@
             e: enti[e][0].replace(/^Comune di /, ""),
             url: enti[e][3],
             m: MESI[c.data[i] % 12] + " " + (2000 + Math.floor(c.data[i] / 12)),
-            v: c.vuoti[i] === "1",
+            k: e,
           }));
+          s1 = Array.from(c.stato, (s) => s === "1");
+          s2 = Array.from(c.stato, (s) => s === "2");
+          C.forEach((c, i) => (insieme[c.k] ||= []).push(i));
+          /* in ogni gruppo le amministrazioni sono in ordine alfabetico: quelle di uno stesso ente stanno vicine */
+          const nome = C.map((c) => Sito.normale(c.e));
+          Array.from({ length: n }, (_, i) => i)
+            .sort((a, b) => nome[a].localeCompare(nome[b]) || C[a].k - C[b].k || a - b)
+            .forEach((i) => fila[+c.stato[i]].push(i));
+          E.forEach((e, s) => ($("b", e).textContent = migliaia(fila[s].length)));
           misura();
         })
         .catch(() => {});
