@@ -1,7 +1,7 @@
 /* I cani che si incontrano scorrendo. Ognuno compare a modo suo; con «riduci movimento» restano fotografie.
    Ogni disegno gira soltanto mentre si vede. */
 (() => {
-  const { $, $$, limita, quieto } = Sito;
+  const { $, limita, quieto } = Sito;
   const morbido = (u) => u * u * (3 - 2 * u);
 
   /* Chiama passo(t) a ogni fotogramma finché risponde true e il pezzo è nello schermo */
@@ -102,90 +102,150 @@
     };
   }
 
-  /* --- i due della soglia: entrano a fasce da destra e da sinistra, dietro le lettere del titolo --- */
+  /* --- i due della soglia: si affacciano, poi seguono la mano con il muso e inclinano la testa.
+     La foto è una sola: una lente disegnata dalla scheda grafica sposta la testa e lascia fermo il corpo --- */
   const soglia = $(".soglia");
   if (soglia && !quieto) {
-    const immagini = $$("img", soglia);
-    const titolo = soglia.parentNode;
-    const tela = document.createElement("canvas");
-    const cx = tela.getContext("2d");
-    const intera = document.createElement("canvas");
-    const FASCE = 17;
-    const fasce = Array.from({ length: FASCE }, (_, i) => ({
-      verso: i % 2 ? 1 : -1,
-      x: (i % 2 ? 1 : -1) * (0.75 + ((i * 7) % 5) * 0.11), // in larghezze della pagina
-      v: 0,
-      parte: 90 * ((i * 5) % FASCE) * 0.55,
-    }));
+    // misure in pixel della foto: centro e raggi della testa, collo, naso, orecchie; poi i tempi di ciascuno
+    const TESTE = {
+      chiaro: { testa: [125, 88, 122, 96], collo: [125, 178], naso: [108, 106], orecchie: [34, 112, 220, 112], parte: 500, verso: -1 },
+      bruno: { testa: [95, 76, 104, 84], collo: [102, 152], naso: [85, 114], orecchie: [36, 26, 168, 44], parte: 1250, verso: 1 },
+    };
+    const VERTICI = "attribute vec2 a;varying vec2 p;uniform vec2 foto;void main(){p=vec2(a.x*1.6-.3,1.-a.y*1.3)*foto;gl_Position=vec4(a*2.-1.,0,1);}";
+    const COLORI = `precision highp float;varying vec2 p;uniform sampler2D t;uniform vec2 foto,collo,naso,guarda;
+uniform vec4 testa,orecchie;uniform float piega,scossa,fiato;
+vec2 gira(vec2 q,vec2 c,float a){float s=sin(a),k=cos(a);q-=c;return c+vec2(k*q.x+s*q.y,-s*q.x+k*q.y);}
+float colle(vec2 q,vec2 c,float r){vec2 d=(q-c)/r;return exp(-dot(d,d));}
+void main(){
+  float peso=1.-smoothstep(.72,1.62,length((p-testa.xy)/testa.zw));
+  vec2 q=gira(p,collo,piega*peso);
+  float r=testa.z;
+  q-=guarda*r*(.1*peso+.23*colle(q,naso,r*.55));
+  q=gira(q,orecchie.xy+vec2(r*.28,-r*.1),scossa*colle(q,orecchie.xy,r*.36));
+  q=gira(q,orecchie.zw+vec2(-r*.28,-r*.1),scossa*colle(q,orecchie.zw,r*.36));
+  float petto=colle(q,vec2(foto.x*.5,foto.y*.72),foto.y*.3);
+  q.x-=(q.x-foto.x*.5)*fiato*petto;
+  vec2 u=q/foto;
+  vec2 dentro=step(vec2(0.),u)*step(u,vec2(1.));
+  gl_FragColor=texture2D(t,u)*dentro.x*dentro.y;
+}`;
+    const lente = (foto, m) => {
+      const tela = document.createElement("canvas");
+      const gl = tela.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+      if (!gl) return null;
+      const programma = gl.createProgram();
+      for (const [tipo, testo] of [[gl.VERTEX_SHADER, VERTICI], [gl.FRAGMENT_SHADER, COLORI]]) {
+        const s = gl.createShader(tipo);
+        gl.shaderSource(s, testo);
+        gl.compileShader(s);
+        gl.attachShader(programma, s);
+      }
+      gl.linkProgram(programma);
+      if (!gl.getProgramParameter(programma, gl.LINK_STATUS)) return null;
+      gl.useProgram(programma);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(gl.getAttribLocation(programma, "a"), 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, foto);
+      for (const [che, come] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])
+        gl.texParameteri(gl.TEXTURE_2D, che, come);
+      const u = (nome) => gl.getUniformLocation(programma, nome);
+      gl.uniform2f(u("foto"), foto.naturalWidth, foto.naturalHeight);
+      gl.uniform4f(u("testa"), ...m.testa);
+      gl.uniform4f(u("orecchie"), ...m.orecchie);
+      gl.uniform2f(u("collo"), ...m.collo);
+      gl.uniform2f(u("naso"), ...m.naso);
+      const [guarda, piega, scossa, fiato] = ["guarda", "piega", "scossa", "fiato"].map(u);
+      return {
+        tela,
+        disegna(c) {
+          const scala = Math.min(2, devicePixelRatio || 1);
+          const [L, H] = [Math.round(tela.clientWidth * scala), Math.round(tela.clientHeight * scala)];
+          if (tela.width !== L || tela.height !== H) {
+            tela.width = L;
+            tela.height = H;
+          }
+          gl.viewport(0, 0, L, H);
+          gl.uniform2f(guarda, c.x.v, c.y.v);
+          gl.uniform1f(piega, c.piega.v);
+          gl.uniform1f(scossa, limita(-c.piega.d * 5 - c.x.d * 2, -0.45, 0.45));
+          gl.uniform1f(fiato, c.fiato);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        },
+      };
+    };
+    const molla = (v = 0) => ({ v, d: 0, meta: v });
+    const tira = (m, forza, freno) => {
+      m.d = (m.d + (m.meta - m.v) * forza) * freno;
+      m.v += m.d;
+    };
+    const cani = [];
     let inizio = 0;
-    let L = 0;
-    let H = 0;
-    let scala = 1;
     let mano = null;
-    const misura = () => {
-      scala = Math.min(2, devicePixelRatio || 1);
-      L = soglia.clientWidth;
-      H = soglia.clientHeight;
-      for (const c of [tela, intera]) {
-        c.width = Math.round(L * scala);
-        c.height = Math.round(H * scala);
-      }
-      const ci = intera.getContext("2d");
-      for (const i of immagini) {
-        const o = i.parentNode;
-        if (o.offsetWidth) ci.drawImage(i, o.offsetLeft * scala, o.offsetTop * scala, o.offsetWidth * scala, o.offsetHeight * scala);
-      }
-    };
-    const disegna = () => {
-      cx.clearRect(0, 0, tela.width, tela.height);
-      const alta = intera.height / FASCE;
-      fasce.forEach((f, i) => {
-        const y = Math.round(i * alta);
-        const h = Math.round((i + 1) * alta) - y;
-        cx.drawImage(intera, 0, y, intera.width, h, Math.round(f.x * L * scala), y, intera.width, h);
-      });
-    };
+    let manoT = -1e5;
+    let chiamati = 0;
     const sveglia = motore(soglia, (t) => {
       inizio ||= t;
-      let fermi = true;
-      const alta = H / FASCE;
-      fasce.forEach((f, i) => {
-        if (t - inizio < f.parte) return (fermi = false);
-        const vicina = mano === null ? 0 : limita(1 - Math.abs((i + 0.5) * alta - mano) / (H * 0.24));
-        const meta = (f.verso * morbido(vicina) * Math.min(60, L * 0.05)) / L;
-        f.v = (f.v + (meta - f.x) * 0.028) * 0.79;
-        f.x += f.v;
-        if (Math.abs(meta - f.x) * L < 0.3 && Math.abs(f.v) * L < 0.05) {
-          f.x = meta;
-          f.v = 0;
-        } else fermi = false;
+      const libera = t - manoT > 4000;
+      cani.forEach((c, i) => {
+        const s = t - inizio - c.m.parte;
+        // prima gli occhi sopra la riga, un'occhiata di qua e di là, poi tutto il cane
+        c.su.meta = s < 0 ? 0 : s < 1700 - i * 500 ? 0.36 : 1;
+        tira(c.su, 0.03, 0.82);
+        let [x, y, piega] = [0, 0, 0];
+        if (s < 1700) x = s < 800 ? -0.9 : 0.9;
+        else if (!libera && mano) {
+          const q = c.posto.getBoundingClientRect();
+          x = limita((mano[0] - q.left - q.width * 0.4) / 420, -1, 1);
+          y = limita((mano[1] - q.top - q.height * 0.25) / 380, -0.7, 1);
+          const vicino = limita(1 - Math.hypot(mano[0] - q.left - q.width * 0.4, mano[1] - q.top - q.height * 0.25) / 330);
+          piega = x * 0.1 + morbido(vicino) * 0.32 * c.m.verso;
+        } else {
+          // da soli: ogni tanto inclinano la testa, uno dopo l'altro
+          const giro = (s + i * 180) % 7600;
+          if (giro > 1900 && giro < 4000) piega = 0.33 * c.m.verso;
+          else if (giro > 5000 && giro < 6500) piega = -0.22 * c.m.verso;
+          x = giro > 4200 && giro < 5000 ? 0.7 * c.m.verso : -0.25;
+          y = limita(scrollY / 260);
+        }
+        const chiamato = t - chiamati - i * 140;
+        if (chiamato > 0 && chiamato < 1300) piega = 0.42 * c.m.verso;
+        c.x.meta = x;
+        c.y.meta = y;
+        c.piega.meta = piega;
+        tira(c.x, 0.03, 0.8);
+        tira(c.y, 0.03, 0.8);
+        tira(c.piega, 0.035, 0.81);
+        c.fiato = 0.014 * Math.sin(t / 620 + i * 2);
+        c.posto.style.transform = `translateY(${(Math.max(0, 1 - c.su.v) * 100).toFixed(2)}%)`;
+        c.lente.disegna(c);
       });
-      disegna();
-      return !fermi;
+      return true;
     });
-    pronte(immagini).then(() => {
-      misura();
-      soglia.append(tela);
-      soglia.classList.add("a-fasce");
-      new ResizeObserver(() => {
-        misura();
-        disegna();
-        sveglia();
-      }).observe(soglia);
+    const posti = Object.keys(TESTE).map((nome) => $(`.${nome}`, soglia));
+    pronte(posti.map((e) => $("img", e))).then(() => {
+      for (const posto of posti) {
+        const m = TESTE[posto.className];
+        const l = lente($("img", posto), m);
+        if (!l) continue;
+        $("img", posto).style.visibility = "hidden";
+        posto.append(l.tela);
+        posto.style.transform = "translateY(100%)";
+        cani.push({ m, posto, lente: l, su: molla(), x: molla(), y: molla(), piega: molla(), fiato: 0 });
+        posto.addEventListener("click", () => (chiamati = performance.now()));
+      }
+      soglia.classList.add("pronta");
+      if (cani.length) sveglia();
     });
-    titolo.addEventListener("pointermove", (e) => {
-      const r = soglia.getBoundingClientRect();
-      const sopra = immagini.some((i) => {
-        const q = i.getBoundingClientRect();
-        return e.clientX > q.left - 30 && e.clientX < q.right + 30 && e.clientY > q.top && e.clientY < q.bottom;
-      });
-      mano = sopra ? e.clientY - r.top : null;
-      sveglia();
-    });
-    titolo.addEventListener("pointerleave", () => {
-      mano = null;
-      sveglia();
-    });
+    const segui = (e) => {
+      mano = [e.clientX, e.clientY];
+      manoT = performance.now();
+    };
+    addEventListener("pointermove", segui, { passive: true });
+    addEventListener("pointerdown", segui, { passive: true });
   }
 
   /* --- il bianco: dietro un vetro appannato, che lo scorrimento pulisce; la mano pulisce dove passa --- */
@@ -357,11 +417,12 @@
       cane.style.transform = `translateY(${giu.toFixed(2)}px) scale(${(1 + fiato * 0.002).toFixed(4)},${(1 + fiato * 0.011).toFixed(4)})`;
     };
     const sveglia = motore(sonno, (t) => {
+      if (!L) return false;
       if (quieto || !inizio) {
         posa(t);
         return false;
       }
-      const s = (t - inizio) / 1000;
+      const s = Math.max(0, t - inizio) / 1000;
       sale = s / 1.3;
       // il peso arriva quando il cane è salito quasi tutto
       if (s > 0.95) {
@@ -381,9 +442,10 @@
         misura();
         posa(performance.now());
       }).observe(sonno);
+      sonno.classList.add("pronta");
       if (quieto) return;
       quandoSiVede(sonno, 0.45, () => {
-        inizio = performance.now();
+        inizio = performance.now() + 500; // prima sale il titolo
         sveglia();
       });
     });
