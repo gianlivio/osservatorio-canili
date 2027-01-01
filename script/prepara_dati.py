@@ -284,7 +284,8 @@ punti = {
     "cig": "".join(c["cig"] for c in per_data),
     "ente": [c["ente"] for c in per_data],
     "data": [(c["anno"] - 2000) * 12 + c["mese"] - 1 for c in per_data],
-    "vuoti": "".join("0" if c.get("soggetti") else "1" for c in per_data),
+    # 0 con aggiudicatario, 1 con aggiudicatario e nome omesso (ditte e professionisti), 2 non riportato da ANAC
+    "stato": "".join("2" if not c.get("soggetti") else "1" if any(s.get("omesso") == "ditta" for s in c["soggetti"]) else "0" for c in per_data),
 }
 
 # --- controlli: i conteggi rifatti qui contro quelli scritti nei testi ---
