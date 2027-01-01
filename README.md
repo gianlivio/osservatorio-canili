@@ -8,7 +8,7 @@ I contratti pubblici per la gestione dei canili e il ricovero dei cani randagi, 
 | --- | --- |
 | `dati/` | I CSV da cui vengono tutte le cifre, e `cifre.json` |
 | `testi/` | Le parole del sito, separate dal codice. Le regole per cambiarle sono in `testi/LEGGIMI.md` |
-| `script/` | `vetrina.mjs` prepara una copia del sito in una cinquantina di file, da guardare prima di pubblicare; `prepara_dati.py` legge `dati/` e scrive i JSON del sito; `controlla_codici_personali.py` cerca i codici fiscali di persona; `punti.py` dispone i punti sulla foto del cane |
+| `script/` | `vetrina.mjs` prepara una copia del sito in una cinquantina di file, da guardare prima di pubblicare; `prepara_dati.py` legge `dati/` e scrive i JSON del sito; `controlla_codici_personali.py` cerca i codici fiscali di persona; `punti.py` dispone i punti sulla foto del cane; `prepara_cani.py` porta in bianco e nero le foto scontornate, che non stanno nel repository |
 | `fonti/` | La foto da cui vengono i punti |
 | `sito/` | Il sito, in Next.js, esportato in file statici |
 
@@ -32,4 +32,4 @@ Cartella del progetto `sito`, comando `npm run build`, cartella da pubblicare `o
 
 ## Licenze
 
-Codice: MIT. Dati derivati: CC BY-SA 4.0, come la fonte ANAC. Caratteri Anton, Archivo, IBM Plex Mono e Newsreader: SIL Open Font License. Le foto hanno la licenza indicata nel piè di pagina del sito.
+Codice: MIT. Dati derivati: CC BY-SA 4.0, come la fonte ANAC. Caratteri Anton, Archivo, IBM Plex Mono e Newsreader: SIL Open Font License. Le foto dei cani (`sito/public/immagini/`) sono dell'autore e non rientrano in queste licenze; il cane di punti ha la licenza indicata nel piè di pagina del sito.

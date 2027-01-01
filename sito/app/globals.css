@@ -492,20 +492,6 @@ h1 {
   border-bottom: 2px solid;
   margin-top: 110px;
 }
-.orlo img {
-  position: absolute;
-  left: var(--pad);
-  bottom: 0;
-  width: 190px;
-  transform: translateY(72%);
-  transition: transform 1s var(--via);
-}
-.orlo.su img {
-  transform: translateY(40%);
-}
-.orlo:hover img {
-  transform: translateY(104%);
-}
 /* pagina */
 .pt {
   padding: clamp(40px, 8vw, 110px) var(--pad) 0;
@@ -1648,15 +1634,6 @@ main:focus {
   height: 2px;
   background: var(--ink);
 }
-.orlo img {
-  left: auto;
-  right: calc(var(--pad) + 30px);
-  width: 220px;
-  transform: translateY(100%);
-}
-.orlo.su img {
-  transform: translateY(38%);
-}
 footer {
   padding: 26px var(--pad) 0;
   font: 13px/1.7 var(--m);
@@ -1891,9 +1868,6 @@ td,
     height: 130px;
     margin-top: 90px;
   }
-  .orlo img {
-    width: 140px;
-  }
   .firma {
     padding: 14px 16px;
   }
@@ -1955,4 +1929,158 @@ td,
 /* sul telefono la parola più lunga del titolo sta intera in una riga */
 .pt h1 {
   --intera: calc((100vw - 2 * var(--pad)) / (var(--lettere, 1) * 0.5));
+}
+
+/* ------ I cani di casa: foto in bianco e nero, con il calore sopra ------ */
+.termo {
+  position: relative;
+  display: block;
+}
+.termo img,
+.termo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.termo canvas {
+  position: absolute;
+  inset: 0;
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  pointer-events: none;
+}
+.cane .termo {
+  height: 100%;
+}
+/* quattro pixel sotto la riga: la ricerca si sposta quando si scrive, e il taglio non deve vedersi */
+.cane.di-muso {
+  bottom: -4px;
+  aspect-ratio: 590/413;
+  height: min(38vh, 25vw, 340px);
+}
+.cane.di-bianco {
+  aspect-ratio: 541/760;
+  height: min(62vh, 38vw, 560px);
+}
+.orlo {
+  overflow: visible;
+  clip-path: inset(-100vh 0 0);
+}
+.cani {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+}
+.cani .termo {
+  flex: none;
+  transform: translateY(104%);
+}
+.cani .termo.su {
+  transform: none;
+  transition: transform 0.75s var(--via);
+}
+.piccoli {
+  right: calc(var(--pad) + 20px);
+  bottom: 1px;
+  gap: 10px;
+}
+.piccoli img {
+  width: auto;
+  transform: rotate(var(--muso, 0deg));
+  transform-origin: 55% 100%;
+  transition: transform 0.4s var(--via);
+}
+.piccoli canvas {
+  transform: rotate(var(--muso, 0deg));
+  transform-origin: 55% 100%;
+  transition: transform 0.4s var(--via);
+}
+.piccolo1 {
+  height: 136px;
+}
+.piccolo2 {
+  height: 74px;
+}
+.piccolo3 {
+  height: 150px;
+}
+.piccolo2 > * {
+  transition-delay: 0.08s !important;
+}
+.piccolo3 > * {
+  transition-delay: 0.15s !important;
+}
+.arrivata .termo.su {
+  animation: salto 0.5s 0.15s var(--via) 1;
+}
+.arrivata .piccolo2.su {
+  animation-delay: 0.3s;
+}
+.arrivata .piccolo3.su {
+  animation-delay: 0.42s;
+}
+@keyframes salto {
+  40% {
+    transform: translateY(-16px);
+  }
+}
+.soglia {
+  right: 0;
+  left: 0;
+  justify-content: flex-end;
+  clip-path: inset(-40vh 0 0);
+  pointer-events: none;
+}
+.soglia .termo {
+  pointer-events: auto;
+}
+.soglia .chiaro {
+  order: -1;
+  z-index: 1;
+  height: min(20.5vw, 300px);
+  margin-right: -2.4vw;
+}
+.soglia .bruno {
+  height: min(16vw, 236px);
+}
+.soglia img {
+  width: auto;
+}
+@media (max-width: 760px) {
+  .cane.di-muso {
+    height: min(27svh, 50vw);
+  }
+  .cane.di-bianco {
+    height: min(42svh, 84vw);
+  }
+  .piccoli {
+    gap: 5px;
+    right: calc(var(--pad) + 4px);
+  }
+  .piccolo1 {
+    height: 84px;
+  }
+  .piccolo2 {
+    height: 46px;
+  }
+  .piccolo3 {
+    height: 92px;
+  }
+  .soglia .bruno {
+    display: none;
+  }
+  .soglia .chiaro {
+    height: 27vw;
+    margin-right: var(--pad);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cani .termo,
+  .cani .termo.su,
+  .piccoli img {
+    transform: none;
+    transition: none;
+    animation: none;
+  }
 }

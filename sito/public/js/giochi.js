@@ -184,7 +184,7 @@
     }).observe(h1);
     document.fonts.ready.then(() => {
       misura();
-      setTimeout(passeggia, 2300);
+      setTimeout(passeggia, 500);
     });
     addEventListener("resize", misura);
   }
@@ -242,7 +242,7 @@
       S.push({ y: m, a: dx, b: sx, i: m + off - vh * 0.78, f: m + off - vh * 0.2 });
       const o = su(orlo) + orlo.offsetHeight - 2,
         max = document.documentElement.scrollHeight - vh,
-        img = $("img", orlo);
+        img = $(".cani", orlo);
       S.push({
         y: o,
         a: sx,
@@ -333,7 +333,12 @@
       A.classList.toggle("tocca", !!t);
       const r = nella ? null : righe.find((z) => y > z[0] && y <= z[1]);
       accendi(tocco && (k === 2 || m.tela) ? r?.[2] || null : null);
-      if (s > V[3].i - V.vh * 0.1) orlo.classList.add("su");
+      /* i piccoli alzano il muso verso la pallina che cade, e fanno un salto quando arriva */
+      if (k >= 2) {
+        const o = V[3].y - y;
+        orlo.style.setProperty("--muso", `${(limita(o / (V.vh * 0.7)) * 10 - 5).toFixed(1)}deg`);
+        orlo.classList.toggle("arrivata", k === 3 && s >= m.f - 2);
+      }
     };
     const passo = () => {
       g = 0;

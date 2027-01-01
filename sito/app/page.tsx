@@ -1,6 +1,6 @@
 import { Pagina } from "@/componenti/Pagina";
 import { regioni } from "@/lib/dati";
-import { apertura, metadati, porte } from "@/lib/pezzi";
+import { apertura, foto, metadati, porte } from "@/lib/pezzi";
 import { cifraInTesta, estrai, frase, html, leggiTesto, piana, sezioni, testoInRiga } from "@/lib/testi";
 
 const testo = leggiTesto("home");
@@ -28,7 +28,7 @@ export default function Home() {
   const sotto = estrai(sub.resto, "Sotto la ricerca");
   const { apertura: inizio, sezioni: parti } = sezioni(sotto.resto);
   const [leCifre, perRegione, comeLeggere, perSaperne] = parti;
-  const contenuto = `${apertura(testo.titolo, sub.valore)}
+  const contenuto = `${apertura(testo.titolo, sub.valore, "muso")}
 <p class="sotto">${sotto.valore}</p>
 <section class="testo">${inizio.map((p) => `<p class="v">${entra(p)}</p>`).join("")}</section>
 <section class="branco"><div class="tela" aria-hidden="true"><canvas></canvas><div class="chi-e" data-nd="${frase("punti.nd")}" data-ancora="${frase("punti.ancora")}"></div>
@@ -41,6 +41,6 @@ ${["con", "omesso", "senza"].map((g) => `<p class="gruppo"><b></b> ${frase(`punt
 <div class="mensola" aria-hidden="true"></div>
 ${blocco(comeLeggere.titolo, paragrafi(comeLeggere.paragrafi))}
 ${blocco(perSaperne.titolo, porte(perSaperne.voci))}
-<div class="orlo" aria-hidden="true"><img src="/immagini/testa.webp" alt="" width="463" height="592" loading="lazy"></div>`;
-  return <Pagina sezione="contratti" id="home" html={contenuto} foto="foto_punti" script={["cane", "giochi"]} />;
+<div class="orlo" aria-hidden="true"><div class="cani piccoli">${foto("piccolo1")}${foto("piccolo2")}${foto("piccolo3")}</div></div>`;
+  return <Pagina sezione="contratti" id="home" html={contenuto} foto="foto_punti" script={["termo", "cane", "giochi"]} />;
 }
