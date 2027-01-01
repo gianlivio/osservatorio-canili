@@ -1,0 +1,63 @@
+**Titolo per Google:** Dati sui contratti per i canili: CSV da scaricare
+
+**Descrizione:** I file CSV con {contratti} contratti per il ricovero dei cani randagi in Italia, dal {anno1} al {anno2}: importi, procedure, gestori e durate, da ANAC.
+
+# Dati da scaricare
+
+I file contengono i contratti del sito e gli elenchi fuori dai totali. Riguardano i contratti: il numero dei cani randagi e quello dei cani in canile non ci sono.
+
+| File | Righe | Che cosa contiene |
+| --- | --- | --- |
+| canili-perimetro.csv | {contratti} | I contratti nei totali, uno per riga |
+| canili-aggiudicatari.csv | {righe_agg} | Chi ha ricevuto i contratti, una riga per soggetto, con il ruolo |
+| durata-contratti.csv | {contratti} | La durata di ciascun contratto, con il passo dell’oggetto da cui è tratta |
+| canili-senza-aggiudicazione.csv | {senza_agg} | Le gare senza un vincitore |
+| canili-oggetto-generico.csv | {generici} | I contratti con oggetto generico, con l’esito della ricerca degli atti |
+| canili-sola-cattura.csv | {cattura} | I contratti che riguardano la cattura e non il ricovero |
+| canili-esclusi.csv | {esclusi} | I CIG esclusi, con il motivo |
+| canili-riammessi.csv | {riammessi_file} | I casi generici chiariti da un atto, con documento e collegamento |
+| gestori-uniti.csv | {gest_uniti_file} | I gestori con due codici fiscali riuniti, con il documento che lo prova |
+| possibili-refusi.csv | {refusi} | I valori che sembrano scritti male, con il CIG e il motivo |
+
+## Come usarli
+
+I file si uniscono con la colonna «cig». Un contratto con due aggiudicatari ha due righe in canili-aggiudicatari.csv: unendo i file, il suo importo compare due volte.
+
+La codifica è UTF-8. Le colonne sono separate dal punto e virgola, tranne che in canili-esclusi.csv, dove sono separate dalla virgola. Negli importi il separatore dei decimali è il punto.
+
+La sigla «n.d.» indica un dato che manca, e va tolta prima di fare una somma. In alcune colonne la cella è vuota quando il dato non riguarda quel contratto.
+
+I {riammessi_file} casi di canili-riammessi.csv compaiono anche in altri file: {riammessi} sono nei totali, gli altri {riammessi_sa} tra le gare senza un vincitore.
+
+## Le colonne principali
+
+| Colonna | Significato |
+| --- | --- |
+| cig | Il codice della gara o del lotto |
+| anno, mese | Quelli dell’archivio di ANAC in cui il CIG compare |
+| nome_amministrazione, codice_amministrazione | L’amministrazione e il suo codice |
+| regione, provincia | Per i Comuni quelle della sede ISTAT, per gli altri enti quelle di ANAC |
+| regione_anac, provincia_anac | I valori riportati da ANAC |
+| oggetto_gara, oggetto_lotto | I testi scritti dall’amministrazione |
+| importo_lotto, importo_anac | L’importo usato dal sito e quello della fonte |
+| nota_importo | Perché l’importo è n.d., oppure quali altri servizi comprende |
+| nota_doppione, cig_collegato | Compilate quando il contratto può essere il doppione di un altro |
+| indizio_tariffa | Compilata quando l’importo può essere una tariffa giornaliera |
+| procedura, esito_anac | Le diciture di ANAC |
+| struttura_indicata | Canile sanitario, canile rifugio o entrambi, quando l’oggetto o un atto lo dice |
+| riscontro | Su che cosa poggia l’inclusione |
+| codice_gestore | In canili-aggiudicatari.csv: il codice che riunisce i contratti di uno stesso gestore |
+| nome_omesso, insegna | In canili-aggiudicatari.csv: se il nome di una persona è omesso, e l’insegna della ditta |
+| durata, passo_oggetto | In durata-contratti.csv: la durata e le parole da cui è tratta |
+| periodo_indicato | In durata-contratti.csv: le date, i mesi e gli anni scritti nell’oggetto |
+| segnalazione, motivo_segnalazione | In durata-contratti.csv: se la durata o il periodo contengono un possibile refuso, e perché |
+
+## I nomi omessi
+
+I file non contengono il nome dei titolari di ditte individuali, il nome dei professionisti né codici fiscali di persone. Al loro posto si legge una dicitura. La regola è nella [Metodologia](/metodologia).
+
+## Licenza
+
+I dati derivano dai dati aperti di ANAC e sono pubblicati con licenza Creative Commons Attribuzione - Condividi allo stesso modo 4.0 (CC BY-SA 4.0). Si possono copiare, modificare e ripubblicare citando la fonte e mantenendo la stessa licenza. Il codice del sito ha licenza MIT.
+
+**Come citarli:** Osservatorio Canili, dati sui contratti per i canili {anno1}-{anno2}, elaborazione su dati aperti ANAC, CC BY-SA 4.0.
