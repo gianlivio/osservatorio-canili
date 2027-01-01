@@ -1,0 +1,22 @@
+[
+{"nome":"Abruzzo","slug":"abruzzo","contratti":156,"da40":54,"senzaEsito":41,"enti":76,"generici":10},
+{"nome":"Basilicata","slug":"basilicata","contratti":190,"da40":126,"senzaEsito":60,"enti":81,"generici":12},
+{"nome":"Calabria","slug":"calabria","contratti":333,"da40":159,"senzaEsito":110,"enti":130,"generici":14},
+{"nome":"Campania","slug":"campania","contratti":577,"da40":413,"senzaEsito":255,"enti":255,"generici":9},
+{"nome":"Emilia-Romagna","slug":"emilia-romagna","contratti":253,"da40":178,"senzaEsito":66,"enti":89,"generici":8},
+{"nome":"Friuli Venezia Giulia","slug":"friuli-venezia-giulia","contratti":100,"da40":48,"senzaEsito":15,"enti":58,"generici":3},
+{"nome":"Lazio","slug":"lazio","contratti":512,"da40":319,"senzaEsito":111,"enti":155,"generici":18},
+{"nome":"Liguria","slug":"liguria","contratti":50,"da40":17,"senzaEsito":7,"enti":24,"generici":1},
+{"nome":"Lombardia","slug":"lombardia","contratti":227,"da40":121,"senzaEsito":58,"enti":101,"generici":7},
+{"nome":"Marche","slug":"marche","contratti":67,"da40":44,"senzaEsito":15,"enti":35,"generici":1},
+{"nome":"Molise","slug":"molise","contratti":69,"da40":26,"senzaEsito":26,"enti":37,"generici":2},
+{"nome":"Piemonte","slug":"piemonte","contratti":208,"da40":119,"senzaEsito":67,"enti":105,"generici":9},
+{"nome":"Puglia","slug":"puglia","contratti":555,"da40":350,"senzaEsito":132,"enti":147,"generici":14},
+{"nome":"Sardegna","slug":"sardegna","contratti":322,"da40":252,"senzaEsito":126,"enti":121,"generici":12},
+{"nome":"Sicilia","slug":"sicilia","contratti":956,"da40":479,"senzaEsito":414,"enti":176,"generici":29},
+{"nome":"Toscana","slug":"toscana","contratti":176,"da40":133,"senzaEsito":42,"enti":78,"generici":10},
+{"nome":"Trentino-Alto Adige","slug":"trentino-alto-adige","contratti":10,"da40":8,"senzaEsito":2,"enti":4,"generici":0},
+{"nome":"Umbria","slug":"umbria","contratti":89,"da40":62,"senzaEsito":11,"enti":34,"generici":5},
+{"nome":"Valle d’Aosta","slug":"valle-d-aosta","contratti":1,"da40":1,"senzaEsito":0,"enti":1,"generici":0},
+{"nome":"Veneto","slug":"veneto","contratti":128,"da40":50,"senzaEsito":22,"enti":74,"generici":2}
+]
