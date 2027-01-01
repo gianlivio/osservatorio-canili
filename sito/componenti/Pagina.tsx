@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { ReactNode } from "react";
 import { continua, frase, piana } from "@/lib/testi";
 
@@ -10,6 +13,14 @@ const MENU: [Sezione, string][] = [
   ["metodologia", "/metodologia"],
   ["dati", "/dati"],
 ];
+
+/** L'indirizzo di uno script porta l'impronta del contenuto: chi torna sul sito non tiene in memoria quello vecchio. */
+const impronte: Record<string, string> = {};
+const indirizzoScript = (nome: string) =>
+  `/js/${nome}.js?v=${(impronte[nome] ??= createHash("sha256")
+    .update(readFileSync(join(process.cwd(), "public/js", `${nome}.js`)))
+    .digest("hex")
+    .slice(0, 8))}`;
 
 type Proprieta = {
   sezione?: Sezione;
@@ -65,7 +76,7 @@ export function Pagina({ sezione, html, id = "contenuto", poi = [], foto, script
         <span>[dʒanˈliːvjo ˈjɛːmolo]</span>
       </div>
       {["sito", ...script].map((nome) => (
-        <script key={nome} src={`/js/${nome}.js`} defer />
+        <script key={nome} src={indirizzoScript(nome)} defer />
       ))}
     </>
   );

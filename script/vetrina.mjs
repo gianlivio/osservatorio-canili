@@ -35,7 +35,7 @@ for (const f of tutti.filter((f) => f.endsWith(".html"))) {
   const corpo = pagina.match(/<body[^>]*>([\s\S]*)<\/body>/)[1];
   gruppi[gruppo(indirizzo)][indirizzo] = {
     titolo: pagina.match(/<title>([\s\S]*?)<\/title>/)[1],
-    script: [...corpo.matchAll(/src="\/js\/([^"]+)"/g)].map((m) => m[1]),
+    script: [...corpo.matchAll(/src="\/js\/([^"?]+)[^"]*"/g)].map((m) => m[1]),
     corpo: corpo.replace(/<script[\s\S]*?<\/script>/g, "").replaceAll('src="/', 'src="'),
   };
 }
