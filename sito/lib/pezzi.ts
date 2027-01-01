@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { INDIRIZZO } from "./sito";
 import { type PaginaDati } from "./pagine";
-import { type Testo, articolo, frase, html, piana, porta, testoInRiga } from "./testi";
+import { type Testo, articolo, frase, html, leggiTesto, piana, porta, testoInRiga } from "./testi";
 
 /** Pezzi di HTML comuni a più pagine. */
 
@@ -78,12 +78,16 @@ export function paginaDati(p: PaginaDati) {
 <div class="pi"><p>${p.testo}</p><p class="n leggi">${p.nota}</p></div>${p.corpo}${p.fondo && `<p class="fondo">${p.fondo}</p>`}`;
 }
 
+/** L'immagine che accompagna un collegamento condiviso, uguale per tutte le pagine. */
+const ANTEPRIMA = { url: "/immagini/anteprima.png", width: 1200, height: 630, alt: leggiTesto("home").titolo.join(" ") };
+
 /** Titolo, descrizione e indirizzo canonico di una pagina. */
 export function metadati(titolo: string, descrizione: string, indirizzo?: string): Metadata {
   return {
     title: titolo,
     description: descrizione,
-    openGraph: { title: titolo, description: descrizione, siteName: piana("sito.nome"), locale: "it_IT", type: "website", ...(INDIRIZZO && indirizzo && { url: indirizzo }) },
+    openGraph: { title: titolo, description: descrizione, siteName: piana("sito.nome"), locale: "it_IT", type: "website", ...(INDIRIZZO && indirizzo && { url: indirizzo }), images: [ANTEPRIMA] },
+    twitter: { card: "summary_large_image", title: titolo, description: descrizione, images: [ANTEPRIMA] },
     ...(INDIRIZZO && indirizzo && { alternates: { canonical: indirizzo } }),
   };
 }
