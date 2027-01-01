@@ -292,7 +292,7 @@
     ["^Possibile doppione o richiesta ripetuta del CIG (\\w{10}):.*$", "Può essere il doppione del CIG $1, o la stessa richiesta ripetuta. Non è accertato, e nei totali ci sono entrambi."],
     ["^Esito non presente nel file dei CIG; dall'archivio aggiudicazioni$", "L’esito manca nell’archivio dei CIG ed è preso da quello delle aggiudicazioni"],
     ["^Esito non comunicato ad ANAC$", "ANAC non riporta l’esito"],
-    [" \\((?:consultato da Livio il|prova di Livio del) (\\d\\d/\\d\\d/\\d{4})\\)", " (consultato il $1)"],
+    [" \\((?:consultato|prova) (?:il|del) (\\d\\d/\\d\\d/\\d{4})\\)", " (consultato il $1)"],
     ["^avviso ANAC letto, non aggiunge nulla all'oggetto; atti dell'ente non cercati \\((.+)\\)$", "L’avviso di ANAC non aggiunge nulla all’oggetto. Gli atti dell’amministrazione non sono stati cercati: $1"],
     ["^atto non cercato \\((.+)\\)$", "Gli atti dell’amministrazione non sono stati cercati: $1"],
     ["^atto non trovato nelle fonti in linea consultate$", "Nessun atto trovato in linea"],
