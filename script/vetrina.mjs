@@ -1,4 +1,4 @@
-// Da sito/out ricava una copia in meno di 200 file, da guardare come pagina privata prima di pubblicare.
+// Da sito/out ricava una copia in una cinquantina di file, da guardare come pagina privata prima di pubblicare.
 // Le pagine sono quelle costruite, raccolte in gruppi; cambiano soltanto gli indirizzi.
 // Uso: node script/vetrina.mjs cartella-di-arrivo
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 const OUT = new URL("../sito/out/", import.meta.url).pathname;
 const A = process.argv[2];
-const GRUPPI = 90;
+const GRUPPI = 30;
 const gruppo = (indirizzo) => [...indirizzo].reduce((n, c) => (n * 31 + c.charCodeAt(0)) % 9973, 7) % GRUPPI;
 
 rmSync(A, { recursive: true, force: true });

@@ -8,7 +8,7 @@ I contratti pubblici per la gestione dei canili e il ricovero dei cani randagi, 
 | --- | --- |
 | `dati/` | I CSV da cui vengono tutte le cifre, e `cifre.json` |
 | `testi/` | Le parole del sito, separate dal codice. Le regole per cambiarle sono in `testi/LEGGIMI.md` |
-| `script/` | `vetrina.mjs` prepara una copia del sito in un centinaio di file, da guardare prima di pubblicare; `prepara_dati.py` legge `dati/` e scrive i JSON del sito; `controlla_codici_personali.py` cerca i codici fiscali di persona; `punti.py` dispone i punti sulla foto del cane |
+| `script/` | `vetrina.mjs` prepara una copia del sito in una cinquantina di file, da guardare prima di pubblicare; `prepara_dati.py` legge `dati/` e scrive i JSON del sito; `controlla_codici_personali.py` cerca i codici fiscali di persona; `punti.py` dispone i punti sulla foto del cane |
 | `fonti/` | La foto da cui vengono i punti |
 | `sito/` | Il sito, in Next.js, esportato in file statici |
 
