@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node pulisci-export.mjs && node controlla-export.mjs",
+    "testi": "node controlla-testi.mjs",
+    "build": "node controlla-testi.mjs && next build && node pulisci-export.mjs && node controlla-export.mjs",
     "vedi": "node vedi.mjs",
     "lint": "eslint",
     "tipi": "tsc --noEmit"

@@ -4,7 +4,7 @@
 
 # Gare per i canili senza vincitore
 
-In queste {senza_agg} gare l’amministrazione ha cercato un gestore e non c’è stato un vincitore.
+In queste {senza_agg} gare l’amministrazione ha cercato un gestore, e la procedura si è chiusa senza un vincitore.
 
 | Esito | Gare |
 | --- | --- |
@@ -13,6 +13,6 @@ In queste {senza_agg} gare l’amministrazione ha cercato un gestore e non c’�
 | Offerte irregolari o inammissibili | {sa_irr} |
 | Chiusa senza un vincitore | {sa_nov} |
 | Non aggiudicata | {sa_non} |
-| Deserta, revocata o rifatta, secondo un atto | {sa_atto} |
+| Deserta, revocata o rifatta, secondo un atto o la gara successiva | {sa_atto} |
 
-La gara si può ripetere, con un nuovo CIG. La nuova gara, se è nei dati fino al {anno2} ed è stata aggiudicata, è nella pagina dell’amministrazione.
+Una gara rifatta prende un CIG nuovo. Se è stata aggiudicata entro il {anno2} ed è nei dati, si trova nella pagina dell’amministrazione.

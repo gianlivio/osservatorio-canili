@@ -4,27 +4,31 @@
 
 # Metodologia
 
-Questa pagina spiega come sono stati scelti i contratti e quali limiti hanno i dati. I file da cui vengono i conteggi [si possono scaricare](/dati).
+I conteggi del sito vengono da file [che si possono scaricare](/dati).
 
 ## Da dove vengono i dati
 
 La fonte sono i dati aperti di ANAC, l’Autorità nazionale anticorruzione: gli archivi mensili dei CIG, quello delle aggiudicazioni e quello degli aggiudicatari. Gli archivi dei CIG letti sono {archivi}, uno per mese dal gennaio {anno1} al dicembre {anno2}, e contano {righe_anac} righe.
 
-I tre archivi si uniscono attraverso il CIG, il codice che identifica la gara o, se la gara è divisa in lotti, il singolo lotto. Il sito chiama «contratto» ogni CIG dei totali. Una gara con tre lotti conta quindi tre contratti, e un CIG può corrispondere a una procedura di cui non si conosce l’esito. Conta come un contratto anche la proroga che ha un proprio CIG. Chi firma contratti brevi ne ha quindi molti: il Comune di Melilli, che nel dicembre 2023 ne ha uno di nove giorni, ne conta {x_si_mel} sui {x_si_tot} della Sicilia. Un accordo quadro e i contratti che lo attuano possono avere CIG diversi, e allora sono contati tutti.
+I tre archivi si uniscono attraverso il CIG, il codice che identifica la gara o, se la gara è divisa in lotti, il singolo lotto. Il sito chiama «contratto» ogni CIG dei totali. Una gara con tre lotti vale quindi tre contratti, e vale un contratto anche la proroga che ha un proprio CIG. Chi firma contratti brevi finisce per averne molti. Il Comune di Melilli, che nel dicembre 2023 ne ha uno di nove giorni, ne conta {x_si_mel} sui {x_si_tot} della Sicilia. Un accordo quadro e i contratti che lo attuano possono avere CIG diversi, e allora sono contati tutti.
 
-I dati si fermano a dicembre {anno2}. La delibera ANAC n. 527 sugli affidamenti dei canili è del 17 dicembre {anno2}, e i suoi effetti qui non si vedono.
+I dati si fermano a dicembre {anno2}. La delibera ANAC n. 527 sugli affidamenti dei canili è del 17 dicembre {anno2}, troppo tardi perché i suoi effetti si vedano qui.
+
+Negli archivi usati mancano il numero dei cani, l’indirizzo dei canili, la tariffa giornaliera e le somme pagate. Chi vuole sapere quanti cani ci siano in un canile deve chiederlo al Comune o al gestore. Mancano anche i canili che i Comuni gestiscono con il proprio personale, senza un contratto.
 
 ## Come sono stati scelti i contratti
 
-Gli appalti pubblici europei hanno un vocabolario di codici, il CPV, e in quel vocabolario i servizi di canile hanno un numero: 98380000. Ma {altro_cpv} dei {contratti} contratti ne riportano un altro. La ricerca ha usato perciò anche le parole dell’oggetto: cane, canile, randagi, randagismo, insieme a ricovero, custodia, mantenimento, gestione, rifugio. Anche «randaggi», che nei contratti scelti compare {randaggi} volte.
+Gli appalti pubblici europei hanno un vocabolario di codici, il CPV, e in quel vocabolario i servizi di canile hanno un numero: 98380000. Però {altro_cpv} dei {contratti} contratti ne riportano un altro. Per trovarli la ricerca ha usato anche le parole dell’oggetto: cane, canile, randagi, randagismo, insieme a ricovero, custodia, mantenimento, gestione, rifugio. Ha cercato anche «randaggi», che nei contratti scelti compare {randaggi} volte.
 
-La ricerca ha raccolto {selezione} CIG. Tra questi c’erano aree per cani nei parchi, unità cinofile, asili chiamati «I cuccioli», il cimitero di Canino, in provincia di Viterbo, e la casa di accoglienza per persone «Alice Dalli Cani» di Arzignano. Gli oggetti sono stati classificati con Claude, il modello di intelligenza artificiale usato per analizzare i dati, e i casi incerti riletti uno per uno. I controlli su questo lavoro sono descritti più avanti.
+La ricerca ha raccolto {selezione} CIG. Tra questi c’erano aree per cani nei parchi, unità cinofile, asili chiamati «I cuccioli», il cimitero di Canino, in provincia di Viterbo, e la casa di accoglienza per persone «Alice Dalli Cani» di Arzignano. Gli oggetti sono stati classificati da Claude, il modello di intelligenza artificiale usato per analizzare i dati, che ha poi riletto uno per uno i casi incerti.
 
-Entra nei totali il contratto che comprende il ricovero, la custodia o il mantenimento dei cani, o la gestione di un canile. Basta che l’oggetto nomini il cibo o la cura dei cani, perché è mantenimento. Le cure veterinarie, da sole, non bastano. Se comprende anche la cattura, resta nei totali: accade in {con_cattura} contratti. In {cattura_altra_parola} di questi l’oggetto usa un’altra parola, per esempio «recupero» o «prelievo» dei cani. Un oggetto che parla di cani già catturati non conta, perché la cattura può averla fatta un altro.
+Entra nei totali il contratto che comprende il ricovero, la custodia o il mantenimento dei cani, o la gestione di un canile. Valgono come mantenimento anche il cibo e la cura dei cani, se l’oggetto ne parla. Il contratto di sole cure veterinarie resta fuori.
+
+I contratti che comprendono anche la cattura sono nei totali: se ne contano {con_cattura}. In {cattura_altra_parola} di questi l’oggetto chiama la cattura in un altro modo, per esempio «recupero» o «prelievo» dei cani. Se l’oggetto parla di cani già catturati, il contratto è escluso da questo conto, perché la cattura può averla fatta un altro.
 
 ## Che cosa resta fuori dai totali
 
-I CIG che riguardano i canili, o che lo sembravano a una prima lettura, sono {cig_elenchi}. Sono divisi in cinque elenchi. Nessun CIG compare in due elenchi.
+I CIG che riguardano i canili, o che a una prima lettura sembravano riguardarli, sono {cig_elenchi}. Sono divisi in cinque elenchi, e ogni CIG si trova in uno solo.
 
 | Elenco | CIG | Da 40.000 euro in su |
 | --- | --- | --- |
@@ -34,51 +38,51 @@ I CIG che riguardano i canili, o che lo sembravano a una prima lettura, sono {ci
 | Sola cattura | {cattura} | {cattura_40} |
 | Esclusi con il motivo | {esclusi} | non calcolato |
 
-I quattro elenchi fuori dai totali hanno ciascuno una pagina. Gli altri {scartati} CIG della prima selezione sono stati giudicati estranei al ricovero dei cani. Il loro elenco non è pubblicato, e chi legge non può rifare la selezione dall’inizio.
+I quattro elenchi fuori dai totali hanno ciascuno una pagina. Gli altri {scartati} CIG della prima selezione sono stati giudicati estranei al ricovero dei cani. Il loro elenco non è pubblicato, e questo impedisce a chi legge di rifare la selezione dall’inizio.
 
-**Gare senza vincitore.** Sono gare che ANAC registra come deserte, annullate, revocate o chiuse senza un vincitore. In {senza_agg_prova} casi il dato non viene da ANAC: un atto o la gara successiva dicono che la procedura non è andata a buon fine.
+**Gare senza vincitore.** Sono gare che ANAC registra come deserte, annullate, revocate o chiuse senza un vincitore. In {senza_agg_prova} casi lo si è saputo da un atto o dalla gara successiva.
 
-**Oggetto generico.** L’oggetto non dice se il contratto comprende il ricovero dei cani. Un esempio è «Lotta al randagismo». Un altro è il servizio di supporto a un canile, che può riguardare i cani o le pulizie. In {gen_nocerc} casi su {generici} gli atti dell’amministrazione non sono stati cercati. Il contratto rientra nei totali quando un atto dello stesso servizio lo dichiara. Un altro contratto con lo stesso gestore non basta. Ne sono rientrati {riammessi}, ciascuno con il documento e il collegamento.
+**Oggetto generico.** L’oggetto lascia in dubbio se il contratto comprenda il ricovero dei cani. È il caso di «Lotta al randagismo», o del servizio di supporto a un canile, che può riguardare i cani o le pulizie. In {gen_nocerc} casi su {generici} gli atti dell’amministrazione non sono stati cercati. Il contratto rientra nei totali quando un atto dello stesso servizio dichiara il ricovero dei cani. Un altro contratto dello stesso gestore, anche se riguarda il ricovero, è una prova insufficiente. I generici rientrati grazie a un atto sono {riammessi}, ciascuno con il collegamento al documento.
 
-L’esclusione non pesa allo stesso modo in tutte le regioni. La tabella è nella pagina [«Oggetto generico»](/fuori-dai-totali/oggetto-generico).
+La quota dei generici cambia da una regione all’altra, e la pagina [«Oggetto generico»](/fuori-dai-totali/oggetto-generico) la riporta in una tabella.
 
-**Debiti per servizi già resi.** Alcuni CIG servono a pagare un lavoro già fatto. Restano fuori quando l’oggetto parla di un debito fuori bilancio, di una transazione, oppure di fatture o spese di un anno precedente a quello del CIG. Sono {debiti}, nell’elenco degli esclusi. Se l’oggetto dice soltanto «liquidazione fatture», il contratto resta nei totali.
+**Debiti per servizi già resi.** Nell’elenco degli esclusi ci sono {debiti} CIG il cui oggetto parla di un debito fuori bilancio, di una transazione, oppure di fatture o spese di un anno precedente a quello del CIG. Se l’oggetto dice soltanto «liquidazione fatture», il contratto è nei totali.
 
-**Contratti che si ripetono.** Un CIG può essere il doppione di un altro, o appartenere a una gara poi rifatta. Quando la stessa amministrazione aveva più contratti da 40.000 euro in su con importo e oggetto uguali o simili, sono stati cercati gli atti. I controlli sono stati due, su {ripetuti_cig} CIG il primo e su {rip2_cig} il secondo. I probabili doppioni sono {doppioni}, nell’elenco degli esclusi, con la prova. A Maiolati Spontini lo sono 4 CIG su cinque.
+**Contratti che si ripetono.** Un CIG può essere il doppione di un altro, o appartenere a una gara poi rifatta. Quando la stessa amministrazione aveva più contratti da 40.000 euro in su con importo e oggetto uguali o simili, sono stati cercati gli atti. I controlli sono stati due, il primo su {ripetuti_cig} CIG e il secondo su {rip2_cig}. I probabili doppioni sono {doppioni}, e si trovano tra gli esclusi con la prova. Quattro vengono da Maiolati Spontini, dove i CIG simili erano cinque.
 
-In {nota_dop_gruppi} gruppi il dubbio è rimasto, e i loro {nota_dop} contratti restano nei totali con una nota nella scheda. In altri {ripetuti_nonchiari} gruppi del primo controllo e {rip2_nonchiari} del secondo gli atti non hanno chiarito il caso, e anche quei contratti restano. Sotto i 40.000 euro il controllo non è stato fatto.
+In {nota_dop_gruppi} gruppi di contratti simili il dubbio è rimasto, e i {nota_dop} contratti che ne fanno parte sono nei totali con una nota nella scheda. Il dubbio è rimasto anche per {ripetuti_nonchiari} gruppi del primo controllo e {rip2_nonchiari} del secondo, i cui contratti sono nei totali senza la nota. Sotto i 40.000 euro il controllo non è stato fatto.
 
 ## Esito e aggiudicatario
 
-L’esito dice se la gara ha avuto un vincitore. Per {senza_esito} contratti ANAC non lo riporta in nessuno dei suoi archivi. Restano nei totali, con l’esito n.d., e possono non essere stati aggiudicati. La quota cambia secondo la regione: tra quelle con almeno 50 contratti va dal {qr_min}% dell’Umbria al {qr_max}% della Campania.
+L’esito dice se la gara ha avuto un vincitore. Di {senza_esito} contratti manca in tutti gli archivi di ANAC. Questi contratti sono nei totali con l’esito «n.d.», cioè non disponibile, e tra loro possono esserci gare chiuse senza un vincitore. La loro quota cambia secondo la regione: tra quelle con almeno 50 contratti va dal {qr_min}% dell’Umbria al {qr_max}% della Campania.
 
-L’aggiudicatario è chi ha ricevuto il contratto. Per {senza_aggiudicatario} contratti su {contratti} ANAC non lo riporta, e in {senza_entrambi} di questi manca anche l’esito. La mancanza riguarda soprattutto gli anni fino al 2023, in cui l’aggiudicatario è riportato, secondo l’anno, per una quota tra il {cop_min}% e il {cop_max}% dei contratti. La quota è {cop_24}% nel 2024 e {cop_25}% nel 2025.
+L’aggiudicatario è chi ha ricevuto il contratto. Manca in {senza_aggiudicatario} contratti su {contratti}, e in {senza_entrambi} di questi manca anche l’esito. Le lacune sono soprattutto negli anni fino al 2023, quando l’aggiudicatario compare, secondo l’anno, in una quota tra il {cop_min}% e il {cop_max}% dei contratti. Dal 2024 la quota è più alta: {cop_24}% nel 2024, {cop_25}% nel 2025.
 
-Gli archivi non sono sempre d’accordo. In {noesito_agg} contratti quello dei CIG non riporta l’esito, e un altro archivio di ANAC riporta l’aggiudicatario.
+Per {noesito_agg} contratti l’esito manca nell’archivio dei CIG, ma un altro archivio di ANAC riporta l’aggiudicatario.
 
-Altri {agg_inutili} contratti hanno un aggiudicatario che nella fonte non si può leggere. In {agg_cf} manca il nome e il codice è quello di una persona; in un altro manca il nome e c’è la partita IVA. In quello di Manziana (B588D3C01E) al posto del nome c’è una fila di zeri, in quello di Sesto al Reghena (B15A135448) un numero. Il gestore è n.d. in tutti.
+In {agg_inutili} contratti l’aggiudicatario scritto nella fonte è irriconoscibile, e il gestore è n.d. In {agg_cf} c’è soltanto il codice fiscale di una persona, senza il nome; in un altro soltanto una partita IVA. In quello di Manziana (B588D3C01E) al posto del nome c’è una fila di zeri, in quello di Sesto al Reghena (B15A135448) un numero.
 
-## Perché gli anni non si possono confrontare
+## Il confronto tra gli anni
 
-I contratti sotto i 40.000 euro sono {sotto_2023} nel 2023 e {sotto_2024} nel 2024, senza contare quelli con importo n.d. Fino al 2023, per importi inferiori ANAC rilasciava anche un codice semplificato, lo SmartCIG, [come si legge in una sua delibera](https://www.anticorruzione.it/documents/91439/2733112/Delibera+n.+578+del+30+novembre+2022.pdf/bf139d03-7220-e99b-aa06-2e5378b644d9?t=1673530630260). Dal 1° gennaio 2024 [lo SmartCIG non esiste più](https://www.anticorruzione.it/-/newsletter-n.-24-del-4-gennaio-2024).
+Da un anno all’altro cambiano le regole sui codici e la quota degli esiti mancanti.
 
-Guardare soltanto i contratti da 40.000 euro in su evita l’effetto dello SmartCIG, ma non rende gli anni confrontabili. In quella fascia la quota senza esito va dal {q40_min}% del {q40_amin} al {q40_max}% del {q40_amax}, e quei contratti possono non essere stati aggiudicati.
+I contratti sotto i 40.000 euro sono {sotto_2023} nel 2023 e {sotto_2024} nel 2024, senza contare quelli con importo n.d. Fino al 2023, per importi sotto quella cifra, ANAC rilasciava anche un codice semplificato, lo SmartCIG, [come si legge nella delibera n. 578 del 30 novembre 2022](https://www.anticorruzione.it/documents/91439/2733112/Delibera+n.+578+del+30+novembre+2022.pdf/bf139d03-7220-e99b-aa06-2e5378b644d9?t=1673530630260). Dal 1° gennaio 2024 [lo SmartCIG è abolito](https://www.anticorruzione.it/-/newsletter-n.-24-del-4-gennaio-2024).
+
+Tra i contratti da 40.000 euro in su la quota senza esito va dal {q40_min}% del {q40_amin} al {q40_max}% del {q40_amax}.
 
 {TAB_ANNI}
 
 ## L’importo
 
-È l’importo del lotto comunicato ad ANAC. La somma versata può essere diversa. I dati non dicono se comprenda l’IVA, e si trovano casi diversi: a Porto Cesareo (B282D4C3B1) è senza IVA, a Terruggia (B592A27E42) la comprende. ANAC non precisa quali servizi comprenda. In {imp_altri} contratti l’importo riguarda anche altro, e la scheda lo dice: la raccolta dei rifiuti in {imp_rif}, lavori sull’edificio in {imp_lav}, la raccolta delle carcasse in {imp_carc}.
+L’importo è quello del lotto comunicato ad ANAC, e la somma poi versata può essere diversa. I dati non dicono se comprenda l’IVA: a Porto Cesareo (B282D4C3B1) è senza IVA, a Terruggia (B592A27E42) la comprende. Quali servizi paghi, lo si capisce dall’oggetto o dagli atti. In {imp_altri} contratti l’importo paga anche altro, e la scheda lo segnala: la raccolta dei rifiuti in {imp_rif}, lavori sull’edificio in {imp_lav}, la raccolta delle carcasse in {imp_carc}.
 
-In {importi_nd} contratti l’importo è n.d. In {importi_piccoli} la cifra va da un centesimo a 12 euro; in {importi_zero} manca o è zero. L’ultimo è di Gimigliano, in provincia di Catanzaro: ANAC riporta {gimigliano} euro, e nessun documento trovato conferma la cifra. Questi importi non entrano in nessun calcolo.
+In {importi_nd} contratti l’importo è n.d. In {importi_piccoli} la cifra va da un centesimo a 12 euro; in {importi_zero} manca o è zero. L’ultimo è di Gimigliano, in provincia di Catanzaro: ANAC riporta {gimigliano} euro, un importo assente dai documenti trovati. Questi importi sono esclusi da ogni calcolo.
 
-Il sito non pubblica la somma degli importi, perché i contratti hanno durate diverse e per {senza_durata} la durata non è nota.
+Il sito riporta gli importi uno per uno e rinuncia a sommarli, perché i contratti hanno durate diverse e per {senza_durata} la durata è n.d.
 
-La tariffa giornaliera per cane non è un dato che ANAC riporti, e il sito non la usa come indicatore. In {indizi} contratti, però, l’importo è una cifra tra 1,50 e 7 euro. Può essere una tariffa scritta al posto del totale, e la scheda la segnala come indizio.
+In {indizi} dei contratti con importo n.d. la fonte riporta una cifra tra 1,50 e 7 euro. Può essere la tariffa giornaliera per cane, scritta al posto del totale, e la scheda la segnala come indizio. I due limiti li ha scelti Claude.
 
-La soglia da 1,50 a 7 euro è una scelta di Claude.
-
-La pagina [«Che cos’è»](/che-cose) riporta un costo giornaliero tra 3,50 e 4,50 euro per cane. La cifra non viene dai dati sui contratti. È scritta in una circolare del Ministero della Salute del 31 marzo 2010, la n. 5909, letta nella citazione che ne fa la [delibera ANAC n. 527 del 2025](https://www.anticorruzione.it/documents/91439/279767323/Delibera+n.+527+del+17+dicembre+2025.pdf/e799550b-c8cd-1356-82a4-2936a68f2bcc?t=1768320249870). L’originale non si è trovato sui siti ufficiali.
+Il costo giornaliero tra 3,50 e 4,50 euro per cane, riportato nella pagina [«Che cos’è»](/che-cose), viene da una circolare del Ministero della Salute, la n. 5909 del 31 marzo 2010. La circolare è stata letta nella citazione che ne fa la [delibera ANAC n. 527 del 2025](https://www.anticorruzione.it/documents/91439/279767323/Delibera+n.+527+del+17+dicembre+2025.pdf/e799550b-c8cd-1356-82a4-2936a68f2bcc?t=1768320249870). L’originale non si è trovato sui siti ufficiali.
 
 ## La durata
 
@@ -86,49 +90,49 @@ La durata è ricavata dall’oggetto del contratto con una procedura automatica.
 
 La durata risulta per {con_durata} contratti su {contratti}. Per gli altri {senza_durata} è n.d., per uno di questi motivi:
 
-- l’oggetto non la riporta;
+- manca nell’oggetto;
 - l’oggetto indica un anno o più anni («anno 2025», «2023-2026»), e un contratto riferito al 2025 può coprire tutto l’anno o una sua parte;
-- l’oggetto indica la data di inizio o quella di fine, e non entrambe;
-- le indicazioni non coincidono, oppure le date sono impossibili;
+- l’oggetto indica soltanto la data di inizio o soltanto quella di fine;
+- le indicazioni si contraddicono, oppure le date sono impossibili;
 - un possibile refuso tocca la parola o la data da cui la durata dipende.
 
 La scheda riporta a parte, alla voce «Periodo indicato», le date, i mesi e gli anni che compaiono nell’oggetto. In {periodo_nd} contratti c’è il periodo e la durata è n.d.
 
-I rinnovi e le proroghe eventuali sono riportati a parte e non si sommano. Se il contratto è esso stesso una proroga o un rinnovo, la durata è quella della proroga o del rinnovo. Se l’oggetto scrive sia la durata sia le date e la differenza non supera tre giorni, vale la durata scritta.
+I rinnovi e le proroghe eventuali sono riportati a parte, fuori dalla durata. Se il contratto è esso stesso una proroga o un rinnovo, la durata è la sua. Se l’oggetto scrive sia la durata sia le date, e la differenza è al massimo di tre giorni, vale la durata scritta.
 
-Alcuni oggetti indicano un periodo che finisce prima del mese associato al CIG nei dati ANAC. Una nota lo dice. Il sito non verifica quando il servizio sia cominciato o finito.
+Alcuni oggetti indicano un periodo che finisce prima del mese associato al CIG nei dati ANAC, e una nota lo segnala. Quando il servizio sia cominciato e finito davvero, lo dicono soltanto gli atti.
 
-Dove l’oggetto non permette di ricavare la durata, la scheda mostra quella comunicata ad ANAC, se c’è. È letta per i CIG dal 2021 al 2023 e risulta per {durata_anac} contratti. È un dato distinto e non entra nei conteggi. Ci sono entrambe in {confr} casi. In {conc} la differenza non supera gli {scarto_anac} giorni. Negli altri {diversi_anac} è maggiore, e vale la durata dell’oggetto. In {durata_imp} contratti il valore di ANAC supera i cento anni ed è n.d.
+Quando la durata è n.d., la scheda mostra a parte quella comunicata ad ANAC, se c’è. È stata letta per i CIG dal 2021 al 2023, risulta per {durata_anac} contratti e resta fuori dai conteggi. In {confr} contratti ci sono tutte e due, quella dell’oggetto e quella di ANAC, e vale la prima. In {conc} la differenza è al massimo di {scarto_anac} giorni, negli altri {diversi_anac} è maggiore. In {durata_imp} contratti la durata di ANAC supererebbe i cento anni, e la scheda riporta n.d.
 
 ## I gestori
 
-Un contratto può avere più aggiudicatari, per esempio quando più imprese partecipano insieme in un raggruppamento. Accade in {piu_soggetti} contratti, e le pagine li riportano tutti con il ruolo. Il ruolo è n.d. in {ruolo_nd} righe su {righe_agg}, perché ANAC non lo indica.
+Un contratto può avere più aggiudicatari, per esempio quando più imprese partecipano insieme in un raggruppamento. Accade in {piu_soggetti} contratti, e le pagine li riportano tutti con il ruolo. L’archivio degli aggiudicatari ha una riga per soggetto, e il ruolo manca in {ruolo_nd} righe su {righe_agg}.
 
-L’impresa ausiliaria presta i propri requisiti a chi partecipa alla gara, e non è contata tra i gestori. In {solo_ausiliaria} contratti ANAC riporta l’ausiliaria e non chi ha vinto, e il gestore è n.d.
+L’impresa ausiliaria, che presta i propri requisiti a chi partecipa alla gara, è esclusa dal conto dei gestori. In {solo_ausiliaria} contratti ANAC riporta soltanto l’ausiliaria, e il gestore è n.d.
 
-Ha una pagina il gestore con un codice fiscale di 11 cifre e un nome pubblicato. Le pagine sono {pag_gestori}. Seguono il codice e non il nome, e due associazioni con lo stesso nome restano distinte. Se ANAC riporta un gestore con due codici, la pagina è una sola quando un documento pubblico li attribuisce allo stesso soggetto: accade per {gest_uniti} gestori. Quando il documento non si è trovato, le pagine sono due. Anche per questo il numero delle pagine non è quello dei gestori.
+Ha una pagina il gestore con un codice fiscale di 11 cifre e un nome pubblicato. Le pagine sono {pag_gestori}, di regola una per codice, e due associazioni con lo stesso nome e codici diversi hanno ciascuna la propria. Quando ANAC riporta un gestore con due codici, la pagina è una sola se un documento pubblico li attribuisce allo stesso soggetto, come per {gest_uniti} gestori. Senza quel documento le pagine sono due, e i gestori possono quindi essere meno delle pagine.
 
 Per {uniti} gestori il secondo codice è un possibile refuso. In {cod_errati} casi la sua cifra di controllo è sbagliata; nell’altro il codice differisce per due cifre da quello scritto in una scheda di gara. Questi gestori hanno una pagina sola, che riporta entrambi i codici.
 
-In {nome_cod} contratti il nome e il codice nella fonte sono di soggetti diversi. La scheda lo dice, e da quei contratti non nasce una pagina del gestore.
+In {nome_cod} contratti il nome e il codice nella fonte sono di soggetti diversi. La scheda lo segnala, e per quei contratti manca la pagina del gestore.
 
 ## Quando il nome è omesso
 
-Le ditte individuali e i professionisti sono persone. Il sito omette il loro nome e il codice fiscale, nelle pagine e nei file. Se la ditta ha un’insegna, si legge «Dog’s House, ditta individuale, nome del titolare omesso». Altrimenti si legge «ditta individuale o professionista, nome omesso».
+Le ditte individuali e i professionisti sono persone, e il sito ne omette il nome e il codice fiscale, nelle pagine e nei file. Se la ditta ha un’insegna, si legge per esempio «Dog’s House, ditta individuale, nome del titolare omesso». Altrimenti si legge «ditta individuale o professionista, nome omesso».
 
-Questa dicitura è diversa da «n.d.». Il nome omesso si conosce, e non si pubblica. La sigla «n.d.» indica un dato che nella fonte manca, non si può leggere, non è attendibile, oppure non si può ricavare dall’oggetto.
+La sigla «n.d.» indica invece un dato che nella fonte manca, è illeggibile o inattendibile, oppure che l’oggetto lascia in dubbio.
 
-La regola parte dal codice fiscale. Se ha 16 caratteri è di una persona, e il nome è omesso. Se ha 11 cifre è di un’impresa o di un ente, e il nome è pubblicato, salvo prova che si tratti di una ditta individuale. La prova viene dal registro delle imprese, dall’archivio europeo delle partite IVA o da altri contratti in ANAC. Se la stessa ditta compare con entrambi i codici, il nome è omesso sempre. Le società restano con il loro nome, anche quando contiene quello di un socio.
+Se il codice fiscale ha 16 caratteri è di una persona, e il nome è omesso. Se ha 11 cifre è di un’impresa o di un ente, e il nome è pubblicato, salvo prova che si tratti di una ditta individuale. La prova viene dal registro delle imprese, dall’archivio europeo delle partite IVA o da altri contratti in ANAC. Se la stessa ditta compare con entrambi i codici, il nome è omesso sempre. Le società restano con il loro nome, anche quando contiene quello di un socio.
 
-Il nome è omesso in {omessi} contratti e riguarda {soggetti_omessi} soggetti. In {con_insegna} contratti si legge l’insegna, negli altri {senza_insegna} no. Altri {omessi_oggetto} nomi di persona, scritti negli oggetti dei contratti, sono sostituiti con «[nome omesso]». In un contratto del Comune di Siderno (B5C7AFFB32) la fonte riporta un nome di persona accanto al codice di un’altra società. Non si sa se sia una ditta individuale. Il nome è omesso, e il contratto non è contato tra i {omessi}.
+Il nome è omesso in {omessi} contratti e riguarda {soggetti_omessi} soggetti. In {con_insegna} contratti si legge l’insegna, negli altri {senza_insegna} no. Altri {omessi_oggetto} nomi di persona, scritti negli oggetti dei contratti, sono sostituiti con «[nome omesso]». In un contratto del Comune di Siderno (B5C7AFFB32) la fonte riporta un nome di persona accanto al codice di una società. Può essere una ditta individuale: il nome è omesso, e il contratto è fuori dal conto dei {omessi}.
 
-Per {senza_prova} insegne pubblicate non si è trovato se appartengano a una ditta individuale.
+Di {senza_prova} insegne pubblicate resta in dubbio se appartengano a una ditta individuale.
 
-Il CIG resta, perché serve a chiedere gli atti. Con il CIG il nome si ritrova negli archivi di ANAC, che il sito non può modificare. Anche gli atti collegati possono riportarlo.
+Il CIG resta, perché serve a chiedere gli atti. Con il CIG il nome si ritrova negli archivi di ANAC, e a volte negli atti collegati.
 
 ## Come sono stati affidati i contratti
 
-ANAC usa {proc_anac} diciture per la procedura. Il sito le riunisce in quattro gruppi. Quando la dicitura originale è diversa dal nome del gruppo, la scheda la riporta.
+Le diciture che ANAC usa per la procedura sono {proc_anac}, e il sito le riunisce in quattro gruppi. Quando la dicitura originale è diversa dal nome del gruppo, la scheda la riporta.
 
 | Gruppo | Tutti | Da 40.000 euro in su |
 | --- | --- | --- |
@@ -137,7 +141,7 @@ ANAC usa {proc_anac} diciture per la procedura. Il sito le riunisce in quattro g
 | Procedura negoziata | {neg} | {neg_40} |
 | Altra procedura | {alt} | {alt_40} |
 
-Il primo gruppo comprende tutte le diciture che contengono «affidamento diretto», anche quello a una società del Comune e quello in adesione a un accordo quadro. Tra le altre procedure ci sono il cottimo fiduciario e la procedura ristretta.
+Il primo gruppo comprende tutte le diciture che contengono «affidamento diretto», comprese quelle per gli affidamenti a una società del Comune e per le adesioni a un accordo quadro. Tra le altre procedure ci sono il cottimo fiduciario e la procedura ristretta.
 
 La regola generale ammette l’affidamento diretto sotto una soglia di importo, che dal 2015 è cambiata più volte. Per i servizi gli importi sono questi, IVA esclusa.
 
@@ -149,29 +153,29 @@ La regola generale ammette l’affidamento diretto sotto una soglia di importo, 
 | Dal 1° giugno 2021 al 30 giugno 2023 | 139.000 € | Decreto-legge 77/2021, art. 51, [come riassunto da ANAC](https://www.anticorruzione.it/documents/91439/39980613/All.+5+Parte+speciale+Indice+ragionato+deroghe+modifiche+CP.pdf/4d4b733c-e890-5129-72e5-9d0e05aad9a2?t=1656088499747) |
 | Dal 1° luglio 2023 | 140.000 € | [Decreto legislativo 36/2023](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2023-03-31;36~art50), art. 50, comma 1 |
 
-Dal 18 giugno 2019 al 16 luglio 2020 la legge ammetteva l’affidamento diretto anche tra 40.000 euro e la soglia europea, dopo avere valutato almeno cinque operatori ([articolo 36, comma 2, lettera b](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-04-18;50~art36!vig=2019-06-18), del decreto legislativo 50/2016). La regola che vale per un contratto è quella in vigore quando la procedura è cominciata. La data in cui è cominciata non è nei dati usati dal sito.
+Dal 18 giugno 2019 al 16 luglio 2020 la legge ammetteva l’affidamento diretto anche tra 40.000 euro e la soglia europea, dopo avere valutato almeno cinque operatori ([articolo 36, comma 2, lettera b](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2016-04-18;50~art36!vig=2019-06-18), del decreto legislativo 50/2016). Per ogni contratto vale la regola in vigore quando la procedura è cominciata, ma quella data manca nei dati usati dal sito.
 
-La tabella non vale per tutti gli affidamenti diretti. ANAC ne distingue {dir_quadro} in adesione a un accordo quadro o a una convenzione, {dir_house} a società in house, cioè controllate dall’amministrazione, e {dir_381} in base all’articolo 5 della legge 381/1991, sulle cooperative sociali. Le regole di questi casi non sono riportate qui.
+Alcuni affidamenti diretti seguono regole proprie. ANAC ne distingue {dir_quadro} in adesione a un accordo quadro o a una convenzione, {dir_house} a società in house, cioè controllate dall’amministrazione, e {dir_381} in base all’articolo 5 della legge 381/1991, sulle cooperative sociali.
 
 Fino al 2016 il decreto 163/2006 prevedeva un regime ridotto per i servizi del suo allegato II B ([articolo 20](https://www.gazzettaufficiale.it/eli/gu/2006/05/02/100/so/107/sg/pdf)). Non è stato accertato se i canili vi rientrassero.
 
-Per queste ragioni un importo sopra la soglia non dimostra un’irregolarità. Il sito riporta la procedura e non dice se sia stata scelta correttamente.
+Per queste ragioni un affidamento diretto sopra la soglia può essere regolare.
 
 ## I possibili refusi
 
-Alcuni valori della fonte sembrano scritti male: un codice fiscale con una cifra sbagliata, una parola come «semetre», una fila di zeri al posto di un nome. I casi trovati sono {refusi}. Il sito non li corregge. La pagina [«Possibili refusi»](/possibili-refusi) li elenca e dice, per ciascuno, perché sembra un refuso.
+Alcuni valori della fonte sembrano scritti male: un codice fiscale con una cifra sbagliata, una parola come «semetre», una fila di zeri al posto di un nome. I casi trovati sono {refusi}. Il sito li segnala e li lascia com’erano, e la pagina [«Possibili refusi»](/possibili-refusi) dice, per ciascuno, perché sembra un errore.
 
-In {ref_dur} contratti il possibile refuso riguarda la durata o il periodo. Se il numero e l’unità di tempo restano leggibili e nessuna data li contraddice, la durata è riportata; in {ref_dur_nd} casi è n.d. Una data di inizio è segnalata quando precede di almeno due anni il mese associato al CIG e il periodo è ancora in corso. La soglia è una scelta di Claude.
+In {ref_dur} contratti il possibile refuso riguarda la durata o il periodo. Se il numero e l’unità di tempo restano leggibili e nessuna data li contraddice, la durata è riportata; altrimenti è n.d., e accade in {ref_dur_nd} casi. Una data di inizio è segnalata quando precede di almeno due anni il mese associato al CIG e in quel mese il periodo è ancora in corso. I due anni sono una soglia scelta da Claude.
 
-Altri refusi possono essere sfuggiti: un codice o una data sbagliati, se sono scritti in una forma valida, non si riconoscono.
+Altri refusi possono essere sfuggiti, perché una data o un codice sbagliati a volte hanno l’aspetto di quelli giusti.
 
 ## Amministrazioni e luoghi
 
-Le amministrazioni si riconoscono dal codice fiscale e non dal nome, che nella fonte può essere scritto in più modi. Per {cfavcp_contr} contratti, di centrali di committenza e uffici associati, ANAC riporta un proprio codice interno al posto del codice fiscale. Quando una centrale firma per più Comuni, il contratto è nella pagina della centrale.
+Le amministrazioni si riconoscono dal codice fiscale, perché il nome nella fonte può essere scritto in più modi. Per {cfavcp_contr} contratti, di centrali di committenza e uffici associati, ANAC riporta un proprio codice interno al posto del codice fiscale. Quando una centrale firma per più Comuni, il contratto è nella pagina della centrale.
 
-Marcianise compare con il codice fiscale e con la partita IVA, che sono stati uniti. In un contratto ANAC chiama l’amministrazione «ENTE», con un codice che non è di un Comune: è stato attribuito al Comune di Mendicino in base all’ufficio indicato.
+Il Comune di Marcianise compare con il codice fiscale e con la partita IVA, e il sito riunisce i contratti in una sola pagina. In un contratto ANAC chiama l’amministrazione «ENTE» e riporta un codice che non è di un Comune: il contratto è stato attribuito al Comune di Mendicino in base all’ufficio indicato.
 
-Per i Comuni, la regione e la provincia sono quelle della sede, secondo l’elenco ISTAT al 1° gennaio 2025. In {diff_regione} contratti la regione è diversa da quella di ANAC. Per gli altri enti si usa il luogo di esecuzione indicato da ANAC. Nei file il valore di ANAC resta accanto.
+Per i Comuni, la regione e la provincia sono quelle della sede, secondo l’elenco ISTAT al 1° gennaio 2025. In {diff_regione} contratti la regione è diversa da quella di ANAC. Per gli altri enti si usa il luogo di esecuzione indicato da ANAC. Nei file c’è anche il valore di ANAC.
 
 | Origine della regione e della provincia | Contratti |
 | --- | --- |
@@ -184,7 +188,7 @@ Le province con almeno un contratto sono {province} su 107. Mancano Bolzano e Ro
 
 ## Canile sanitario e canile rifugio
 
-La struttura è indicata quando la nomina l’oggetto o, per i contratti rientrati dall’elenco [«Oggetto generico»](/fuori-dai-totali/oggetto-generico), un atto. Se la gara e il lotto dicono cose diverse, vale il lotto.
+La struttura è indicata quando l’oggetto la nomina. Per i contratti rientrati dall’elenco [«Oggetto generico»](/fuori-dai-totali/oggetto-generico) può nominarla anche un atto. Se la gara e il lotto dicono cose diverse, vale il lotto.
 
 | Struttura | Contratti |
 | --- | --- |
@@ -193,38 +197,37 @@ La struttura è indicata quando la nomina l’oggetto o, per i contratti rientra
 | Canile sanitario | {st_san} |
 | n.d. | {st_nd} |
 
-## Su che cosa poggia ogni contratto
+## Perché ogni contratto è nell’elenco
 
-La scheda di ciascun contratto dice perché è nell’elenco.
+La ragione è scritta nella scheda di ciascun contratto.
 
-| Base | Contratti |
+| Ragione | Contratti |
 | --- | --- |
 | L’oggetto parla del ricovero, della custodia o del mantenimento dei cani, oppure della gestione di un canile | {ris1} |
-| L’oggetto non nomina i cani, ma il CPV è quello dei servizi di canile | {ris2} |
-| L’oggetto parla del ricovero di animali, e non nomina i cani | {ris3} |
+| Il CPV è quello dei servizi di canile; l’oggetto non nomina i cani | {ris2} |
+| L’oggetto parla del ricovero di animali, senza nominare i cani | {ris3} |
 | Un atto con lo stesso CIG dichiara il ricovero | {ris4} |
-| Un atto dello stesso servizio dichiara il ricovero, senza riportare il CIG | {ris5} |
-| L’oggetto di un atto dichiara il ricovero; il testo dell’atto non è stato letto | {ris6} |
+| Un atto dello stesso servizio dichiara il ricovero, ma non riporta il CIG | {ris5} |
+| Un atto, di cui è stato letto soltanto l’oggetto, dichiara il ricovero | {ris6} |
 
-I contratti che poggiano su un atto sono più dei {riammessi} rientrati dall’elenco «Oggetto generico». Gli altri avevano un oggetto incerto, chiarito da un atto, e in quell’elenco non c’erano.
+Dei contratti inclusi grazie a un atto, {riammessi} sono rientrati dall’elenco «Oggetto generico». Gli altri avevano un oggetto incerto, chiarito da un atto, e sono entrati nei totali direttamente.
 
-## Che cosa non è stato controllato
+## Che cosa resta da controllare
 
-- I dati non sono stati confrontati con il portale di ANAC in linea.
-- Gli atti sono stati cercati per una parte dei contratti: quelli con oggetto generico, quelli che si ripetono da 40.000 euro in su e alcuni casi dubbi. Non sempre si sono trovati. Per gli altri contratti il sito riporta quello che dice ANAC.
-- Un Comune che gestisce il canile con il proprio personale non firma un contratto, e qui non compare.
+- Manca il confronto dei dati con il portale di ANAC in linea.
+- Gli atti sono stati cercati per una parte dei contratti: quelli con oggetto generico, quelli che si ripetono da 40.000 euro in su e alcuni casi dubbi. Alcuni atti sono rimasti introvabili. Per gli altri contratti il sito riporta quello che dice ANAC.
 
 ## I controlli fatti
 
-Alcuni contratti estratti a caso sono stati letti due volte, e il secondo lettore non conosceva le risposte del primo. I lettori sono agenti di Claude, e possono sbagliare allo stesso modo.
+Alcuni contratti estratti a caso sono stati letti due volte, da due agenti di Claude; il secondo non conosceva le risposte del primo. Essendo dello stesso tipo, i due lettori possono sbagliare allo stesso modo.
 
-- **Contratti persi.** In due campioni di {camp_scartati} CIG scartati c’era, in ciascuno, un contratto sul ricovero scartato per errore. Uno è ora nei totali, l’altro è tra le gare senza vincitore. Un errore su {camp_scartati} lascia un margine ampio: i contratti persi potevano essere da {ic_a_min} a {ic_a_max} sui {pop_a} scartati del primo elenco, e da {ic_b_min} a {ic_b_max} sui {pop_b} del secondo. Altri {camp_cattura} CIG riguardavano la cattura e sono nell’elenco [«Sola cattura»](/fuori-dai-totali/sola-cattura). Su un centro di sterilizzazione e degenza i lettori non concordano, e il contratto è rimasto fuori. I due lettori hanno dato la stessa risposta in {camp_a_ok} casi su {camp_scartati} nel primo campione e in {camp_b_ok} nel secondo.
-- **Contratti inclusi per errore.** Su {camp_inclusi} contratti estratti a caso dai {pop_c} inclusi al momento del controllo, {camp_non_pert} non erano pertinenti e sono stati tolti dai totali. I due lettori hanno dato la stessa risposta in {camp_c_ok} casi; nell’altro il secondo lettore ha segnalato la pubblicazione di un bando, e il contratto è uscito. Con {camp_non_pert} errori su {camp_inclusi}, tra tutti gli inclusi di allora quelli non pertinenti potevano essere da {ic_c_min} a {ic_c_max}.
-- **Rilettura di tutti gli oggetti.** Sono stati poi letti gli oggetti di tutti i {dur_pop} contratti che erano nei totali al 31 dicembre 2026. In {altro} il contratto comprava altro, per esempio la pubblicazione di un bando o il ricovero di soli gatti, ed è stato tolto. Altri {dubbi} erano dubbi: {dubbi_resta} sono rimasti, {dubbi_gen} sono passati all’elenco [«Oggetto generico»](/fuori-dai-totali/oggetto-generico) e gli altri tra gli esclusi. Ogni oggetto ha avuto un solo lettore, e qualche errore può essere rimasto.
-- **Durata.** Sono stati letti {dur_caso} contratti estratti a caso dai {dur_pop} allora compresi nei totali, metà tra quelli con la durata e metà tra quelli senza. Nei totali quelli con la durata sono meno della metà, e l’accordo non si può estendere a tutti. Il secondo lettore ha dato la stessa risposta della procedura in {dur_caso_ok} casi. Ha letto anche {dur_dub} contratti scelti tra i dubbi, con {dur_dub_ok} risposte uguali. I casi diversi sono stati riesaminati.
-- **Limiti dei campioni.** Gli intervalli sono calcolati al 95% e valgono per gli elenchi del 25 dicembre 2026, che poi sono cambiati. I campioni non dicono quanti contratti la ricerca per parole non abbia raccolto.
+- **Contratti persi.** Tra i CIG scartati sono stati riletti due campioni di {camp_scartati}, estratti l’uno da un gruppo di {pop_a} e l’altro da un gruppo di {pop_b}. In ciascun campione c’era un contratto sul ricovero scartato per errore: uno è ora nei totali, l’altro tra le gare senza vincitore. Con un errore su {camp_scartati}, i contratti persi potevano essere da {ic_a_min} a {ic_a_max} nel primo gruppo, da {ic_b_min} a {ic_b_max} nel secondo. Altri {camp_cattura} CIG riguardavano la cattura e sono nell’elenco [«Sola cattura»](/fuori-dai-totali/sola-cattura). Un contratto per un centro di sterilizzazione e degenza, sul quale i due lettori sono in disaccordo, è rimasto fuori dai totali. In ciascun campione le due letture coincidono in {camp_a_ok} casi su {camp_scartati}.
+- **Contratti inclusi per errore.** Su {camp_inclusi} contratti estratti a caso dai {pop_c} inclusi al momento del controllo, {camp_non_pert} erano estranei e sono stati tolti dai totali. Le due letture coincidono in {camp_c_ok} casi; nell’altro il secondo lettore si è accorto che si pagava la pubblicazione di un bando, e il contratto è stato tolto. Con {camp_non_pert} errori su {camp_inclusi}, tra tutti gli inclusi di allora gli estranei potevano essere da {ic_c_min} a {ic_c_max}.
+- **Rilettura di tutti gli oggetti.** Sono stati poi letti gli oggetti di tutti i {dur_pop} contratti che erano nei totali al 31 dicembre 2026. Di questi, {altro} pagavano altro, per esempio la pubblicazione di un bando o il ricovero di soli gatti, e sono stati tolti. Altri {dubbi} erano dubbi: {dubbi_resta} sono rimasti, {dubbi_gen} sono passati all’elenco [«Oggetto generico»](/fuori-dai-totali/oggetto-generico) e gli altri tra gli esclusi. Ogni oggetto ha avuto un solo lettore, e qualche errore può essere rimasto.
+- **Durata.** Sono stati letti {dur_caso} contratti estratti a caso dai {dur_pop} allora compresi nei totali, metà tra quelli con la durata e metà tra quelli senza. Il lettore ha dato la stessa risposta della procedura automatica in {dur_caso_ok} casi. Il risultato vale per questo campione, dove i contratti con la durata sono la metà; nei totali sono meno di un terzo. Lo stesso lettore ha esaminato anche {dur_dub} contratti scelti tra i dubbi, e in {dur_dub_ok} ha dato la stessa risposta della procedura. I casi in cui le risposte erano diverse sono stati riesaminati.
+- **Limiti dei campioni.** I minimi e i massimi indicati sopra hanno un livello di confidenza del 95% e valgono per gli elenchi del 25 dicembre 2026, che poi sono cambiati. Resta ignoto quanti contratti siano sfuggiti alla ricerca per parole.
 - **Codici fiscali di persona.** A ogni aggiornamento un programma li cerca in tutte le colonne dei file da pubblicare.
 
 ## Errori e rettifiche
 
-Per segnalare un errore o chiedere una rettifica si scrive a {recapito}, indicando il CIG. Se l’errore è nella fonte, il sito lo segnala e non cambia il dato di ANAC. La correzione va chiesta all’amministrazione che lo ha comunicato.
+Per segnalare un errore o chiedere una rettifica si scrive a {recapito}, indicando il CIG. Se l’errore è nella fonte, il sito lo segnala e lascia il dato di ANAC com’è. La correzione va chiesta all’amministrazione che lo ha comunicato.

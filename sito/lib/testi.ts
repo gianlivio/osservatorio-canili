@@ -53,6 +53,15 @@ const NOTE = (frasi.note as unknown as [string, string][]).map(([da, a]) => [new
 export const nota = (testo: string) =>
   maiuscola(NOTE.reduce((t, [da, a]) => t.replace(da, a), testo).trim()).replace(/(?<=\p{L})'(?=\p{L})/gu, "’");
 
+const ELENCHI = JSON.parse(readFileSync(join(TESTI, "note-degli-elenchi.json"), "utf8")) as Record<string, Record<string, string>>;
+/** Le note dei due elenchi più annotati: nel file ogni appunto ha la sua frase, e un appunto nuovo ferma la build. */
+export function notaElenco(elenco: "esclusi" | "ricerca", appunto: string, resta = "") {
+  const testo = ELENCHI[elenco][appunto];
+  if (!testo) throw new Error(`testi: in note-degli-elenchi.json manca «${appunto}»`);
+  if (testo.includes("{resta}") !== Boolean(resta)) throw new Error(`testi: il CIG che resta non corrisponde in «${appunto}»`);
+  return unPunto(`${inRiga(testo.replace("{resta}", resta))}.`);
+}
+
 /** «Mimiani s.r.l.» in fondo a una frase non prende un secondo punto. */
 const unPunto = (testo: string) => testo.replace(/\.(<\/a>)?\.(?!\.)/g, ".$1");
 

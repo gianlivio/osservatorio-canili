@@ -1,6 +1,6 @@
 import { type Contratto, type Escluso, type Soggetto, type Voce, enti, gestori, indirizzoCig, indirizzoEnte, indirizzoGestore } from "./dati";
 import { MESI, nomeBreve } from "./luoghi";
-import { euro, frase, html, maiuscola, nota, piana } from "./testi";
+import { euro, frase, html, maiuscola, nota, notaElenco, piana } from "./testi";
 
 /** «n.d.» con la striscia che si solleva e dice perché quel dato manca: la ragione cambia da voce a voce. */
 const nd = (perche: "esito" | "gestore" | "illeggibile" | "durata" | "struttura" | "importo" | "importo_nota") =>
@@ -135,7 +135,7 @@ export function rigaVoce(v: Voce, senzaAggiudicazione: boolean) {
     ["nota_importo", v.importo !== undefined && v.notaImporto && conPunto(nota(v.notaImporto))],
     ["esito_anac", v.esitoAnac && html(maiuscola(v.esitoAnac.toLowerCase()))],
     ["nota_esito", v.notaEsito && conPunto(maiuscola(nota(v.notaEsito)))],
-    ["ricerca", v.ricerca && conPunto(maiuscola(nota(v.ricerca)))],
+    ["ricerca", v.ricerca && notaElenco("ricerca", v.ricerca)],
     ["procedura_anac", html(maiuscola(v.dicitura.toLowerCase()))],
     ["documento", v.documento && html(v.documento)],
     ["cig", v.cig, "ogg"],
@@ -154,9 +154,8 @@ export function rigaVoce(v: Voce, senzaAggiudicazione: boolean) {
 }
 
 export function rigaEscluso(v: Escluso) {
-  const resta = v.resta && ` ${frase("scheda.resta", { cig: collegamento(indirizzoCig(v.resta)!, v.resta) })}`;
   const leggi = v.fonte && ` ${esterno(v.fonte, frase("scheda.leggi_atto"))}`;
-  return `<li><span class="ogg k">${v.cig}</span><p>${html(v.motivo)}.${resta ?? ""}${leggi ?? ""}</p></li>`;
+  return `<li><span class="ogg k">${v.cig}</span><p>${notaElenco("esclusi", v.motivo, v.resta)}${leggi ?? ""}</p></li>`;
 }
 
 /** Le righe divise per anno, dal più recente. */
