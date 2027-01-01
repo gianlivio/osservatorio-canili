@@ -74,7 +74,7 @@ export const paginaLunga = (t: Testo, { sopraLaRiga = "", inFondo = "" } = {}) =
 
 export function paginaDati(p: PaginaDati) {
   const lunghezza = p.nome.length > 24 ? " moltolungo" : p.nome.length > 13 ? " lungo" : "";
-  return `<div class="pt${lunghezza}"><small>${p.tipo}${p.sopra && ` · ${html(p.sopra)}`}</small><h1 ${lettere(p.nome)}>${alza(html(p.nome))}</h1></div>
+  return `<div class="pt${lunghezza}"><small>${p.tipo}${p.sopra && ` · ${p.sopra}`}</small><h1 ${lettere(p.nome)}>${alza(html(p.nome))}</h1></div>
 <div class="pi"><p>${p.testo}</p><p class="n leggi">${p.nota}</p></div>${p.corpo}${p.fondo && `<p class="fondo">${p.fondo}</p>`}`;
 }
 

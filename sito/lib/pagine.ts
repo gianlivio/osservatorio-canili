@@ -12,6 +12,7 @@ export type PaginaDati = {
   titoloGoogle: string;
   descrizione: string;
   tipo: string;
+  /** La riga sopra il titolo, in HTML. */
   sopra: string;
   nome: string;
   testo: string;
@@ -155,13 +156,21 @@ function chiGestisce(ente: Ente, l: Contratto[]) {
   );
 }
 
+/** Il nome di una provincia o di una regione, che porta alla sua pagina. */
+function collegamentoLuogo(cartella: string, luoghi: { nome: string; slug: string }[], nome: string) {
+  const luogo = luoghi.find((x) => x.nome === nome);
+  return luogo ? `<a href="/${cartella}/${luogo.slug}">${html(nome)}</a>` : html(nome);
+}
+
 export function paginaEnte(i: number): PaginaDati {
   const ente = enti[i];
   const l = contrattiEnte(i);
   const comune = ente.tipo === "comuni";
   const uno = l.length === 1 ? "_uno" : "";
   const valori = { n: l.length, periodo: periodo(l), nome: ente.nome, del_comune: delComune(ente) };
-  const luoghi = [...new Set([ente.provincia, ente.regione].filter(Boolean))];
+  const luoghi = [
+    ...new Set([collegamentoLuogo("province", province, ente.provincia), collegamentoLuogo("regioni", regioni, ente.regione)].filter(Boolean)),
+  ];
   // la descrizione promette i gestori soltanto quando nella pagina ce n'è almeno uno
   const senza = comune && !ente.soggetti.some(nomeSoggetto) ? "_senza" : "";
   let descrizione = piana(`amministrazione.descrizione_${comune ? "comune" : "ente"}${uno}${senza}`, valori);
@@ -228,7 +237,7 @@ export function paginaGestore(i: number): PaginaDati {
     titoloGoogle: piana("gestore.titolo", { nome: gestore.etichetta }),
     descrizione,
     tipo: piana("gestore.tipo"),
-    sopra: gestore.etichetta !== gestore.nome ? piana("gestore.codice", { codice: gestore.codice }) : "",
+    sopra: gestore.etichetta !== gestore.nome ? html(piana("gestore.codice", { codice: gestore.codice })) : "",
     nome: gestore.nome,
     testo: unisci(frase(prima, { ...valori, nome: html(gestore.nome), ente: html(ente) }), fraseProcedure(l), fraseEsito(l)),
     nota: frase(l.length === 1 ? "gestore.importo_uno" : "gestore.importo"),
