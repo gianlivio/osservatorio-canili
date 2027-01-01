@@ -76,6 +76,8 @@ function inRiga(testo: string) {
     .replace(/&#39;/g, "'")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+(?:\([^)]*\))?[^)\s]*|\/[^)\s]*)\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    // il recapito: nelle frasi è ancora un segnaposto, negli articoli è già scritto
+    .replace(/\{recapito\}|[\w.-]+@[\w-]+\.org/g, '<a href="mailto:$&">$&</a>')
     .replace(/(?<![\w/#;~])([0-9A-Z]{10})(?![\w-])/g, (cig) => {
       const indirizzo = indirizzoCig(cig);
       return indirizzo ? `<a class="ogg" href="${indirizzo}">${cig}</a>` : cig;

@@ -28,7 +28,7 @@ Il primo comando serve solo quando cambiano i CSV: i JSON sono già nel reposito
 
 ## Cloudflare Pages
 
-Cartella del progetto `sito`, comando `npm run build`, cartella da pubblicare `out`. Il dominio è osservatoriocanili.org e sta in `sito/lib/sito.ts`. Prima di pubblicare va deciso il recapito per le rettifiche (`testi/frasi.json`).
+Cartella del progetto `sito`, comando `npm run build`, cartella da pubblicare `out`. Il dominio è osservatoriocanili.org e sta in `sito/lib/sito.ts`. Il recapito per le rettifiche è rettifiche@osservatoriocanili.org e sta in `testi/frasi.json`.
 
 ## Licenze
 
