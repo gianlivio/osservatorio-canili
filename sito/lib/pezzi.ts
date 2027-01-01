@@ -32,6 +32,16 @@ export function titolo(testo: string, { sopra = "", lungo = true } = {}) {
   return `<div class="pt${lungo ? " testo1" : ""}"><small>${sopra}</small><h1 ${lettere(testo)}>${alza(html(testo))}</h1></div>`;
 }
 
+const ORMA =
+  '<svg viewBox="-50 -50 100 100"><path d="M0-4C16-4 27 12 25 24 23 35 10 30 0 30S-23 35-25 24C-27 12-16-4 0-4Z"/><ellipse cx="-31" cy="-4" rx="9" ry="12" transform="rotate(-24 -31 -4)"/><ellipse cx="-12" cy="-25" rx="9.5" ry="13" transform="rotate(-8 -12 -25)"/><ellipse cx="12" cy="-25" rx="9.5" ry="13" transform="rotate(8 12 -25)"/><ellipse cx="31" cy="-4" rx="9" ry="12" transform="rotate(24 31 -4)"/></svg>';
+
+/** Il titolo con la seconda parola scritta su medagliette da collare; chi legge con la voce trova il titolo intero. */
+export function titoloAppeso(testo: string) {
+  const [prima, parola, ...altre] = testo.split(" ");
+  const medaglie = [...parola].map((l) => `<span class="med"><span class="disco"><span>${html(l)}</span><span>${ORMA}</span></span></span>`).join("");
+  return `<div class="pt"><h1 class="appeso" ${lettere(testo)}><span class="vh">${html(testo)}</span><svg class="filo" aria-hidden="true"><path fill="none" stroke="#121212" stroke-width="3"/></svg><span class="infilate" aria-hidden="true"><span>${html(prima)}</span>${medaglie}</span><span aria-hidden="true">${alza(html(altre.join(" ")))}</span></h1></div>`;
+}
+
 /** Il campo che filtra un elenco già scritto nella pagina. */
 export const filtro = (chiave: string, quanti: number) =>
   `<form class="cerca fil" role="search">${LENTE}<label class="vh" for="f">${frase(chiave)}</label><input id="f" type="text" autocomplete="off" placeholder="${html(piana(chiave))}"><span class="quanti" aria-live="polite" data-modello="${html(piana("ricerca.filtro_quanti", { n: "{n}", tutti: "{tutti}" }))}">${quanti}</span></form>`;

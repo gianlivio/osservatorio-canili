@@ -2158,3 +2158,102 @@ td,
     --largo: 78vw;
   }
 }
+
+/* ------ Il titolo dei gestori: medagliette da collare infilate in un cordino (medaglie.js) ------ */
+.pt:has(.appeso) {
+  overflow-x: clip;
+  padding-top: clamp(40px, 4.5vw, 70px);
+}
+.appeso {
+  --med: min(0.74em, calc((100vw - 2 * var(--pad) - 0.36em) / 7.3));
+}
+.filo {
+  position: absolute;
+  left: 0;
+  top: auto;
+  width: 100%;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.infilate {
+  display: flex;
+  height: calc(var(--med) * 1.42);
+}
+.infilate > span:first-child {
+  width: 0.36em;
+  align-self: flex-end;
+  line-height: 1;
+  margin-bottom: 0.02em;
+}
+.med {
+  flex: none;
+  width: calc(var(--med) * 1.03);
+  height: calc(var(--med) * 1.2);
+  transform-origin: 50% 0;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* l'anello */
+.med::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--med) * -0.045);
+  width: calc(var(--med) * 0.2);
+  height: calc(var(--med) * 0.28);
+  margin-left: calc(var(--med) * -0.1);
+  border: max(2px, calc(var(--med) * 0.03)) solid var(--ink);
+  border-radius: 50%;
+}
+.disco {
+  position: absolute;
+  left: calc(var(--med) * 0.015);
+  top: calc(var(--med) * 0.18);
+  width: var(--med);
+  height: var(--med);
+}
+.disco > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--bg);
+  font-size: calc(var(--med) * 0.6);
+  line-height: 1;
+  text-transform: uppercase;
+  transform: scaleX(var(--largo, 1));
+  background:
+    linear-gradient(115deg, transparent 30%, rgb(241 236 224 / 0.27) 48%, rgb(241 236 224 / 0.12) 56%, transparent 70%) var(--luce, 20%) 0 / 300% 100% no-repeat,
+    var(--ink);
+  box-shadow:
+    inset 0 0 0 calc(var(--med) * 0.035) var(--ink),
+    inset 0 0 0 calc(var(--med) * 0.05) rgb(241 236 224 / 0.55);
+}
+.disco > span:last-child,
+.rovescio > span:first-child {
+  visibility: hidden;
+}
+.rovescio > span:last-child {
+  visibility: inherit;
+}
+/* lo spessore, che si vede di taglio */
+.disco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #6b675e;
+  transform: translateX(var(--taglio, 0)) scaleX(var(--largo, 1));
+}
+.disco svg {
+  width: 62%;
+  fill: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .appeso:not(.pronto) .med {
+    visibility: hidden;
+  }
+}

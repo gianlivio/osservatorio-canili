@@ -1,6 +1,6 @@
 import { Pagina } from "@/componenti/Pagina";
 import { gestori } from "@/lib/dati";
-import { elenco, filtro, metadati, titolo } from "@/lib/pezzi";
+import { elenco, filtro, metadati, titoloAppeso } from "@/lib/pezzi";
 import { anno } from "@/lib/scheda";
 import { frase, html, leggiTesto, piana, slug, testoInRiga } from "@/lib/testi";
 
@@ -27,8 +27,8 @@ function perIniziale() {
 export default function Gestori() {
   const [primo, ...altri] = testo.corpo.split("\n").filter(Boolean);
   const colonne = ["gestore", "contratti", "amministrazioni", "anni"].map((c) => `<span>${frase(`tabelle.${c}`)}</span>`).join("");
-  const contenuto = `${titolo(testo.titolo.join(" "))}
+  const contenuto = `${titoloAppeso(testo.titolo.join(" "))}
 <div class="pi"><p>${testoInRiga(primo)}</p>${altri.map((p) => `<p class="n leggi">${testoInRiga(p)}</p>`).join("")}</div>
 ${filtro("ricerca.filtro_gestori", gestori.length)}<div class="capo"><div>${colonne}</div></div>${elenco(perIniziale())}`;
-  return <Pagina sezione="gestori" html={contenuto} poi={["/che-cose", "/metodologia", "/dati"]} />;
+  return <Pagina sezione="gestori" html={contenuto} script={["medaglie"]} poi={["/che-cose", "/metodologia", "/dati"]} />;
 }
