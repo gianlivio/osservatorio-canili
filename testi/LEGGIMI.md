@@ -23,4 +23,4 @@ Ogni file `.md` comincia con il titolo per Google e la descrizione; la riga con 
 - I collegamenti si scrivono `[testo](/indirizzo)`. Un CIG presente nei totali diventa da solo un collegamento al contratto.
 - Una frase dice la cosa che è. Le costruzioni «X, non Y», «non è X», «non vuol dire», «non solo… ma», «non X, ma Y» fermano la build. Ogni altra negazione la ferma finché la frase non è scritta in `negazioni-ammesse.json` con il motivo per cui il lettore ha bisogno di sapere che cosa manca. Si controlla da soli con `npm run testi`.
 - Dopo una riscrittura, anche di una didascalia, le frasi nuove vanno fatte leggere a chi non le ha scritte.
-- `che-cose.md` è stato chiuso da Livio il 26 dicembre 2026, con tre ritocchi approvati il 1° gennaio 2027: le sue frasi non si toccano senza di lui.
+- `che-cose.md` è stato chiuso da Livio il 26 dicembre 2026, e riscritto con il suo sì il 1° gennaio 2027: le sue frasi non si toccano senza di lui.

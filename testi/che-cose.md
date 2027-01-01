@@ -1,80 +1,78 @@
 **Titolo per Google:** Che cos’è un canile, chi lo paga e chi lo gestisce
 
-**Descrizione:** La legge 281/91, la differenza tra canile sanitario e canile rifugio, chi paga, chi gestisce e quanto paga il Comune per ogni cane in canile.
+**Descrizione:** Che cosa prevede la legge 281/91, che differenza c’è tra canile sanitario e canile rifugio, chi paga, chi gestisce e quanto costa al Comune un cane in canile.
 
 # Che cos’è un canile e chi lo paga
 
-Un cane trovato per strada viene portato in un canile. Da quel momento la legge vieta di sopprimerlo, salvo pochi casi. Il cane dunque resta, e qualcuno deve mantenerlo ogni giorno.
+Un cane trovato per strada viene portato in un canile. Da quel momento la legge vieta di sopprimerlo, salvo pochi casi. Se nessuno lo reclama o lo adotta resta lì, e qualcuno deve mantenerlo ogni giorno.
 
-A questo devono provvedere i Comuni. Un Comune può farlo da sé oppure affidare il lavoro ad altri. In quel caso il contratto è pubblico.
+Il compito è dei Comuni, che possono svolgerlo da sé o affidarlo ad altri con un contratto pubblico.
 
-Questo sito raccoglie quei contratti dai dati aperti di ANAC, l’Autorità nazionale anticorruzione: {contratti} contratti, dal {anno1} al {anno2}, Comune per Comune e gestore per gestore. Di ciascuno riporta l’importo, la procedura e chi lo ha ricevuto, quando i dati lo dicono. Se un canile sia tenuto bene o male, da un contratto non si ricava.
+Questo sito raccoglie quei contratti dai dati aperti di ANAC, l’Autorità nazionale anticorruzione. Sono {contratti}, dal {anno1} al {anno2}, e si possono cercare per Comune o per gestore. Di ciascuno si leggono l’importo, la procedura e, quando i dati lo riportano, il nome di chi lo ha ricevuto.
 
 ## Che cos’è il randagismo e che cosa prevede la legge 281/91
 
-La legge 14 agosto 1991, n. 281 ha la parola «randagismo» nel titolo e non la definisce. Negli articoli parla più spesso di «cani vaganti»: cani trovati in giro, che un padrone possono averlo oppure no. Da questa differenza dipende quello che succede dopo la cattura.
+La legge 14 agosto 1991, n. 281 ha la parola «randagismo» nel titolo, ma negli articoli parla più spesso di «cani vaganti». Sono i cani trovati in giro, con un padrone o senza, e da questa differenza dipende quello che succede dopo la cattura.
 
-- **Il cane ha un padrone riconoscibile.** Gli viene restituito. La legge scrive «regolarmente tatuati», perché il segno previsto era un tatuaggio. Dal 2005 l’unico sistema ufficiale è il microchip, ma la parola è rimasta: alla lettera, un cane con il microchip non è «tatuato».
-- **Il cane non ha un segno di riconoscimento.** Deve riceverne uno. Se nessuno lo reclama entro sessanta giorni, può essere ceduto a un privato che dia garanzie di buon trattamento o a un’associazione.
-- **In entrambi i casi** non può essere soppresso né destinato alla sperimentazione. La legge ammette l’eutanasia, praticata da un veterinario, per i cani gravemente malati, incurabili o di comprovata pericolosità.
+- **Il cane con un padrone riconoscibile** viene restituito. La legge scrive «regolarmente tatuati», perché nel 1991 il segno previsto era un tatuaggio. Dal 2005 l’unico sistema ufficiale è il microchip, ma la parola è rimasta.
+- **Il cane senza un segno di riconoscimento** deve riceverne uno. Se nessuno lo reclama entro sessanta giorni, può essere ceduto a un privato che dia garanzie di buon trattamento o a un’associazione.
+- **In entrambi i casi** la legge vieta di sopprimerlo e di destinarlo alla sperimentazione. Ammette l’eutanasia, praticata da un veterinario, per i cani gravemente malati, incurabili o di comprovata pericolosità.
 
-Ai Comuni la legge chiede di limitare le nascite con la sterilizzazione, risanare i canili esistenti e costruire rifugi. I criteri li fissano le Regioni, ciascuna con la propria legge, e cambiano da una all’altra.
+Ai Comuni la legge chiede di limitare le nascite con la sterilizzazione, risanare i canili esistenti e costruire rifugi. I criteri per risanarli e costruirli li fissa ciascuna Regione con la propria legge.
 
 ## Che differenza c’è tra canile sanitario e canile rifugio
 
-Il canile sanitario è il posto dove il cane arriva: una struttura sanitaria di prima accoglienza, per un ricovero temporaneo. Il canile rifugio è il posto dove il cane resta, fino all’adozione o alla morte. La distinzione si trova di regola nelle leggi regionali. I due canili possono stare nella stessa struttura.
+Nel canile sanitario il cane arriva dopo la cattura, per un ricovero temporaneo. Da lì, se nessuno lo reclama, passa al canile rifugio, dove resta fino all’adozione o alla morte. La distinzione si trova di regola nelle leggi regionali, e i due canili possono stare nella stessa struttura.
 
-Chi se ne occupa dipende dalla regione. In Puglia i Comuni gestiscono sia i canili sanitari sia i rifugi, direttamente o affidandoli ad altri. In Lombardia i Comuni procurano la struttura del canile sanitario e la mettono a disposizione dell’agenzia sanitaria del territorio (ATS).
+Chi se ne occupa dipende dalla regione. In Puglia i Comuni gestiscono sia i canili sanitari sia i rifugi, direttamente o affidandoli ad altri. In Lombardia i Comuni procurano la struttura del canile sanitario e la mettono a disposizione dell’ATS, l’agenzia sanitaria del territorio.
 
-Nei dati, l’oggetto del contratto dice di quale canile si tratta in {struttura} casi su {contratti}. Negli altri il sito scrive «n.d.».
+In {struttura} contratti su {contratti} si sa se il canile è sanitario, rifugio o entrambi: lo dice un atto oppure l’oggetto, cioè la descrizione scritta dall’amministrazione. Negli altri si legge «n.d.», cioè non disponibile.
 
 ## Chi paga il canile
 
-Nella maggior parte dei contratti raccolti qui, il Comune: {or1} su {contratti}. Gli altri sono di unioni di Comuni, aziende sanitarie, centrali di committenza, Province e altri enti.
+Di solito paga il Comune. Dei {contratti} contratti raccolti qui, {or1} sono di Comuni; gli altri sono di unioni di Comuni, aziende sanitarie, centrali di committenza, Province e altri enti.
 
-Il Comune può ricevere contributi: la legge 281/91 ha istituito un fondo statale, ripartito tra le Regioni, che ne assegnano una parte agli enti locali. Può pagare anche il padrone, quando c’è. In Lombardia, per esempio, chi ritira il proprio cane rimborsa la cattura, le cure e il mantenimento.
+Il Comune può ricevere contributi: la legge 281/91 ha istituito un fondo statale, ripartito tra le Regioni, che ne assegnano una parte agli enti locali. Può pagare anche il padrone. In Lombardia, per esempio, chi ritira il proprio cane rimborsa la cattura, le cure e il mantenimento.
 
-L’importo che si legge in queste pagine è quello del contratto comunicato ad ANAC. Non è la somma effettivamente versata, e non è il guadagno di chi gestisce il canile, che con quel denaro paga il personale, il cibo e le cure.
+L’importo che si legge in queste pagine è quello del contratto comunicato ad ANAC, e la somma poi versata può essere diversa. Con quel denaro chi gestisce il canile paga il personale, il cibo e le cure.
 
 ## Chi gestisce un canile
 
-Il Comune, un’associazione o un privato. Per i canili sanitari la legge 281/91 ammette la gestione diretta oppure una convenzione con associazioni animaliste e zoofile o con soggetti privati. I privati devono garantire nella struttura la presenza di volontari delle associazioni, incaricati di adozioni e affidamenti.
+Un canile può essere gestito dal Comune, da un’associazione o da un privato. Per i canili sanitari la legge 281/91 ammette la gestione diretta oppure una convenzione con associazioni animaliste e zoofile o con soggetti privati. I privati devono garantire nella struttura la presenza di volontari delle associazioni, incaricati di adozioni e affidamenti.
 
-Quando il servizio è affidato con un contratto pubblico, i dati dicono con quale procedura. Queste sono le più frequenti:
+Quando il servizio è affidato con un contratto pubblico, le procedure più frequenti sono queste.
 
-- **Procedura aperta**: l’ufficio pubblica un bando e sceglie l’offerta migliore secondo i criteri che il bando stabilisce. È la gara in senso stretto.
-- **Procedura negoziata**: l’ufficio consulta alcuni operatori e sceglie tra loro. Può farlo senza pubblicare un bando.
+- **Procedura aperta**: l’ufficio pubblica un bando e sceglie l’offerta migliore secondo i criteri che il bando stabilisce.
+- **Procedura negoziata**: l’ufficio consulta alcuni operatori e sceglie tra loro, anche senza pubblicare un bando.
 - **Affidamento diretto**: l’ufficio sceglie a chi dare il lavoro senza una gara. Sotto una certa soglia di importo la legge lo permette.
 
-Se un Comune non compare in questo archivio, può darsi che gestisca il canile da sé, che il servizio sia affidato da un altro ente o che il contratto manchi dai dati. Per saperlo bisogna chiedere al Comune.
+Se un Comune manca da questo archivio, può darsi che gestisca il canile da sé, che il servizio sia affidato da un altro ente o che il contratto manchi dai dati. Per saperlo bisogna chiedere al Comune.
 
 ## Quanto paga il Comune per ogni cane in canile
 
-Dipende dal contratto, e i dati ANAC di rado permettono di saperlo. Il prezzo si può esprimere come tariffa giornaliera per cane, ma nei dati c’è l’importo del contratto e non c’è un campo per la tariffa. Per ricavarla bisognerebbe conoscere anche i giorni, il numero dei cani e i servizi compresi: alcuni contratti, oltre al ricovero, riguardano la cattura.
+Dipende dal contratto, e i dati ANAC di rado permettono di saperlo. Il prezzo si può esprimere come tariffa giornaliera per cane, ma i dati riportano soltanto l’importo del contratto. Per ricavare la tariffa bisognerebbe conoscere anche i giorni, il numero dei cani e i servizi compresi, perché alcuni contratti, oltre al ricovero, riguardano anche la cattura.
 
-In {indizi} contratti ANAC riporta come importo pochi euro. La cifra può essere una tariffa: il sito la segnala nella scheda del contratto come indizio e non la usa nei calcoli.
+Per {indizi} contratti l’importo riportato da ANAC è di pochi euro. Può essere la tariffa giornaliera per cane, e la scheda del contratto lo segnala.
 
-Una circolare del Ministero della Salute del 2010, citata da ANAC nella delibera n. 527 del 2025, considera appropriato per una buona gestione un costo tra 3,50 e 4,50 euro al giorno per cane, all’incirca. È un’indicazione di quell’anno. ANAC la propone come base di partenza dove manca un regolamento regionale che fissi le tariffe.
+Una circolare del Ministero della Salute del 2010, citata da ANAC nella delibera n. 527 del 2025, considera appropriato per una buona gestione un costo che va all’incirca da 3,50 a 4,50 euro al giorno per cane. ANAC propone queste cifre come base di partenza dove manca un regolamento regionale che fissi le tariffe.
 
-Per sapere quanto paga un Comune bisogna leggere il capitolato o la determina. Si possono chiedere all’ufficio che ha firmato il contratto, indicando il CIG, il codice che lo identifica: è scritto in ogni scheda.
+Per sapere quanto paga un Comune per ogni cane bisogna leggere il capitolato, che descrive il servizio e le sue condizioni, o la determina, l’atto con cui l’ufficio affida il lavoro. Si possono chiedere all’ufficio che ha firmato il contratto, indicando il CIG, il codice che lo identifica: è scritto in ogni scheda.
 
 ## Come si gestisce il randagismo negli altri Paesi
-
-Le leggi sul randagismo stabiliscono, tra l’altro, che cosa fare di un cane che nessuno reclama. Qui sotto l’Italia e cinque Paesi, in ordine alfabetico.
 
 | Paese | Chi se ne occupa | Che cosa succede al cane non reclamato |
 | --- | --- | --- |
 | Gran Bretagna | L’autorità locale | Dopo sette giorni può essere venduto, ceduto o soppresso |
-| India | Le amministrazioni locali | Viene sterilizzato, vaccinato e riportato dov’era. Dal 2025 la Corte suprema esclude scuole, ospedali e stazioni: da lì il cane va in un rifugio. I cani rabbiosi, incurabili o pericolosi possono essere soppressi |
-| Italia | I Comuni, con i servizi veterinari pubblici | Dopo sessanta giorni può essere ceduto. Non può essere soppresso, salvo malattia grave o incurabile o comprovata pericolosità |
+| India | Le amministrazioni locali | Viene sterilizzato, vaccinato e riportato dov’era. Dal 2025, per decisione della Corte suprema, il cane preso in una scuola, in un ospedale o in una stazione va invece in un rifugio. I cani malati di rabbia, incurabili o pericolosi possono essere soppressi |
+| Italia | I Comuni, con i servizi veterinari pubblici | Dopo sessanta giorni può essere ceduto. Può essere soppresso soltanto se è gravemente malato, incurabile o di comprovata pericolosità |
 | Paesi Bassi | Il Comune | Dopo due settimane può essere venduto o ceduto. Se non è possibile, può essere soppresso |
 | Spagna | I Comuni | Resta in un centro in attesa di adozione. È vietato sopprimerlo per mancanza di posti o di adottanti. La legge non si applica ai cani da caccia |
 | Turchia | I Comuni | Resta in un rifugio fino all’adozione. Può essere soppresso in casi determinati, tra cui pericolosità e malattie contagiose o incurabili |
 
-La differenza riguarda anche i contratti. Dove un cane non può essere soppresso perché nessuno lo adotta, come in Italia e in Spagna, il ricovero e la spesa possono durare quanto la sua vita. La tabella riporta le leggi, non dice come vengono applicate.
+Dove la legge vieta di sopprimere un cane soltanto perché nessuno lo adotta, come in Italia e in Spagna, il ricovero e la spesa possono durare quanto la sua vita.
 
-L’Organizzazione mondiale per la salute animale raccomanda di unire più misure, tra cui la registrazione dei cani, il controllo delle nascite e l’adozione. Aggiunge che la soppressione, da sola, non è efficace.
+L’Organizzazione mondiale per la salute animale raccomanda di unire più misure, tra cui la registrazione dei cani, il controllo delle nascite e l’adozione. Aggiunge che la soppressione, da sola, è inefficace.
 
-## Che cosa non c’è in questo sito
+## Adozioni, indirizzi e orari
 
-Nei dati sui contratti non ci sono cani da adottare, né indirizzi e orari dei canili, né il numero dei cani ricoverati. Per queste informazioni bisogna rivolgersi al canile o al Comune. Come sono stati scelti i contratti, e quali limiti hanno i dati, è spiegato nella pagina [Metodologia](/metodologia).
+L’indirizzo di un canile si chiede al Comune. Per le adozioni, gli orari e il numero dei cani ricoverati ci si rivolge al canile stesso o al Comune.

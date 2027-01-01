@@ -4,8 +4,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const TESTI = join("..", "testi");
-/** Il testo di «Che cos'è» è chiuso: si legge e si segnala, senza fermare la build. */
-const CHIUSI = ["che-cose.md"];
+/** File da segnalare senza fermare la build: per ora nessuno. */
+const CHIUSI = [];
 
 /** Mai ammesse, neppure con un motivo. */
 const VIETATE = [

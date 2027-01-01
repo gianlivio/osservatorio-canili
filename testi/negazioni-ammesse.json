@@ -42,5 +42,9 @@
   "L’oggetto non nomina i cani.": "l’assenza è la ragione per cui il caso è dubbio o va spiegato",
   "L’oggetto è generico, ma un atto dello stesso servizio, che non riporta questo CIG, parla del ricovero dei cani.": "l’assenza riguarda la prova",
   "non si legge nell’oggetto": "dice perché il dato è n.d.",
-  "non aggiudicata": "è la dicitura di un esito"
+  "non aggiudicata": "è la dicitura di un esito",
+  "Che cosa succede al cane non reclamato": "Intestazione di tabella: nessuno ha reclamato il cane, ed è il caso di cui parlano le leggi.",
+  "Se non è possibile, può essere soppresso": "Riporta la condizione scritta nella legge.",
+  "La legge non si applica ai cani da caccia": "Riporta un’esclusione scritta nella legge.",
+  "Negli altri si legge «n.d.», cioè non disponibile.": "Scioglie l’abbreviazione «n.d.» alla prima comparsa nella pagina."
 }
